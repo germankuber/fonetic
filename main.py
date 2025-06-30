@@ -2,6 +2,7 @@ from typing import List, Dict, Callable, Tuple, Optional
 from pydantic import BaseModel
 import itertools
 import pandas as pd
+from termcolor import colored
 
 from compare_phonetic import (
     compare_phonetic_texts,
@@ -47,7 +48,10 @@ def compare_combined(a: PhoneticText, b: PhoneticText) -> PhoneticComparisonResu
     return compare_phonetic_texts_combined(a, b)
 
 
-def apply_algorithm_with_thresholds(comparisons, algorithm_fn) -> List[ThresholdResultsGroup]:
+def apply_algorithm_with_thresholds(
+    comparisons: List[Comparison],
+    algorithm_fn: Callable
+) -> List[ThresholdResultsGroup]:
     """
     For each threshold from 0.1 to 0.8 (inclusive), apply the algorithm to all comparisons and group results by threshold.
     Returns a list of ThresholdResultsGroup objects, each containing ComparisonResult objects.
@@ -59,9 +63,8 @@ def apply_algorithm_with_thresholds(comparisons, algorithm_fn) -> List[Threshold
         threshold_results = []
         for comparison in comparisons:
             # Apply the algorithm to the two brands' phonetic texts
-            result = algorithm_fn(comparison.brand_1.phonetic, comparison.brand_2.phonetic)
-            # Assume result has a 'comparisons' list with at least one item and a 'similarity' attribute
-            similarity = result.comparisons[0].similarity if result.comparisons else 0.0
+            result: PhoneticComparisonResult = algorithm_fn(comparison.brand_1.phonetic, comparison.brand_2.phonetic)
+            similarity = result.get_similarity()  # Usar el método de la clase
             # Match logic: for Positive, similarity >= threshold; for Negative, similarity < threshold
             if comparison.comparison_should_be == ComparisonShouldBe.Positive:
                 is_match = similarity >= threshold
@@ -87,7 +90,7 @@ def main():
         ("levenshtein", compare_levenshtein),
         ("jaro_winkler", compare_jaro_winkler),
         ("damerau_levenshtein", compare_damerau_levenshtein),
-        # ("combined", compare_combined),
+        ("combined", compare_combined),
     ]
 
     print("Loading phonetic cache and processing lists...")
@@ -110,11 +113,23 @@ def main():
             algorithm_fn=algo_fn
         )
         if all_results:
-            print(f"\n=== Algorithm: {all_results[0].algorithms[0]} ===")
+            print(colored(f"\n=== Algorithm: {all_results[0].algorithms[0]} ===", 'cyan', attrs=['bold']))
         for group in all_results:
-            print(f"Threshold: {group.threshold} | Positive %: {group.positive_percentage():.2f} | Negative %: {group.negative_percentage():.2f}")
-
-
+            pos_pct = group.positive_percentage()
+            neg_pct = group.negative_percentage()
+            pos_count = group.positive_match_count()
+            pos_total = group.positive_total()
+            neg_count = group.negative_match_count()
+            neg_total = group.negative_total()
+            pos_color = 'green' if pos_pct >= 80 else 'yellow' if pos_pct >= 50 else 'red'
+            neg_color = 'green' if neg_pct >= 80 else 'yellow' if neg_pct >= 50 else 'red'
+            pos_count_color = 'green' if pos_count == pos_total and pos_total > 0 else 'red' if pos_count == 0 and pos_total > 0 else 'yellow'
+            neg_count_color = 'green' if neg_count == neg_total and neg_total > 0 else 'red' if neg_count == 0 and neg_total > 0 else 'yellow'
+            print(f"Threshold: {colored(str(group.threshold), 'magenta', attrs=['bold'])} | "
+                  f"Positive %: {colored(f'{pos_pct:.2f}', pos_color)} ["
+                  f"{colored(str(pos_count), pos_count_color)}/{colored(str(pos_total), 'white')}] | "
+                  f"Negative %: {colored(f'{neg_pct:.2f}', neg_color)} ["
+                  f"{colored(str(neg_count), neg_count_color)}/{colored(str(neg_total), 'white')}]")
     save_cache()
 
 if __name__ == "__main__":

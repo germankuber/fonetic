@@ -35,6 +35,14 @@ class PhoneticComparison(BaseModel):
 class PhoneticComparisonResult(BaseModel):
     comparisons: List[PhoneticComparison]
 
+    def get_similarity(self) -> float:
+        """
+        Returns the highest similarity of all comparisons, or 0.0 if none.
+        """
+        if not self.comparisons:
+            return 0.0
+        return max(c.similarity for c in self.comparisons)
+
 class AlgorithmComparison(BaseModel):
     algorithm_name: str
     result: Optional[PhoneticComparisonResult] = None
@@ -81,5 +89,17 @@ class ThresholdResultsGroup(BaseModel):
             return 0.0
         matches = sum(1 for r in negatives if r.is_match)
         return matches / len(negatives) * 100
+
+    def positive_match_count(self) -> int:
+        return sum(1 for r in self.results if r.should_be == ComparisonShouldBe.Positive and r.is_match)
+
+    def positive_total(self) -> int:
+        return sum(1 for r in self.results if r.should_be == ComparisonShouldBe.Positive)
+
+    def negative_match_count(self) -> int:
+        return sum(1 for r in self.results if r.should_be == ComparisonShouldBe.Negative and r.is_match)
+
+    def negative_total(self) -> int:
+        return sum(1 for r in self.results if r.should_be == ComparisonShouldBe.Negative)
 
 
