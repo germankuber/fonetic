@@ -144,6 +144,7 @@ def main():
         "argentinos al mundo"
     ]
     phonetic_results_1 = convert_array_to_phonetic_results(brand_list_1)
+
     phonetic_results_2 = convert_array_to_phonetic_results(brand_list_2)
 
 
