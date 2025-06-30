@@ -81,12 +81,14 @@ def get_phonetic_syllable(syllable: str) -> str:
         return syllable  # fallback
 
 def clean_text(text: str) -> str:
+    text = text.replace("-", " ")  
     paren_content = re.findall(r'\((.*?)\)', text)
     cleaned_paren_words = ' '.join(paren_content)
     text_without_parens = re.sub(r'\(.*?\)', '', text)
     combined = f"{text_without_parens} {cleaned_paren_words}"
     cleaned = re.sub(r'[^a-zA-ZáéíóúüñÁÉÍÓÚÜÑ ]+', '', combined)
     return re.sub(r'\s+', ' ', cleaned).strip()
+
 
 def split_syllables(word: str, lang: str = 'es_ES') -> List[str]:
     dic = pyphen.Pyphen(lang=lang)
@@ -139,55 +141,146 @@ def compare_phonetic_texts(a: PhoneticText, b: PhoneticText) -> PhoneticComparis
 
     return PhoneticComparisonResult(comparisons=comparisons)
 
+
+
+def print_phonetic_comparison_result(
+    result_a: PhoneticResult,
+    result_b: PhoneticResult,
+    comparison: PhoneticComparisonResult,
+    index: int
+):
+    has_green = False
+    has_yellow = False
+
+    for comp in comparison.comparisons:
+        if comp.similarity >= 0.9:
+            has_green = True
+        elif comp.similarity >= 0.4:
+            has_yellow = True
+
+    if has_green:
+        title_color = "\033[92m"  # verde
+    elif has_yellow:
+        title_color = "\033[93m"  # amarillo
+    else:
+        title_color = "\033[91m"  # rojo
+
+    reset = "\033[0m"
+
+    print(f"\n🆚 [{index}] Comparing: {title_color}{result_a.processed.original}  vs  {result_b.processed.original}{reset}")
+
+    for comp in comparison.comparisons:
+        sim = comp.similarity
+
+        if sim >= 0.9:
+            color = "\033[92m"
+        elif sim >= 0.4:
+            color = "\033[93m"
+        else:
+            color = "\033[91m"
+
+        print(
+            f"{color}{comp.word_a:<15} vs {comp.word_b:<15} "
+            f"→ {sim:.2f}  ({comp.phonemes_a} vs {comp.phonemes_b}){reset}"
+        )
+
+    print("===========================================================")
+
+
+def compare_batches(name: str, list_1: List[str], list_2: List[str]):
+    results_1 = convert_array_to_phonetic_results(list_1)
+    results_2 = convert_array_to_phonetic_results(list_2)
+
+    comparisons_by_pair = []
+
+    for a, b in zip(results_1, results_2):
+        comparison = compare_phonetic_texts(a.phonetic, b.phonetic)
+        comparisons_by_pair.append((a, b, comparison))
+
+    for i, (a, b, comparison) in enumerate(comparisons_by_pair):
+        print_phonetic_comparison_result(a, b, comparison, index=i)
+
+
 # ---------- MAIN ----------
 
 def main():
     load_cache()
 
-    brand_list_1 = [
-        "Coco Estudio", "Garden Green", "Untop", "Kokko", "Bodevia", "Crossbikes",
-        "Salma Home Deco", "Topaz Banking", "Forza", "Decodam", "Crybaby", "Koth Store",
-        "Cocoyerba", "Black Point Agency", "Aquasmile", "Corte Oro", "Blanqueador Coco",
-        "Zona Sports", "Proa Ba De Rio (Barco)", "Octo Brand", "Octo Pulse", "Lil Khotto",
-        "Turen", "Fa Motores (Bandera)", "Szeta Shoes", "Agrimony (Escudo)(Flor)(Simbolo)(Luna)",
-        "Multi-germina", "Casapra", "Meta", "Ima Intima Ambicion", "Turasmedica Viajes (Ala)",
-        "Moka", "D Dynamax", "Carniceria Pampa", "Bkh", "Logistech (Honda)",
-        "Meet & Quem Soluciones Alimenticias Mq", "Soluciones Medicas", "Fratelli Tutti",
-        "Cabaña R.A.G (Casa)", "alma papier", "super afiliado", "esbomay", "rybomli", "bohmteyo",
-        "conforama", "sellit", "olas", ".five", "praemie", "ofd", "doctorself", "método /iates",
-        "gran fondo demendoza", "amrize", "fracture  gaming", "la napolitana",
-        "universidad nacional de hurlingham", "sabri y su tarot»", "sabri y su tarot", "cartent λ"
+    success_1 = [
+    "Coco Estudio",
+    "Garden Green",
+    "Untop",
+    "Kokko",
+    "Untop",
+    "Bodevia",
+    "Crossbikes",
+    "Salma Home Deco",
+    "Topaz Banking",
+    "Forza",
+    "Decodam",
+    "Crybaby",
+    "Koth Store",
+    "Cocoyerba",
+    "Black Point Agency",
+    "Aquasmile",
+    "Corte Oro",
+    "Blanqueador Coco",
+    "Zona Sports",
+    "Proa Ba De Rio (Barco)",
+    "Octo Brand",
+    "Octo Pulse",
+    "Lil Khotto",
+    "Turen",
+    "Fa Motores (Bandera)",
+    "Szeta Shoes",
+    "Agrimony (Escudo)(Flor)(Simbolo)(Luna)",
+    "Multi-germina",
+    "Casapra",
+    "Meta",
+    "Meta",
+    "Ima Intima Ambicion",
+    "Turasmedica Viajes (Ala)",
+    "Moka",
+    "D Dynamax",
+    "Carniceria Pampa",
+    "Bkh",
+    "Logistech (Honda)",
+    "Meet & Quem Soluciones Alimenticias Mq",
+    "Soluciones Medicas",
+    "Fratelli Tutti",
+    "Cabaña R.A.G (Casa)"
+]
+
+    success_2 = [
+        "Coto", "Top Garden", "Top Garden", "Coto", "Top House", "La Bodega", "Stone Cross",
+        "Decor @ Home Studio", "Top House", "Bioforce", "decor@ Home Design", "Crabi", "Coto",
+        "Ecoto", "Super Black", "Aqua 90", "Escudo De Oro", "Cotot", "B Zona Bowling",
+        "Pro Bar Coto", "Octo", "Octo", "Coto", "Turar", "Fa Producciones + Diseños",
+        "Vezeta Store", "Amony", "Gemcima", "Celebre En Casa", "Meta Desarrollos",
+        "Meta Envios", "Ima Reinventando Formas De Acceso A La Medicina", "Turar", "La Mocca",
+        "Dinagas", "Pampa De Guanacos", "Bch", "El Logista", "Quem Tienda De Frio",
+        "Medcenter Solutions", "Fratelli", "De Pastura Mercado Consciente"
     ]
 
-    brand_list_2 = [
-        "Coto", "Top Garden", "Top House", "La Bodega", "Stone Cross",
-        "Decor @ Home Studio", "Bioforce", "decor@ Home Design", "Crabi", "Ecoto",
-        "Super Black", "Aqua 90", "Escudo De Oro", "Cotot", "B Zona Bowling",
-        "Pro Bar Coto", "Octo", "Turar", "Fa Producciones + Diseños", "Vezeta Store",
-        "Amony", "Gemcima", "Celebre En Casa", "Meta Desarrollos", "Meta Envios",
-        "Ima Reinventando Formas De Acceso A La Medicina", "La Mocca", "Dinagas",
-        "Pampa De Guanacos", "Bch", "El Logista", "Quem Tienda De Frio",
-        "Medcenter Solutions", "Fratelli", "De Pastura Mercado Consciente", "atea a",
-        "farm frites", "data manager", "d sports", "pupe moda", "pupe", "crom", "droma",
-        "coto", "mañanas informales", "el logista", "duoclean", "richet", "vale", "brum",
-        "opodo", "toradex", "mundo coto", "dinatecnica", "la casa de los pajaros (aves)",
-        "cristaparin", "tesla patricios", "mega men", "activity", "schock-ba helado artesanal",
-        "indiana motor", "comunidad coto super beneficios", "escudo de cristal", "gabriela pipman",
-        "argentinos al mundo"
+    fail_1 = [
+        "alma papier", "super afiliado", "esbomay", "rybomli", "bohmteyo", "conforama", "sellit",
+        "olas", ".five", "praemie", "ofd", "doctorself", "método /iates", "gran fondo demendoza",
+        "amrize", "fracture  gaming", "la napolitana", "universidad nacional de hurlingham",
+        "sabri y su tarot»", "sabri y su tarot", "cartent λ"
     ]
-    phonetic_results_1 = convert_array_to_phonetic_results(brand_list_1)
 
-    phonetic_results_2 = convert_array_to_phonetic_results(brand_list_2)
+    fail_2 = [
+        "pupe", "crom", "droma", "coto", "mañanas informales", "el logista", "duoclean",
+        "richet", "vale", "brum", "opodo", "toradex", "mundo coto", "dinatecnica",
+        "la casa de los pajaros (aves)", "cristaparin", "tesla patricios", "mega men",
+        "activity", "schock-ba helado artesanal", "indiana motor"
+    ]
 
-    # Compare the first result of each list
-    comparison = compare_phonetic_texts(
-        phonetic_results_1[0].phonetic,
-        phonetic_results_2[0].phonetic
-    )
-    print("\n=== Comparison between first brand of each list ===")
-    print(comparison.model_dump_json(indent=2))
+    compare_batches("success", success_1, success_2)
+    # compare_batches("fail", fail_1, fail_2)
 
     save_cache()
+
 
 
 if __name__ == "__main__":
