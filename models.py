@@ -49,7 +49,7 @@ class BatchPhoneticComparison(BaseModel):
 
 class ComparisonShouldBe(Enum):
     Positive = "Positive"
-    False_ = "False"
+    Negative = "Negative"
 
 class Comparison(BaseModel):
     brand_1: PhoneticResult

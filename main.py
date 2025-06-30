@@ -65,12 +65,11 @@ def main():
     fail_results_1: List[PhoneticResult] = convert_array_to_phonetic_results(fail_1)
     fail_results_2: List[PhoneticResult] = convert_array_to_phonetic_results(fail_2)
 
-    # All in English for 'comparaciones' creation
     comparisons = []
     for b1, b2 in zip(success_results_1, success_results_2):
         comparisons.append(Comparison(brand_1=b1, brand_2=b2, comparison_should_be=ComparisonShouldBe.Positive))
     for b1, b2 in zip(fail_results_1, fail_results_2):
-        comparisons.append(Comparison(brand_1=b1, brand_2=b2, comparison_should_be=ComparisonShouldBe.False_))
+        comparisons.append(Comparison(brand_1=b1, brand_2=b2, comparison_should_be=ComparisonShouldBe.Negative))
     print(f"Total comparisons: {len(comparisons)}")
         
 
