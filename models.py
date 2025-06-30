@@ -79,6 +79,15 @@ class ComparisonResult(BaseModel):
         else:
             self.is_match = self.similarity < self.threshold
 
+class BrandPairSimilarity(BaseModel):
+    brand_1: str
+    brand_2: str
+    similarity: float
+
+class BrandPair(BaseModel):
+    brand_1: str
+    brand_2: str
+
 class ThresholdResultsGroup(BaseModel):
     threshold: float
     results: List[ComparisonResult]
@@ -118,5 +127,59 @@ class ThresholdResultsGroup(BaseModel):
 
     def negative_total(self) -> int:
         return sum(1 for r in self.results if r.should_be == ComparisonShouldBe.Negative)
+
+    def positive_non_matches(self) -> List[BrandPair]:
+        # Returns list of tuples (brand_1, brand_2) for positives that did NOT match
+        return [
+            BrandPair(
+                brand_1=r.comparison.brand_1.processed.original,
+                brand_2=r.comparison.brand_2.processed.original
+            )
+            for r in self.results
+            if r.should_be == ComparisonShouldBe.Positive and not r.is_match
+        ]
+
+    def negative_non_matches(self) -> List[BrandPair]:
+        # Returns list of tuples (brand_1, brand_2) for negatives that did NOT match (o sea, que sí machearon y no debían)
+        return [
+            BrandPair(
+                brand_1=r.comparison.brand_1.processed.original,
+                brand_2=r.comparison.brand_2.processed.original
+            )
+            for r in self.results
+            if r.should_be == ComparisonShouldBe.Negative and r.is_match
+        ]
+
+    def positive_non_matches_with_similarity(self) -> List[BrandPairSimilarity]:
+        # Returns list of tuples (brand_1, brand_2, similarity) for positives that did NOT match
+        return [
+            BrandPairSimilarity(
+                brand_1=r.comparison.brand_1.processed.original,
+                brand_2=r.comparison.brand_2.processed.original,
+                similarity=r.similarity
+            )
+            for r in self.results
+            if r.should_be == ComparisonShouldBe.Positive and not r.is_match
+        ]
+
+    def negative_corrects(self) -> list:
+        # Returns list of tuples (brand_1, brand_2) for negatives que NO machearon (aciertos)
+        return [
+            (r.comparison.brand_1.processed.original, r.comparison.brand_2.processed.original)
+            for r in self.results
+            if r.should_be == ComparisonShouldBe.Negative and not r.is_match
+        ]
+
+    def negative_corrects_with_similarity(self) -> List[BrandPairSimilarity]:
+        # Returns list of tuples (brand_1, brand_2, similarity) for negatives que NO machearon (aciertos)
+        return [
+            BrandPairSimilarity(
+                brand_1=r.comparison.brand_1.processed.original,
+                brand_2=r.comparison.brand_2.processed.original,
+                similarity=r.similarity
+            )
+            for r in self.results
+            if r.should_be == ComparisonShouldBe.Negative and not r.is_match
+        ]
 
 

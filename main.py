@@ -120,11 +120,31 @@ def main():
             neg_color = 'green' if neg_pct >= 80 else 'yellow' if neg_pct >= 50 else 'red'
             pos_count_color = 'green' if pos_count == pos_total and pos_total > 0 else 'red' if pos_count == 0 and pos_total > 0 else 'yellow'
             neg_count_color = 'green' if neg_count == neg_total and neg_total > 0 else 'red' if neg_count == 0 and neg_total > 0 else 'yellow'
-            print(f"Threshold: {colored(str(group.threshold), 'magenta', attrs=['bold'])} | "
-                  f"Positive %: {colored(f'{pos_pct:.2f}', pos_color)} ["
-                  f"{colored(str(pos_count), pos_count_color)}/{colored(str(pos_total), 'white')}] | "
-                  f"Negative %: {colored(f'{neg_pct:.2f}', neg_color)} ["
-                  f"{colored(str(neg_count), neg_count_color)}/{colored(str(neg_total), 'white')}]")
+            pos_non_matches = group.positive_non_matches()
+            neg_corrects = group.negative_corrects()
+            pos_non_matches_with_sim = group.positive_non_matches_with_similarity()
+            neg_corrects_with_sim = group.negative_corrects_with_similarity()
+            pos_non_matches_pct = (len(pos_non_matches_with_sim) / pos_total * 100) if pos_total else 0.0
+            neg_corrects_pct = (len(neg_corrects_with_sim) / neg_total * 100) if neg_total else 0.0
+            # Visual separator
+            print(colored("-"*80, 'white', attrs=['dark']))
+            print(colored(f"Threshold: {group.threshold}", 'magenta', attrs=['bold']) +
+                  f" | " +
+                  colored(f"Positives: {pos_count}/{pos_total} ({pos_pct:.2f}%)", pos_color, attrs=['bold']) +
+                  f" | " +
+                  colored(f"Negatives: {neg_count}/{neg_total} ({neg_pct:.2f}%)", neg_color, attrs=['bold']))
+            if pos_non_matches_with_sim:
+                print(colored(f"    False Negatives (should match, but didn't): [{len(pos_non_matches_with_sim)}/{pos_total} = {pos_non_matches_pct:.2f}%]", 'yellow', attrs=['bold']))
+                for pair in pos_non_matches_with_sim:
+                    print(colored(f"        - {pair.brand_1} <-> {pair.brand_2} | similarity: {pair.similarity:.2f}", 'yellow'))
+            else:
+                print(colored("    All positives matched!", 'green'))
+            if neg_corrects_with_sim:
+                print(colored(f"    True Negatives (should NOT match, and didn't): [{len(neg_corrects_with_sim)}/{neg_total} = {neg_corrects_pct:.2f}%]", 'green', attrs=['bold']))
+                for pair in neg_corrects_with_sim:
+                    print(colored(f"        - {pair.brand_1} <-> {pair.brand_2} | similarity: {pair.similarity:.2f}", 'green'))
+            else:
+                print(colored("    No correct negatives!", 'red'))
     save_cache()
 
 if __name__ == "__main__":
