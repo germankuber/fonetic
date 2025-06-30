@@ -5,6 +5,7 @@ from typing import List, Dict
 from pydantic import BaseModel
 import pyphen
 from pathlib import Path
+from difflib import SequenceMatcher
 
 # ---------- MODELOS ----------
 
@@ -27,6 +28,18 @@ class PhoneticText(BaseModel):
 class PhoneticResult(BaseModel):
     processed: ProcessedText
     phonetic: PhoneticText
+
+
+
+class PhoneticComparison(BaseModel):
+    word_a: str
+    word_b: str
+    phonemes_a: str
+    phonemes_b: str
+    similarity: float
+
+class PhoneticComparisonResult(BaseModel):
+    comparisons: List[PhoneticComparison]
 # ---------- CACHE ----------
 
 phonetic_cache: Dict[str, str] = {}
@@ -106,6 +119,25 @@ def convert_array_to_phonetic_results(words: List[str]) -> List[PhoneticResult]:
         result = convert_to_phonetic(processed)
         results.append(result)
     return results
+    
+def compare_phonetic_texts(a: PhoneticText, b: PhoneticText) -> PhoneticComparisonResult:
+    comparisons = []
+
+    for w_a in a.phonetic_words:
+        p_a = ''.join(w_a.phonetic_syllables)
+        for w_b in b.phonetic_words:
+            p_b = ''.join(w_b.phonetic_syllables)
+            score = SequenceMatcher(None, p_a, p_b).ratio()
+
+            comparisons.append(PhoneticComparison(
+                word_a=w_a.word,
+                word_b=w_b.word,
+                phonemes_a=p_a,
+                phonemes_b=p_b,
+                similarity=round(score, 3)
+            ))
+
+    return PhoneticComparisonResult(comparisons=comparisons)
 
 # ---------- MAIN ----------
 
@@ -147,6 +179,13 @@ def main():
 
     phonetic_results_2 = convert_array_to_phonetic_results(brand_list_2)
 
+    # Compare the first result of each list
+    comparison = compare_phonetic_texts(
+        phonetic_results_1[0].phonetic,
+        phonetic_results_2[0].phonetic
+    )
+    print("\n=== Comparison between first brand of each list ===")
+    print(comparison.model_dump_json(indent=2))
 
     save_cache()
 
