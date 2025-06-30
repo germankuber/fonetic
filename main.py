@@ -1,45 +1,17 @@
+from operator import index
 import re
 import subprocess
 import json
 from typing import List, Dict
-from pydantic import BaseModel
 import pyphen
 from pathlib import Path
-from difflib import SequenceMatcher
+
+from compare_phonetic import compare_phonetic_texts, compare_phonetic_texts_combined, compare_phonetic_texts_damerau_levenshtein, compare_phonetic_texts_jaro_winkler, compare_phonetic_texts_levenshtein
+from models import  PhoneticComparisonResult, PhoneticResult, PhoneticText, PhoneticWord, ProcessedText, WordWithSyllables
 
 # ---------- MODELOS ----------
 
-class WordWithSyllables(BaseModel):
-    word: str
-    syllables: List[str]
 
-class ProcessedText(BaseModel):
-    original: str
-    cleaned: str
-    words: List[WordWithSyllables]
-
-class PhoneticWord(BaseModel):
-    word: str
-    phonetic_syllables: List[str]
-
-class PhoneticText(BaseModel):
-    original: str
-    phonetic_words: List[PhoneticWord]
-class PhoneticResult(BaseModel):
-    processed: ProcessedText
-    phonetic: PhoneticText
-
-
-
-class PhoneticComparison(BaseModel):
-    word_a: str
-    word_b: str
-    phonemes_a: str
-    phonemes_b: str
-    similarity: float
-
-class PhoneticComparisonResult(BaseModel):
-    comparisons: List[PhoneticComparison]
 # ---------- CACHE ----------
 
 phonetic_cache: Dict[str, str] = {}
@@ -122,24 +94,8 @@ def convert_array_to_phonetic_results(words: List[str]) -> List[PhoneticResult]:
         results.append(result)
     return results
     
-def compare_phonetic_texts(a: PhoneticText, b: PhoneticText) -> PhoneticComparisonResult:
-    comparisons = []
 
-    for w_a in a.phonetic_words:
-        p_a = ''.join(w_a.phonetic_syllables)
-        for w_b in b.phonetic_words:
-            p_b = ''.join(w_b.phonetic_syllables)
-            score = SequenceMatcher(None, p_a, p_b).ratio()
 
-            comparisons.append(PhoneticComparison(
-                word_a=w_a.word,
-                word_b=w_b.word,
-                phonemes_a=p_a,
-                phonemes_b=p_b,
-                similarity=round(score, 3)
-            ))
-
-    return PhoneticComparisonResult(comparisons=comparisons)
 
 
 
@@ -155,7 +111,7 @@ def print_phonetic_comparison_result(
     for comp in comparison.comparisons:
         if comp.similarity >= 0.9:
             has_green = True
-        elif comp.similarity >= 0.4:
+        elif comp.similarity >= 0.5:
             has_yellow = True
 
     if has_green:
@@ -167,24 +123,26 @@ def print_phonetic_comparison_result(
 
     reset = "\033[0m"
 
-    print(f"\n🆚 [{index}] Comparing: {title_color}{result_a.processed.original}  vs  {result_b.processed.original}{reset}")
+    print(f"🆚 [{index}] Comparing: {title_color}{result_a.processed.original}  vs  {result_b.processed.original}{reset}")
 
-    for comp in comparison.comparisons:
-        sim = comp.similarity
 
-        if sim >= 0.9:
-            color = "\033[92m"
-        elif sim >= 0.4:
-            color = "\033[93m"
-        else:
-            color = "\033[91m"
+    # if not has_green and not has_yellow:
+    #     for comp in comparison.comparisons:
+    #         sim = comp.similarity
 
-        print(
-            f"{color}{comp.word_a:<15} vs {comp.word_b:<15} "
-            f"→ {sim:.2f}  ({comp.phonemes_a} vs {comp.phonemes_b}){reset}"
-        )
+    #         if sim >= 0.9:
+    #             color = "\033[92m"
+    #         elif sim >= 0.5:
+    #             color = "\033[93m"
+    #         else:
+    #             color = "\033[91m"
 
-    print("===========================================================")
+    #         print(
+    #             f"{color}{comp.word_a:<15} vs {comp.word_b:<15} "
+    #             f"→ {sim:.2f}  ({comp.phonemes_a} vs {comp.phonemes_b}){reset}"
+    #         )
+
+    # print("===========================================================")
 
 
 def compare_batches(name: str, list_1: List[str], list_2: List[str]):
@@ -194,11 +152,23 @@ def compare_batches(name: str, list_1: List[str], list_2: List[str]):
     comparisons_by_pair = []
 
     for a, b in zip(results_1, results_2):
-        comparison = compare_phonetic_texts(a.phonetic, b.phonetic)
+        # comparison = compare_phonetic_texts(a.phonetic, b.phonetic)
+        # comparison = compare_phonetic_texts_levenshtein(a.phonetic, b.phonetic)
+        # comparison = compare_phonetic_texts_jaro_winkler(a.phonetic, b.phonetic)
+        comparison = compare_phonetic_texts_damerau_levenshtein(a.phonetic, b.phonetic)
+        # comparison = compare_phonetic_texts_combined(a.phonetic, b.phonetic) #TODAS LAS SUCCESS PASAN 0.7
         comparisons_by_pair.append((a, b, comparison))
 
     for i, (a, b, comparison) in enumerate(comparisons_by_pair):
         print_phonetic_comparison_result(a, b, comparison, index=i)
+
+
+
+
+
+
+
+
 
 
 # ---------- MAIN ----------
@@ -263,21 +233,75 @@ def main():
     ]
 
     fail_1 = [
-        "alma papier", "super afiliado", "esbomay", "rybomli", "bohmteyo", "conforama", "sellit",
-        "olas", ".five", "praemie", "ofd", "doctorself", "método /iates", "gran fondo demendoza",
-        "amrize", "fracture  gaming", "la napolitana", "universidad nacional de hurlingham",
-        "sabri y su tarot»", "sabri y su tarot", "cartent λ"
+        "alma papier",
+    "alma papier",
+    "alma papier",
+    "super afiliado",
+    "super afiliado",
+    "super afiliado",
+    "esbomay",
+    "rybomli",
+    "bohmteyo",
+    "conforama",
+    "sellit",
+    "olas",
+    ".five",
+    ".five",
+    "praemie",
+    "ofd",
+    "doctorself",
+    "doctorself",
+    "método /iates",
+    "gran fondo demendoza",
+    "amrize",
+    "amrize",
+    "fracture  gaming",
+    "fracture  gaming",
+    "la napolitana",
+    "la napolitana",
+    "universidad nacional de hurlingham",
+    "sabri y su tarot»",
+    "sabri y su tarot",
+    "cartent λ"
     ]
 
     fail_2 = [
-        "pupe", "crom", "droma", "coto", "mañanas informales", "el logista", "duoclean",
-        "richet", "vale", "brum", "opodo", "toradex", "mundo coto", "dinatecnica",
-        "la casa de los pajaros (aves)", "cristaparin", "tesla patricios", "mega men",
-        "activity", "schock-ba helado artesanal", "indiana motor"
+       "atea a",
+    "farm frites",
+    "data manager",
+    "d sports",
+    "pupe moda",
+    "pupe",
+    "crom",
+    "droma",
+    "coto",
+    "mañanas informales",
+    "el logista",
+    "duoclean",
+    "richet",
+    "vale",
+    "brum",
+    "opodo",
+    "toradex",
+    "mundo coto",
+    "dinatecnica",
+    "la casa de los pajaros (aves)",
+    "cristaparin",
+    "tesla patricios",
+    "mega men",
+    "activity",
+    "schock-ba helado artesanal",
+    "indiana motor",
+    "comunidad coto super beneficios",
+    "escudo de cristal",
+    "gabriela pipman",
+    "argentinos al mundo"
     ]
 
+    print("==================== SUCCESS ====================")
     compare_batches("success", success_1, success_2)
-    # compare_batches("fail", fail_1, fail_2)
+    print("==================== FAIL ====================")
+    compare_batches("fail", fail_1, fail_2)
 
     save_cache()
 
