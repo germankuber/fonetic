@@ -77,6 +77,46 @@ def apply_algorithm_with_thresholds(
 
 
 
+def export_all_results_to_excel(all_results_by_algo, filename="phonetic_results.xlsx"):
+    rows = []
+    for algo_name, all_results in all_results_by_algo.items():
+        for group in all_results:
+            for pair in group.positive_non_matches_with_similarity():
+                rows.append({
+                    'brand_1': pair.brand_1,
+                    'brand_2': pair.brand_2,
+                    'algorithm': algo_name,
+                    'threshold': group.threshold,
+                    'similarity': pair.similarity,
+                    'should_be': 'Positive',
+                    'match': False
+                })
+            for pair in group.negative_corrects_with_similarity():
+                rows.append({
+                    'brand_1': pair.brand_1,
+                    'brand_2': pair.brand_2,
+                    'algorithm': algo_name,
+                    'threshold': group.threshold,
+                    'similarity': pair.similarity,
+                    'should_be': 'Negative',
+                    'match': False
+                })
+            # También agrego los que sí machearon correctamente (True Positives y False Positives)
+            for r in group.results:
+                if r.is_match:
+                    rows.append({
+                        'brand_1': r.comparison.brand_1.processed.original,
+                        'brand_2': r.comparison.brand_2.processed.original,
+                        'algorithm': algo_name,
+                        'threshold': group.threshold,
+                        'similarity': r.similarity,
+                        'should_be': 'Positive' if r.should_be.name == 'Positive' else 'Negative',
+                        'match': True
+                    })
+    df = pd.DataFrame(rows)
+    df.to_excel(filename, index=False)
+
+
 def main():
     load_cache()
 
@@ -102,6 +142,7 @@ def main():
         comparisons.append(Comparison(brand_1=b1, brand_2=b2, comparison_should_be=ComparisonShouldBe.Negative))
     print(f"Total comparisons: {len(comparisons)}")
         
+    all_results_by_algo = {}
     for algo_name, algo_fn in algorithms:
         all_results = apply_algorithm_with_thresholds(
             comparisons=comparisons,
@@ -145,6 +186,8 @@ def main():
                     print(colored(f"        - {pair.brand_1} <-> {pair.brand_2} | similarity: {pair.similarity:.2f}", 'green'))
             else:
                 print(colored("    No correct negatives!", 'red'))
+        all_results_by_algo[algo_name] = all_results
+    export_all_results_to_excel(all_results_by_algo, filename="phonetic_results.xlsx")
     save_cache()
 
 if __name__ == "__main__":
