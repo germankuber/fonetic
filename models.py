@@ -1,5 +1,6 @@
 from typing import List, Optional
 from pydantic import BaseModel
+from enum import Enum
 
 
 class WordWithSyllables(BaseModel):
@@ -45,5 +46,14 @@ class BatchPhoneticComparison(BaseModel):
     brand_1: PhoneticResult
     brand_2: PhoneticResult
     comparisons: List[AlgorithmComparison]
+
+class ComparisonShouldBe(Enum):
+    Positive = "Positive"
+    False_ = "False"
+
+class Comparison(BaseModel):
+    brand_1: PhoneticResult
+    brand_2: PhoneticResult
+    comparison_should_be: ComparisonShouldBe
 
 
