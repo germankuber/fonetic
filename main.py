@@ -5,6 +5,8 @@ import json
 from typing import List, Dict
 import pyphen
 from pathlib import Path
+from pydantic import BaseModel
+import pandas as pd
 
 from compare_phonetic import compare_phonetic_texts, compare_phonetic_texts_combined, compare_phonetic_texts_damerau_levenshtein, compare_phonetic_texts_jaro_winkler, compare_phonetic_texts_levenshtein
 from models import  PhoneticComparisonResult, PhoneticResult, PhoneticText, PhoneticWord, ProcessedText, WordWithSyllables
@@ -145,33 +147,81 @@ def print_phonetic_comparison_result(
     # print("===========================================================")
 
 
-def compare_batches(name: str, list_1: List[str], list_2: List[str]):
+class AlgorithmComparison(BaseModel):
+    algorithm_name: str
+    result: PhoneticComparisonResult
+    
+    def __init__(self, algorithm_name: str, result: PhoneticComparisonResult):
+        super().__init__(algorithm_name=algorithm_name, result=result)
+
+class BatchPhoneticComparison(BaseModel):
+    brand_1: PhoneticResult
+    brand_2: PhoneticResult
+    comparisons: List[AlgorithmComparison]
+    
+    def __init__(self, brand_1: PhoneticResult, brand_2: PhoneticResult, comparisons: List[AlgorithmComparison]):
+        super().__init__(brand_1=brand_1, brand_2=brand_2, comparisons=comparisons)
+
+
+def compare_lists(name: str, list_1: List[str], list_2: List[str]) -> List[BatchPhoneticComparison]:
     results_1 = convert_array_to_phonetic_results(list_1)
     results_2 = convert_array_to_phonetic_results(list_2)
 
-    comparisons_by_pair = []
+    comparisons_by_pair: List[BatchPhoneticComparison] = []
 
-    for a, b in zip(results_1, results_2):
-        # comparison = compare_phonetic_texts(a.phonetic, b.phonetic)
-        # comparison = compare_phonetic_texts_levenshtein(a.phonetic, b.phonetic)
-        # comparison = compare_phonetic_texts_jaro_winkler(a.phonetic, b.phonetic)
-        comparison = compare_phonetic_texts_damerau_levenshtein(a.phonetic, b.phonetic)
-        # comparison = compare_phonetic_texts_combined(a.phonetic, b.phonetic) #TODAS LAS SUCCESS PASAN 0.7
-        comparisons_by_pair.append((a, b, comparison))
+    for brand_1, brand_2 in zip(results_1, results_2):
+        comparisons = [
+            AlgorithmComparison('sequence_matcher', compare_phonetic_texts(brand_1.phonetic, brand_2.phonetic)),
+            AlgorithmComparison('levenshtein', compare_phonetic_texts_levenshtein(brand_1.phonetic, brand_2.phonetic)),
+            AlgorithmComparison('jaro_winkler', compare_phonetic_texts_jaro_winkler(brand_1.phonetic, brand_2.phonetic)),
+            AlgorithmComparison('damerau_levenshtein', compare_phonetic_texts_damerau_levenshtein(brand_1.phonetic, brand_2.phonetic)),
+            AlgorithmComparison('combined', compare_phonetic_texts_combined(brand_1.phonetic, brand_2.phonetic)),
+        ]
+        comparisons_by_pair.append(BatchPhoneticComparison(brand_1=brand_1, brand_2=brand_2, comparisons=comparisons))
 
-    for i, (a, b, comparison) in enumerate(comparisons_by_pair):
-        print_phonetic_comparison_result(a, b, comparison, index=i)
-
-
-
-
-
-
-
-
-
-
+    return comparisons_by_pair
 # ---------- MAIN ----------
+
+def export_comparisons_to_excel(comparisons: List[BatchPhoneticComparison], filename: str):
+    # Asume que todos los pares tienen los mismos algoritmos y orden
+    algorithm_names = [comp.algorithm_name for comp in comparisons[0].comparisons]
+    rows = []
+    for pair in comparisons:
+        row = {
+            'Brand 1': pair.brand_1.processed.original,
+            'Brand 2': pair.brand_2.processed.original
+        }
+        for comp in pair.comparisons:
+            # Tomamos el primer resultado de la lista de comparaciones (usualmente 1 a 1)
+            if comp.result.comparisons:
+                row[comp.algorithm_name] = comp.result.comparisons[0].similarity
+            else:
+                row[comp.algorithm_name] = None
+        rows.append(row)
+    df = pd.DataFrame(rows)
+    df.to_excel(filename, index=False)
+
+def export_multiple_comparisons_to_excel(comparisons_list: list, section_names: list, filename: str):
+    # comparisons_list: List[List[BatchPhoneticComparison]]
+    # section_names: List[str]
+    all_rows = []
+    for idx, comparisons in enumerate(comparisons_list):
+        if idx > 0:
+            # Add a blank row between sections
+            all_rows.append({})
+        for pair in comparisons:
+            row = {
+                'Brand 1': pair.brand_1.processed.original,
+                'Brand 2': pair.brand_2.processed.original
+            }
+            for comp in pair.comparisons:
+                if comp.result.comparisons:
+                    row[comp.algorithm_name] = comp.result.comparisons[0].similarity
+                else:
+                    row[comp.algorithm_name] = None
+            all_rows.append(row)
+    df = pd.DataFrame(all_rows)
+    df.to_excel(filename, index=False)
 
 def main():
     load_cache()
@@ -299,9 +349,16 @@ def main():
     ]
 
     print("==================== SUCCESS ====================")
-    compare_batches("success", success_1, success_2)
+    success_comparisons = compare_lists("success", success_1, success_2)
     print("==================== FAIL ====================")
-    compare_batches("fail", fail_1, fail_2)
+    fail_comparisons = compare_lists("fail", fail_1, fail_2)
+    export_multiple_comparisons_to_excel(
+        [success_comparisons, fail_comparisons],
+        ["success", "fail"],
+        "comparisons.xlsx"
+    )
+    # print("==================== FAIL ====================")
+    # compare_batches("fail", fail_1, fail_2)
 
     save_cache()
 
