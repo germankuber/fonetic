@@ -56,25 +56,20 @@ def apply_algorithm_with_thresholds(
     For each threshold from 0.1 to 0.8 (inclusive), apply the algorithm to all comparisons and group results by threshold.
     Returns a list of ThresholdResultsGroup objects, each containing ComparisonResult objects.
     """
-    thresholds = [0.1, 0.2, 0.3, 0.4, 0.5, 0.6, 0.7, 0.8]
+    thresholds = [ 0.3, 0.4, 0.5, 0.6, 0.7, 0.8]
     algorithm_name = getattr(algorithm_fn, '__name__', str(algorithm_fn))
     all_results = []
     for threshold in thresholds:
         threshold_results = []
         for comparison in comparisons:
-            # Apply the algorithm to the two brands' phonetic texts
+
             result: PhoneticComparisonResult = algorithm_fn(comparison.brand_1.phonetic, comparison.brand_2.phonetic)
             similarity = result.get_similarity()  # Usar el método de la clase
-            # Match logic: for Positive, similarity >= threshold; for Negative, similarity < threshold
-            if comparison.comparison_should_be == ComparisonShouldBe.Positive:
-                is_match = similarity >= threshold
-            else:
-                is_match = similarity < threshold
+
             threshold_results.append(ComparisonResult(
                 comparison=comparison,
                 threshold=threshold,
                 similarity=similarity,
-                is_match=is_match,
                 should_be=comparison.comparison_should_be
             ))
         all_results.append(ThresholdResultsGroup(threshold=threshold, results=threshold_results, algorithms=[algorithm_name]))

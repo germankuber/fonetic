@@ -68,13 +68,30 @@ class ComparisonResult(BaseModel):
     comparison: Comparison
     threshold: float
     similarity: float
-    is_match: bool
+    is_match: bool = False
     should_be: ComparisonShouldBe
+
+    def __init__(self, **data):
+        super().__init__(**data)
+        # Set is_match according to the logic
+        if self.should_be == ComparisonShouldBe.Positive:
+            self.is_match = self.similarity >= self.threshold
+        else:
+            self.is_match = self.similarity < self.threshold
 
 class ThresholdResultsGroup(BaseModel):
     threshold: float
     results: List[ComparisonResult]
     algorithms: List[str] = []  # List of algorithm names used
+
+    def __init__(self, threshold: float, results: List[ComparisonResult], algorithms: List[str] = []):
+        # Set is_match for each result according to the logic
+        for r in results:
+            if r.should_be == ComparisonShouldBe.Positive:
+                r.is_match = r.similarity >= threshold
+            else:
+                r.is_match = r.similarity < threshold
+        super().__init__(threshold=threshold, results=results, algorithms=algorithms)
 
     def positive_percentage(self) -> float:
         positives = [r for r in self.results if r.should_be == ComparisonShouldBe.Positive]
