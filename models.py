@@ -56,4 +56,30 @@ class Comparison(BaseModel):
     brand_2: PhoneticResult
     comparison_should_be: ComparisonShouldBe
 
+class ComparisonResult(BaseModel):
+    comparison: Comparison
+    threshold: float
+    similarity: float
+    is_match: bool
+    should_be: ComparisonShouldBe
+
+class ThresholdResultsGroup(BaseModel):
+    threshold: float
+    results: List[ComparisonResult]
+    algorithms: List[str] = []  # List of algorithm names used
+
+    def positive_percentage(self) -> float:
+        positives = [r for r in self.results if r.should_be == ComparisonShouldBe.Positive]
+        if not positives:
+            return 0.0
+        matches = sum(1 for r in positives if r.is_match)
+        return matches / len(positives) * 100
+
+    def negative_percentage(self) -> float:
+        negatives = [r for r in self.results if r.should_be == ComparisonShouldBe.Negative]
+        if not negatives:
+            return 0.0
+        matches = sum(1 for r in negatives if r.is_match)
+        return matches / len(negatives) * 100
+
 
