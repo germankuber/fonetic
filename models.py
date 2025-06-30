@@ -1,4 +1,4 @@
-from typing import List
+from typing import List, Optional
 from pydantic import BaseModel
 
 
@@ -33,3 +33,17 @@ class PhoneticComparison(BaseModel):
 
 class PhoneticComparisonResult(BaseModel):
     comparisons: List[PhoneticComparison]
+
+class AlgorithmComparison(BaseModel):
+    algorithm_name: str
+    result: Optional[PhoneticComparisonResult] = None
+    
+    def __init__(self, algorithm_name: str, result: Optional[PhoneticComparisonResult] = None):
+        super().__init__(algorithm_name=algorithm_name, result=result)
+
+class BatchPhoneticComparison(BaseModel):
+    brand_1: PhoneticResult
+    brand_2: PhoneticResult
+    comparisons: List[AlgorithmComparison]
+
+
