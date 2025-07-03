@@ -63,8 +63,7 @@ def print_best_option_summary(all_algorithm_results):
                 best_option = (algo_results.name, group.threshold, pos_pct, neg_pct)
     if best_option:
         print("\nBest option:")
-        print(f"Algoritmo: {best_option[0]} | Threshold: {best_option[1]} | Positivos: {best_option[2]:.2f}% | Negativos: {best_option[3]:.2f}%")
-        print(f"BEST OPTION | Algoritmo: {best_option[0]} | Threshold: {best_option[1]} | Positivos: {best_option[2]:.2f}% | Negativos: {best_option[3]:.2f}%\n")
+        # print(f"BEST OPTION | Algoritmo: {best_option[0]} | Threshold: {best_option[1]} | Positivos: {best_option[2]:.2f}% | Negativos: {best_option[3]:.2f}%\n")
         best_algo, best_threshold, _, _ = best_option
         for algo_results in all_algorithm_results:
             if algo_results.name == best_algo:
