@@ -60,41 +60,46 @@ def apply_algorithm_with_thresholds(
     algorithm_fn: Callable
 ) -> List[ThresholdResultsGroup]:
     """
-    For each threshold from 0.1 to 0.8 (inclusive), apply the algorithm to all comparisons and group results by threshold.
-    Returns a list of ThresholdResultsGroup objects, each containing ComparisonResult objects.
+    Aplica el algoritmo a todos los pares para cada threshold y devuelve la lista de ThresholdResultsGroup.
     """
-    thresholds = [ 0.3, 0.4, 0.5, 0.6, 0.7, 0.8]
+    thresholds = [0.3, 0.4, 0.5, 0.6, 0.7, 0.8]
     algorithm_name = getattr(algorithm_fn, '__name__', str(algorithm_fn))
     all_results = []
     for threshold in thresholds:
         threshold_results = []
         for comparison in comparisons:
             result: PhoneticComparisonResult = algorithm_fn(comparison.brand_1.phonetic, comparison.brand_2.phonetic)
-            similarity = result.get_similarity()  
+            similarity = result.get_similarity()
             result_obj = ComparisonResult(
-                    comparison=comparison,
-                    threshold=threshold,
-                    similarity=similarity,
-                    should_be=comparison.comparison_should_be
-                )
+                comparison=comparison,
+                threshold=threshold,
+                similarity=similarity,
+                should_be=comparison.comparison_should_be
+            )
             threshold_results.append(result_obj)
-            # Print result with color depending on match
-            msg = f"Algorithm: {algorithm_name}, Threshold: {threshold}, Similarity: {similarity:.2f}, match: {result_obj.is_match}, should be: {comparison.comparison_should_be.name}"
-            # if result_obj.is_match:
-            #     print(colored(msg, 'green'))
-            # else:
-            #     print(colored(msg, 'red'))
-        # Imprimir solo una línea de resumen por threshold y algoritmo, discriminando por positivos y negativos
+        all_results.append(ThresholdResultsGroup(threshold=threshold, results=threshold_results, algorithms=[algorithm_name]))
+    return all_results
+
+
+def print_algorithm_results_summary(
+    threshold_groups: List[ThresholdResultsGroup],
+    algorithm_name: str
+):
+    """
+    Imprime el resumen y estructura los resultados para JSON.
+    """
+    all_structured_results = []
+    for group in threshold_groups:
+        threshold_results = group.results
+        threshold = group.threshold
         total = len(threshold_results)
         matches = sum(1 for r in threshold_results if r.is_match)
         non_matches = total - matches
         match_pct = (matches / total * 100) if total else 0.0
         non_match_pct = (non_matches / total * 100) if total else 0.0
-        # Positivos
         positive_total = sum(1 for r in threshold_results if r.should_be == ComparisonShouldBe.Positive)
         positive_matches = sum(1 for r in threshold_results if r.should_be == ComparisonShouldBe.Positive and r.is_match)
         positive_pct = (positive_matches / positive_total * 100) if positive_total else 0.0
-        # Negativos
         negative_total = sum(1 for r in threshold_results if r.should_be == ComparisonShouldBe.Negative)
         negative_matches = sum(1 for r in threshold_results if r.should_be == ComparisonShouldBe.Negative and r.is_match)
         negative_pct = (negative_matches / negative_total * 100) if negative_total else 0.0
@@ -111,23 +116,13 @@ def apply_algorithm_with_thresholds(
             negative_pct,
             algorithm_name
         )
-        # Imprimir positivos que no matchearon
-        group_tmp = ThresholdResultsGroup(threshold=threshold, results=threshold_results, algorithms=[algorithm_name])
-        # Positivos que NO matchearon
+        group_tmp = group
         pos_no_match = [[p.brand_1, p.brand_2] for p in group_tmp.positive_non_matches()]
-        # Positivos que SÍ matchearon
         pos_yes_match = [[r.comparison.brand_1.processed.original, r.comparison.brand_2.processed.original]
                          for r in threshold_results if r.should_be == ComparisonShouldBe.Positive and r.is_match]
-        # Negativos que NO matchearon (correctos)
         neg_no_match = [[r.comparison.brand_1.processed.original, r.comparison.brand_2.processed.original]
                         for r in threshold_results if r.should_be == ComparisonShouldBe.Negative and not r.is_match]
-        # Negativos que SÍ matchearon (errores)
         neg_yes_match = [[p.brand_1, p.brand_2] for p in group_tmp.negative_non_matches()]
-       
-        all_results.append(ThresholdResultsGroup(threshold=threshold, results=threshold_results, algorithms=[algorithm_name]))
-        # Guardar resultados estructurados para JSON final
-        if 'all_structured_results' not in locals():
-            all_structured_results = []
         all_structured_results.append({
             "threshold": threshold,
             "algorithm": algorithm_name,
@@ -147,12 +142,7 @@ def apply_algorithm_with_thresholds(
             "NEG_NO_MATCH": neg_no_match,
             "NEG_YES_MATCH": neg_yes_match
         })
-    # Al final de la función (después del loop de thresholds)
-    if 'all_structured_results' in locals():
-        save_structured_results_json(all_structured_results)
-        # Ya no imprimir el JSON en pantalla
-    return all_results
-
+    save_structured_results_json(all_structured_results)
 
 def compute_algorithm_results(comparisons: List[Comparison], algorithm_fn: Callable, thresholds: list) -> List[ThresholdResultsGroup]:
     # Calcula la similitud una sola vez por par
@@ -206,6 +196,32 @@ def main():
             comparisons=comparisons,
             algorithm_fn=algo_fn
         )
+        # Imprimir resumen para cada threshold de cada algoritmo
+        for group in all_results:
+            threshold_results = group.results
+            threshold = group.threshold
+            total = len(threshold_results)
+            matches = sum(1 for r in threshold_results if r.is_match)
+            match_pct = (matches / total * 100) if total else 0.0
+            positive_total = sum(1 for r in threshold_results if r.should_be == ComparisonShouldBe.Positive)
+            positive_matches = sum(1 for r in threshold_results if r.should_be == ComparisonShouldBe.Positive and r.is_match)
+            positive_pct = (positive_matches / positive_total * 100) if positive_total else 0.0
+            negative_total = sum(1 for r in threshold_results if r.should_be == ComparisonShouldBe.Negative)
+            negative_matches = sum(1 for r in threshold_results if r.should_be == ComparisonShouldBe.Negative and r.is_match)
+            negative_pct = (negative_matches / negative_total * 100) if negative_total else 0.0
+            print_summary_line(
+                threshold,
+                matches,
+                total,
+                match_pct,
+                positive_matches,
+                positive_total,
+                positive_pct,
+                negative_matches,
+                negative_total,
+                negative_pct,
+                algo_name
+            )
         all_results_by_algo[algo_name] = all_results
     export_all_results_to_excel(all_results_by_algo, filename="phonetic_results.xlsx")
     save_cache()
