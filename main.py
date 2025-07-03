@@ -1,4 +1,4 @@
-from typing import List,  Callable
+from typing import List,  Callable, Tuple
 
 from compare_phonetic import (
     compare_phonetic_texts,
@@ -95,6 +95,23 @@ def build_algorithm_results_from_groups(groups: List[ThresholdResultsGroup], alg
     algo_name = getattr(algorithm_fn, '__name__', str(algorithm_fn))
     return AlgorithmResults(name=algo_name, results=groups)
 
+
+
+def split_matches_from_algorithm_results(algorithm_results: AlgorithmResults) -> Tuple[List[ComparisonResult], List[ComparisonResult]]:
+    """
+    Dada una instancia de AlgorithmResults, retorna una tupla con dos listas:
+    - La primera lista contiene los ComparisonResult que hicieron match (is_match=True)
+    - La segunda lista contiene los que no hicieron match (is_match=False)
+    """
+    matches: List[ComparisonResult] = []
+    non_matches: List[ComparisonResult] = []
+    for group in algorithm_results.results:
+        for result in group.results:
+            if result.is_match:
+                matches.append(result)
+            else:
+                non_matches.append(result)
+    return matches, non_matches
 
 
 def main():
