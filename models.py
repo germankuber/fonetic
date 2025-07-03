@@ -188,3 +188,8 @@ class ThresholdResultsGroup(BaseModel):
         ]
 
 
+
+class AlgorithmResults(BaseModel):
+    name: str
+    results: List[ThresholdResultsGroup]
+

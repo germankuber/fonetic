@@ -200,3 +200,66 @@ def export_all_algorithms_to_json(all_results_by_algo: dict, filename: str):
             })
     with open(filename, "w", encoding="utf-8") as f:
         json.dump(export, f, ensure_ascii=False)
+def print_algorithm_results_summary(
+    threshold_groups: List[ThresholdResultsGroup],
+    algorithm_name: str
+):
+    """
+    Imprime el resumen y estructura los resultados para JSON.
+    """
+    all_structured_results = []
+    for group in threshold_groups:
+        threshold_results = group.results
+        threshold = group.threshold
+        total = len(threshold_results)
+        matches = sum(1 for r in threshold_results if r.is_match)
+        non_matches = total - matches
+        match_pct = (matches / total * 100) if total else 0.0
+        non_match_pct = (non_matches / total * 100) if total else 0.0
+        positive_total = sum(1 for r in threshold_results if r.should_be == ComparisonShouldBe.Positive)
+        positive_matches = sum(1 for r in threshold_results if r.should_be == ComparisonShouldBe.Positive and r.is_match)
+        positive_pct = (positive_matches / positive_total * 100) if positive_total else 0.0
+        negative_total = sum(1 for r in threshold_results if r.should_be == ComparisonShouldBe.Negative)
+        negative_matches = sum(1 for r in threshold_results if r.should_be == ComparisonShouldBe.Negative and r.is_match)
+        negative_pct = (negative_matches / negative_total * 100) if negative_total else 0.0
+        print_summary_line(
+            threshold,
+            matches,
+            total,
+            match_pct,
+            positive_matches,
+            positive_total,
+            positive_pct,
+            negative_matches,
+            negative_total,
+            negative_pct,
+            algorithm_name
+        )
+        group_tmp = group
+        pos_no_match = [[p.brand_1, p.brand_2] for p in group_tmp.positive_non_matches()]
+        pos_yes_match = [[r.comparison.brand_1.processed.original, r.comparison.brand_2.processed.original]
+                         for r in threshold_results if r.should_be == ComparisonShouldBe.Positive and r.is_match]
+        neg_no_match = [[r.comparison.brand_1.processed.original, r.comparison.brand_2.processed.original]
+                        for r in threshold_results if r.should_be == ComparisonShouldBe.Negative and not r.is_match]
+        neg_yes_match = [[p.brand_1, p.brand_2] for p in group_tmp.negative_non_matches()]
+        all_structured_results.append({
+            "threshold": threshold,
+            "algorithm": algorithm_name,
+            "total": total,
+            "matches": matches,
+            "match_pct": match_pct,
+            "non_matches": non_matches,
+            "non_match_pct": non_match_pct,
+            "positive_total": positive_total,
+            "positive_matches": positive_matches,
+            "positive_pct": positive_pct,
+            "negative_total": negative_total,
+            "negative_matches": negative_matches,
+            "negative_pct": negative_pct,
+            "POS_NO_MATCH": pos_no_match,
+            "POS_YES_MATCH": pos_yes_match,
+            "NEG_NO_MATCH": neg_no_match,
+            "NEG_YES_MATCH": neg_yes_match
+        })
+    save_structured_results_json(all_structured_results)
+
