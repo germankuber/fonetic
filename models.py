@@ -104,13 +104,6 @@ class ThresholdResultsGroup(BaseModel):
     algorithms: List[str] = []  # List of algorithm names used
 
     def __init__(self, threshold: float, results: List[ComparisonResult], algorithms: List[str] = []):
-        # Set is_match for each result according to the logic
-        # for r in results:
-        #     if r.should_be == ComparisonShouldBe.Positive:
-        #         r.is_match = r.similarity >= threshold
-        #     if r.should_be == ComparisonShouldBe.Negative:
-        #         r.is_match =  r.similarity < threshold
-        # Initialize the base class with the provided threshold, results, and algorithms
         super().__init__(threshold=threshold, results=results, algorithms=algorithms)
 
     def positive_percentage(self) -> float:
