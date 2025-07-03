@@ -19,6 +19,7 @@ from models import (
 )
 from print_utils import print_summary
 from process import convert_array_to_phonetic_results, load_cache, save_cache
+from utils_export import export_algorithm_results_to_json
 from values import (fail_1, fail_2, success_1, success_2)
 # Wrapper functions for algorithms
 def compare_seq_matcher(a: PhoneticText, b: PhoneticText) -> PhoneticComparisonResult:
@@ -125,6 +126,7 @@ def main():
     save_cache()
 
     print_summary(all_algorithm_results)
+    export_algorithm_results_to_json(all_algorithm_results, "phonetic_structured_results.json")
 
 
     
