@@ -1,9 +1,4 @@
-from typing import List, Dict, Callable, Tuple, Optional
-from pydantic import BaseModel
-import itertools
-import pandas as pd
-from termcolor import colored
-import json
+from typing import List,  Callable
 
 from compare_phonetic import (
     compare_phonetic_texts,
@@ -20,16 +15,14 @@ from models import (
     Comparison,
     ComparisonShouldBe,
     ThresholdResultsGroup,
-    ComparisonResult,  # Importo ComparisonResult desde models.py
+    ComparisonResult,  
 )
 from process import convert_array_to_phonetic_results, load_cache, save_cache
 from values import (fail_1, fail_2, success_1, success_2)
 from utils_export import (
-    export_all_results_to_excel,
     print_summary_line,
     save_structured_results_json,
     get_structured_results_for_json,
-    export_threshold_groups_to_json,
     export_all_algorithms_to_json
 )
 # Wrapper functions for algorithms
