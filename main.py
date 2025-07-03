@@ -38,6 +38,25 @@ def compare_combined(a: PhoneticText, b: PhoneticText) -> PhoneticComparisonResu
     return compare_phonetic_texts_combined(a, b)
 
 
+def get_threshold_results(comparisons: List[Comparison], algorithm_fn: Callable, threshold: float) -> ThresholdResultsGroup:
+    """
+    Aplica el algoritmo a todos los pares para un threshold específico y devuelve un ThresholdResultsGroup.
+    """
+    threshold_results = []
+    algo_name_inner = getattr(algorithm_fn, '__name__', str(algorithm_fn))
+    for comparison in comparisons:
+        result: PhoneticComparisonResult = algorithm_fn(comparison.brand_1.phonetic, comparison.brand_2.phonetic)
+        similarity = result.get_similarity()
+        result_obj = ComparisonResult(
+            comparison=comparison,
+            threshold=threshold,
+            similarity=similarity,
+            should_be=comparison.comparison_should_be
+        )
+        threshold_results.append(result_obj)
+    return ThresholdResultsGroup(threshold=threshold, results=threshold_results, algorithms=[algo_name_inner])
+
+
 def apply_algorithm_with_thresholds(
     comparisons: List[Comparison],
     algorithm_fn: Callable,
@@ -47,23 +66,10 @@ def apply_algorithm_with_thresholds(
     Aplica el algoritmo a todos los pares para cada threshold y devuelve un objeto AlgorithmResults.
     """
     thresholds = [0.3, 0.4, 0.5, 0.6, 0.7, 0.8]
-    if algo_name is None:
-        algo_name = getattr(algorithm_fn, '__name__', str(algorithm_fn))
     all_results = []
     for threshold in thresholds:
-        threshold_results = []
-        for comparison in comparisons:
-            result: PhoneticComparisonResult = algorithm_fn(comparison.brand_1.phonetic, comparison.brand_2.phonetic)
-            similarity = result.get_similarity()
-            result_obj = ComparisonResult(
-                comparison=comparison,
-                threshold=threshold,
-                similarity=similarity,
-                should_be=comparison.comparison_should_be
-            )
-            threshold_results.append(result_obj)
-        all_results.append(ThresholdResultsGroup(threshold=threshold, results=threshold_results, algorithms=[algo_name]))
-    return AlgorithmResults(name=algo_name, results=all_results)
+        all_results.append(get_threshold_results(comparisons, algorithm_fn, threshold))
+    return build_algorithm_results_from_groups(all_results, algorithm_fn)
 
 
 def compute_algorithm_results(comparisons: List[Comparison], algorithm_fn: Callable, thresholds: list) -> List[ThresholdResultsGroup]:
@@ -86,6 +92,15 @@ def compute_algorithm_results(comparisons: List[Comparison], algorithm_fn: Calla
             threshold_results.append(result_obj)
         all_results.append(ThresholdResultsGroup(threshold=threshold, results=threshold_results, algorithms=[getattr(algorithm_fn, '__name__', str(algorithm_fn))]))
     return all_results
+
+
+
+def build_algorithm_results_from_groups(groups: List[ThresholdResultsGroup], algorithm_fn: Callable) -> AlgorithmResults:
+    """
+    Construye un AlgorithmResults a partir de una lista de ThresholdResultsGroup y una función de algoritmo.
+    """
+    algo_name = getattr(algorithm_fn, '__name__', str(algorithm_fn))
+    return AlgorithmResults(name=algo_name, results=groups)
 
 
 
@@ -123,13 +138,19 @@ def main():
         )
         all_algorithm_results.append(algo_results)
 
+    results = get_threshold_results(comparisons=comparisons, algorithm_fn=compare_combined, threshold=0.7)
+    result_to_print = [build_algorithm_results_from_groups([results], compare_combined)]
     save_cache()
+
+
+
 
     print_summary(all_algorithm_results)
     export_algorithm_results_to_json(all_algorithm_results, "phonetic_structured_results.json")
 
-
-    
+    print("====================================================================================================================================================")
+    print_summary(result_to_print)
+    export_algorithm_results_to_json(result_to_print, "phonetic_structured_results.json") 
 
 
 if __name__ == "__main__":
