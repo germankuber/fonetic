@@ -143,38 +143,77 @@ def main():
     negative_total = sum(1 for c in comparisons if c.comparison_should_be == ComparisonShouldBe.Negative)
     # print(f"Positivos esperados: {positive_total} | Negativos esperados: {negative_total}")
         
-    all_algorithm_results: List[AlgorithmResults] = []
-    for algo_name, algo_fn in algorithms:
-        algo_results = apply_algorithm_with_thresholds(
-            comparisons=comparisons,
-            algorithm_fn=algo_fn,
-            algo_name=algo_name
-        )
-        all_algorithm_results.append(algo_results)
-
-    # result_group = get_threshold_results(comparisons=comparisons, algorithm_fn=compare_combined, threshold=0.7)
-    # result_to_print = [build_algorithm_results_from_groups([result_group], compare_combined)]
-    # print_summary(result_to_print)
-    # export_algorithm_results_to_json(result_to_print, "phonetic_structured_results.json") 
-    # amount_of_is_match = sum(1 for r in result_group.results if r.is_match)
-    # print(f"Total de matches: {amount_of_is_match} de {len(result_group.results)}")
-
-    # print("====================================================================================================================================================")
-
-
-    # result_to_print = [build_algorithm_results_from_groups([result_group], compare_combined)]
-    # print_summary(result_to_print)
-    # export_algorithm_results_to_json(result_to_print, "phonetic_structured_results.json") 
-    # matches_results , not_matches_results = split_matches_from_algorithm_results([result_group])
-    # # save_cache()
-
-
-    # result_group_comparison = [success_results.comparison for success_results in matches_results ]
-    # not_matches_results_comparison = [fail_results.comparison for fail_results in not_matches_results ]
     # all_algorithm_results: List[AlgorithmResults] = []
     # for algo_name, algo_fn in algorithms:
     #     algo_results = apply_algorithm_with_thresholds(
-    #         comparisons=result_group_comparison,
+    #         comparisons=comparisons,
+    #         algorithm_fn=algo_fn,
+    #         algo_name=algo_name
+    #     )
+    #     all_algorithm_results.append(algo_results)
+
+    # result_group = get_threshold_results(comparisons=comparisons, algorithm_fn=compare_combined, threshold=0.7)
+    result_group = get_threshold_results(comparisons=comparisons, algorithm_fn=compare_seq_matcher, threshold=0.5)
+    result_to_print = [build_algorithm_results_from_groups([result_group], compare_combined)]
+    print_summary(result_to_print)
+    export_algorithm_results_to_json(result_to_print, "phonetic_structured_results.json") 
+    # amount_of_is_match = sum(1 for r in result_group.results if r.is_match)
+    # print(f"Total de matches: {amount_of_is_match} de {len(result_group.results)}")
+
+    print("**********************************************************************************************************************")
+
+
+    # result_to_print = [build_algorithm_results_from_groups([result_group], compare_combined)]
+    # print_summary(result_to_print)
+    # export_algorithm_results_to_json(result_to_print, "phonetic_structured_results.json") 
+    matches_results , not_matches_results = split_matches_from_algorithm_results([result_group])
+    # # save_cache()
+
+
+    match_result_group_comparison = [success_results.comparison for success_results in matches_results ]
+    not_matches_results_comparison = [fail_results.comparison for fail_results in not_matches_results ]
+
+
+    result_group_first = get_threshold_results(comparisons=match_result_group_comparison, algorithm_fn=compare_levenshtein, threshold=0.4)
+    result_to_print = [build_algorithm_results_from_groups([result_group_first], compare_combined)]
+    print_summary(result_to_print)
+    export_algorithm_results_to_json(result_to_print, "phonetic_structured_results.json") 
+
+    print("**********************************************************************************************************************") 
+
+    result_group = get_threshold_results(comparisons=not_matches_results_comparison, algorithm_fn=compare_levenshtein, threshold=0.3)
+    result_to_print = [build_algorithm_results_from_groups([result_group], compare_combined)]
+    print_summary(result_to_print)
+    export_algorithm_results_to_json(result_to_print, "phonetic_structured_results.json") 
+
+
+    print("**********************************************************************************************************************") 
+
+
+    
+
+    matches_results , _ = split_matches_from_algorithm_results([result_group])
+
+    result_group = get_threshold_results(comparisons=[success_results.comparison for success_results in matches_results ], algorithm_fn=compare_jaro_winkler, threshold=0.7)
+    result_to_print = [build_algorithm_results_from_groups([result_group], compare_combined)]
+    print_summary(result_to_print)
+    export_algorithm_results_to_json(result_to_print, "phonetic_structured_results.json") 
+
+
+
+    print("**********************************************************************************************************************") 
+    _ , no_match_results = split_matches_from_algorithm_results([result_group_first])
+
+    # combine  =[success_results.comparison for success_results in no_match_results ]
+    result_group = get_threshold_results(comparisons=[success_results.comparison for success_results in no_match_results ], algorithm_fn=compare_levenshtein, threshold=0.3)
+    result_to_print = [build_algorithm_results_from_groups([result_group], compare_combined)]
+    print_summary(result_to_print)
+    export_algorithm_results_to_json(result_to_print, "phonetic_structured_results.json") 
+
+    # all_algorithm_results: List[AlgorithmResults] = []
+    # for algo_name, algo_fn in algorithms:
+    #     algo_results = apply_algorithm_with_thresholds(
+    #         comparisons=combine,
     #         algorithm_fn=algo_fn,
     #         algo_name=algo_name
     #     )
@@ -186,8 +225,8 @@ def main():
     # export_algorithm_results_to_json(all_algorithm_results, "phonetic_structured_results.json")
 
     # print("====================================================================================================================================================")
-    print_summary(all_algorithm_results)
-    export_algorithm_results_to_json(all_algorithm_results, "phonetic_structured_results.json") 
+    # print_summary(all_algorithm_results)
+    # export_algorithm_results_to_json(all_algorithm_results, "phonetic_structured_results.json") 
 
 if __name__ == "__main__":
     main()

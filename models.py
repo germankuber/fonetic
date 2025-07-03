@@ -79,13 +79,21 @@ class ComparisonResult(BaseModel):
 
     def __init__(self, **data):
         super().__init__(**data)
-        # should_match: did the result match the expectation?
         if self.should_be == ComparisonShouldBe.Positive:
             self.should_match = self.similarity >= self.threshold
-        else:  # Negative
+        else: 
             self.should_match = self.similarity < self.threshold
-        self.is_match = self.similarity >= self.threshold
+
         
+        self.is_match = self.similarity >= self.threshold
+        # if self.is_match != self.should_match:
+        #     from termcolor import colored
+        #     text = f"{self.comparison.brand_1.processed.original} vs {self.comparison.brand_2.processed.original} | "
+        #     if self.should_be == ComparisonShouldBe.Positive:
+        #         print(colored(text, 'green'))
+        #     else:
+        #         print(colored(text, 'red'))
+
 
 class BrandPairSimilarity(BaseModel):
     brand_1: str
