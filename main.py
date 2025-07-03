@@ -138,8 +138,8 @@ def main():
 
 
 
-    print_summary(all_algorithm_results)
-    export_algorithm_results_to_json(all_algorithm_results, "phonetic_structured_results.json")
+    # print_summary(all_algorithm_results)
+    # export_algorithm_results_to_json(all_algorithm_results, "phonetic_structured_results.json")
 
     print("====================================================================================================================================================")
 
