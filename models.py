@@ -84,6 +84,8 @@ class BrandPairSimilarity(BaseModel):
     brand_2: str
     similarity: float
 
+    is_match:bool
+
 class BrandPair(BaseModel):
     brand_1: str
     brand_2: str
@@ -98,8 +100,9 @@ class ThresholdResultsGroup(BaseModel):
         for r in results:
             if r.should_be == ComparisonShouldBe.Positive:
                 r.is_match = r.similarity >= threshold
-            else:
-                r.is_match = r.similarity < threshold
+            if r.should_be == ComparisonShouldBe.Negative:
+                r.is_match =  r.similarity < threshold
+        # Initialize the base class with the provided threshold, results, and algorithms
         super().__init__(threshold=threshold, results=results, algorithms=algorithms)
 
     def positive_percentage(self) -> float:
@@ -156,7 +159,8 @@ class ThresholdResultsGroup(BaseModel):
             BrandPairSimilarity(
                 brand_1=r.comparison.brand_1.processed.original,
                 brand_2=r.comparison.brand_2.processed.original,
-                similarity=r.similarity
+                similarity=r.similarity,
+                is_match=r.is_match
             )
             for r in self.results
             if r.should_be == ComparisonShouldBe.Positive and not r.is_match
@@ -176,7 +180,8 @@ class ThresholdResultsGroup(BaseModel):
             BrandPairSimilarity(
                 brand_1=r.comparison.brand_1.processed.original,
                 brand_2=r.comparison.brand_2.processed.original,
-                similarity=r.similarity
+                similarity=r.similarity,
+                                is_match=r.is_match
             )
             for r in self.results
             if r.should_be == ComparisonShouldBe.Negative and not r.is_match
