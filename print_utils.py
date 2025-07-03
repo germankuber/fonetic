@@ -21,19 +21,20 @@ def print_summary_line(threshold, matches, total, match_pct, positive_matches, p
         f"Algoritmo: {algorithm_name}"
     )
     print(resumen)
-def print_all_algorithm_summaries(all_algorithm_results: list):
+def print_all_algorithm_summaries(all_algorithm_results: List[AlgorithmResults]):
+    all_algorithm_results = list(all_algorithm_results)
     for algo_results in all_algorithm_results:
         for group in algo_results.results:
-            threshold_results = group.results
             threshold = group.threshold
-            total = len(threshold_results)
-            matches = sum(1 for r in threshold_results if r.is_match)
+            total = len(group.results)
+            matches = sum(1 for r in group.results if r.is_match)
             match_pct = (matches / total * 100) if total else 0.0
-            positive_total = sum(1 for r in threshold_results if r.should_be == ComparisonShouldBe.Positive)
-            positive_matches = sum(1 for r in threshold_results if r.should_be == ComparisonShouldBe.Positive and r.is_match)
+            # Usar los métodos del grupo para obtener los totales correctos
+            positive_total = group.positive_total()
+            positive_matches = group.positive_match_count()
             positive_pct = (positive_matches / positive_total * 100) if positive_total else 0.0
-            negative_total = sum(1 for r in threshold_results if r.should_be == ComparisonShouldBe.Negative)
-            negative_matches = sum(1 for r in threshold_results if r.should_be == ComparisonShouldBe.Negative and r.is_match)
+            negative_total = group.negative_total()
+            negative_matches = group.negative_match_count()
             negative_pct = (negative_matches / negative_total * 100) if negative_total else 0.0
             print_summary_line(
                 threshold,

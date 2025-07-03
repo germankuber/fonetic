@@ -65,6 +65,11 @@ class Comparison(BaseModel):
     comparison_should_be: ComparisonShouldBe
 
 class ComparisonResult(BaseModel):
+    def is_correct(self) -> bool:
+        """
+        Returns True if the algorithm's match decision (is_match) matches the expected (should_match).
+        """
+        return self.should_match == self.is_match
     comparison: Comparison
     threshold: float
     similarity: float
@@ -74,13 +79,12 @@ class ComparisonResult(BaseModel):
 
     def __init__(self, **data):
         super().__init__(**data)
-        # Set is_match according to the logic
+        # should_match: did the result match the expectation?
         if self.should_be == ComparisonShouldBe.Positive:
             self.should_match = self.similarity >= self.threshold
-        else:
+        else:  # Negative
             self.should_match = self.similarity < self.threshold
-
-        self.is_match = self.similarity < self.threshold
+        self.is_match = self.similarity >= self.threshold
         
 
 class BrandPairSimilarity(BaseModel):

@@ -139,6 +139,9 @@ def main():
     for b1, b2 in zip(fail_results_1, fail_results_2):
         comparisons.append(Comparison(brand_1=b1, brand_2=b2, comparison_should_be=ComparisonShouldBe.Negative))
     print(f"Total comparisons: {len(comparisons)}")
+    positive_total = sum(1 for c in comparisons if c.comparison_should_be == ComparisonShouldBe.Positive)
+    negative_total = sum(1 for c in comparisons if c.comparison_should_be == ComparisonShouldBe.Negative)
+    print(f"Positivos esperados: {positive_total} | Negativos esperados: {negative_total}")
         
     all_algorithm_results: List[AlgorithmResults] = []
     for algo_name, algo_fn in algorithms:
@@ -149,8 +152,11 @@ def main():
         )
         all_algorithm_results.append(algo_results)
 
-    # result_group = get_threshold_results(comparisons=comparisons, algorithm_fn=compare_combined, threshold=0.7)
-    # matches_results , not_matches_results = split_matches_from_algorithm_results([result_group])
+    result_group = get_threshold_results(comparisons=comparisons, algorithm_fn=compare_combined, threshold=0.7)
+    # result_to_print = [build_algorithm_results_from_groups([result_group], compare_combined)]
+    # print_summary(result_to_print)
+    # export_algorithm_results_to_json(result_to_print, "phonetic_structured_results.json") 
+    matches_results , not_matches_results = split_matches_from_algorithm_results([result_group])
     # save_cache()
 
 
@@ -167,13 +173,13 @@ def main():
 
 
 
-    print_summary(all_algorithm_results)
-    export_algorithm_results_to_json(all_algorithm_results, "phonetic_structured_results.json")
+    # print_summary(all_algorithm_results)
+    # export_algorithm_results_to_json(all_algorithm_results, "phonetic_structured_results.json")
 
-    print("====================================================================================================================================================")
-    # result_to_print = [build_algorithm_results_from_groups([result_group], compare_combined)]
-    # print_summary(result_to_print)
-    # export_algorithm_results_to_json(result_to_print, "phonetic_structured_results.json") 
+    # print("====================================================================================================================================================")
+    result_to_print = [build_algorithm_results_from_groups([result_group], compare_combined)]
+    print_summary(result_to_print)
+    export_algorithm_results_to_json(result_to_print, "phonetic_structured_results.json") 
 
 
 
