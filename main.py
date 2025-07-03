@@ -62,9 +62,6 @@ def apply_algorithm_with_thresholds(
     algorithm_fn: Callable,
     algo_name: str = None
 ) -> AlgorithmResults:
-    """
-    Aplica el algoritmo a todos los pares para cada threshold y devuelve un objeto AlgorithmResults.
-    """
     thresholds = [0.3, 0.4, 0.5, 0.6, 0.7, 0.8]
     all_results = []
     for threshold in thresholds:
@@ -73,7 +70,6 @@ def apply_algorithm_with_thresholds(
 
 
 def compute_algorithm_results(comparisons: List[Comparison], algorithm_fn: Callable, thresholds: list) -> List[ThresholdResultsGroup]:
-    # Calcula la similitud una sola vez por par
     results_per_pair = []
     for comparison in comparisons:
         result: PhoneticComparisonResult = algorithm_fn(comparison.brand_1.phonetic, comparison.brand_2.phonetic)
@@ -96,9 +92,6 @@ def compute_algorithm_results(comparisons: List[Comparison], algorithm_fn: Calla
 
 
 def build_algorithm_results_from_groups(groups: List[ThresholdResultsGroup], algorithm_fn: Callable) -> AlgorithmResults:
-    """
-    Construye un AlgorithmResults a partir de una lista de ThresholdResultsGroup y una función de algoritmo.
-    """
     algo_name = getattr(algorithm_fn, '__name__', str(algorithm_fn))
     return AlgorithmResults(name=algo_name, results=groups)
 
@@ -149,6 +142,7 @@ def main():
     export_algorithm_results_to_json(all_algorithm_results, "phonetic_structured_results.json")
 
     print("====================================================================================================================================================")
+
     print_summary(result_to_print)
     export_algorithm_results_to_json(result_to_print, "phonetic_structured_results.json") 
 
