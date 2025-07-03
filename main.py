@@ -17,7 +17,7 @@ from models import (
     ThresholdResultsGroup,
     ComparisonResult,  
 )
-from print_utils import print_all_algorithm_summaries, print_best_option_summary, print_summary
+from print_utils import print_summary
 from process import convert_array_to_phonetic_results, load_cache, save_cache
 from values import (fail_1, fail_2, success_1, success_2)
 # Wrapper functions for algorithms
