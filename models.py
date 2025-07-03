@@ -69,15 +69,19 @@ class ComparisonResult(BaseModel):
     threshold: float
     similarity: float
     is_match: bool = False
+    should_match: bool = False
     should_be: ComparisonShouldBe
 
     def __init__(self, **data):
         super().__init__(**data)
         # Set is_match according to the logic
         if self.should_be == ComparisonShouldBe.Positive:
-            self.is_match = self.similarity >= self.threshold
+            self.should_match = self.similarity >= self.threshold
         else:
-            self.is_match = self.similarity < self.threshold
+            self.should_match = self.similarity < self.threshold
+
+        self.is_match = self.similarity < self.threshold
+        
 
 class BrandPairSimilarity(BaseModel):
     brand_1: str
