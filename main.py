@@ -293,6 +293,90 @@ def get_structured_results_for_json(comparisons: List[Comparison], algorithms: L
     return structured_results
 
 
+def compute_algorithm_results(comparisons: List[Comparison], algorithm_fn: Callable, thresholds: list) -> List[ThresholdResultsGroup]:
+    # Calcula la similitud una sola vez por par
+    results_per_pair = []
+    for comparison in comparisons:
+        result: PhoneticComparisonResult = algorithm_fn(comparison.brand_1.phonetic, comparison.brand_2.phonetic)
+        similarity = result.get_similarity()
+        results_per_pair.append((comparison, similarity))
+    all_results = []
+    for threshold in thresholds:
+        threshold_results = []
+        for comparison, similarity in results_per_pair:
+            result_obj = ComparisonResult(
+                comparison=comparison,
+                threshold=threshold,
+                similarity=similarity,
+                should_be=comparison.comparison_should_be
+            )
+            threshold_results.append(result_obj)
+        all_results.append(ThresholdResultsGroup(threshold=threshold, results=threshold_results, algorithms=[getattr(algorithm_fn, '__name__', str(algorithm_fn))]))
+    return all_results
+
+def export_threshold_groups_to_json(groups: List[ThresholdResultsGroup], algorithm_name: str, filename: str):
+    import json
+    export = []
+    for group in groups:
+        pos_no_match = [[p.brand_1, p.brand_2] for p in group.positive_non_matches()]
+        pos_yes_match = [[r.comparison.brand_1.processed.original, r.comparison.brand_2.processed.original]
+                         for r in group.results if r.should_be == ComparisonShouldBe.Positive and r.is_match]
+        neg_no_match = [[r.comparison.brand_1.processed.original, r.comparison.brand_2.processed.original]
+                        for r in group.results if r.should_be == ComparisonShouldBe.Negative and not r.is_match]
+        neg_yes_match = [[p.brand_1, p.brand_2] for p in group.negative_non_matches()]
+        export.append({
+            "threshold": group.threshold,
+            "algorithm": algorithm_name,
+            "total": len(group.results),
+            "matches": sum(1 for r in group.results if r.is_match),
+            "match_pct": group.positive_match_count() + group.negative_match_count() / len(group.results) * 100 if group.results else 0.0,
+            "positive_total": group.positive_total(),
+            "positive_matches": group.positive_match_count(),
+            "positive_pct": group.positive_percentage(),
+            "negative_total": group.negative_total(),
+            "negative_matches": group.negative_match_count(),
+            "negative_pct": group.negative_percentage(),
+            "POS_NO_MATCH": pos_no_match,
+            "POS_YES_MATCH": pos_yes_match,
+            "NEG_NO_MATCH": neg_no_match,
+            "NEG_YES_MATCH": neg_yes_match
+        })
+    with open(filename, "w", encoding="utf-8") as f:
+        json.dump(export, f, ensure_ascii=False)
+
+
+def export_all_algorithms_to_json(all_results_by_algo: dict, filename: str):
+    import json
+    export = []
+    for algo_name, groups in all_results_by_algo.items():
+        for group in groups:
+            pos_no_match = [[p.brand_1, p.brand_2] for p in group.positive_non_matches()]
+            pos_yes_match = [[r.comparison.brand_1.processed.original, r.comparison.brand_2.processed.original]
+                             for r in group.results if r.should_be == ComparisonShouldBe.Positive and r.is_match]
+            neg_no_match = [[r.comparison.brand_1.processed.original, r.comparison.brand_2.processed.original]
+                            for r in group.results if r.should_be == ComparisonShouldBe.Negative and not r.is_match]
+            neg_yes_match = [[p.brand_1, p.brand_2] for p in group.negative_non_matches()]
+            export.append({
+                "threshold": group.threshold,
+                "algorithm": algo_name,
+                "total": len(group.results),
+                "matches": sum(1 for r in group.results if r.is_match),
+                "match_pct": (group.positive_match_count() + group.negative_match_count()) / len(group.results) * 100 if group.results else 0.0,
+                "positive_total": group.positive_total(),
+                "positive_matches": group.positive_match_count(),
+                "positive_pct": group.positive_percentage(),
+                "negative_total": group.negative_total(),
+                "negative_matches": group.negative_match_count(),
+                "negative_pct": group.negative_percentage(),
+                "POS_NO_MATCH": pos_no_match,
+                "POS_YES_MATCH": pos_yes_match,
+                "NEG_NO_MATCH": neg_no_match,
+                "NEG_YES_MATCH": neg_yes_match
+            })
+    with open(filename, "w", encoding="utf-8") as f:
+        json.dump(export, f, ensure_ascii=False)
+
+
 def main():
     load_cache()
 
@@ -375,6 +459,13 @@ def main():
     # Generar y guardar el JSON estructurado usando la nueva función
     structured_results = get_structured_results_for_json(comparisons, algorithms)
     save_structured_results_json(structured_results)
+
+    thresholds = [0.3, 0.4, 0.5, 0.6, 0.7, 0.8]
+    all_results_by_algo = {}
+    for algo_name, algo_fn in algorithms:
+        groups = compute_algorithm_results(comparisons, algo_fn, thresholds)
+        all_results_by_algo[algo_name] = groups
+    export_all_algorithms_to_json(all_results_by_algo, "phonetic_structured_results.json")
 
 if __name__ == "__main__":
     main()
