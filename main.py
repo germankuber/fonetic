@@ -60,18 +60,48 @@ def apply_algorithm_with_thresholds(
     for threshold in thresholds:
         threshold_results = []
         for comparison in comparisons:
-
             result: PhoneticComparisonResult = algorithm_fn(comparison.brand_1.phonetic, comparison.brand_2.phonetic)
             similarity = result.get_similarity()  
-            is_match = (similarity >= threshold) if comparison.comparison_should_be == ComparisonShouldBe.Positive else (similarity < threshold)
-            print(f"Algorithm: {algorithm_name}, Threshold: {threshold}, Similarity: {similarity}, match: {is_match},  should be: {comparison.comparison_should_be.name}")
-
-            threshold_results.append(ComparisonResult(
-                comparison=comparison,
-                threshold=threshold,
-                similarity=similarity,
-                should_be=comparison.comparison_should_be
-            ))
+            result_obj = ComparisonResult(
+                    comparison=comparison,
+                    threshold=threshold,
+                    similarity=similarity,
+                    should_be=comparison.comparison_should_be
+                )
+            threshold_results.append(result_obj)
+            # Print result with color depending on match
+            msg = f"Algorithm: {algorithm_name}, Threshold: {threshold}, Similarity: {similarity:.2f}, match: {result_obj.is_match}, should be: {comparison.comparison_should_be.name}"
+            # if result_obj.is_match:
+            #     print(colored(msg, 'green'))
+            # else:
+            #     print(colored(msg, 'red'))
+        # Imprimir solo una línea de resumen por threshold y algoritmo, discriminando por positivos y negativos
+        total = len(threshold_results)
+        matches = sum(1 for r in threshold_results if r.is_match)
+        non_matches = total - matches
+        match_pct = (matches / total * 100) if total else 0.0
+        non_match_pct = (non_matches / total * 100) if total else 0.0
+        # Positivos
+        positive_total = sum(1 for r in threshold_results if r.should_be == ComparisonShouldBe.Positive)
+        positive_matches = sum(1 for r in threshold_results if r.should_be == ComparisonShouldBe.Positive and r.is_match)
+        positive_pct = (positive_matches / positive_total * 100) if positive_total else 0.0
+        # Negativos
+        negative_total = sum(1 for r in threshold_results if r.should_be == ComparisonShouldBe.Negative)
+        negative_matches = sum(1 for r in threshold_results if r.should_be == ComparisonShouldBe.Negative and r.is_match)
+        negative_pct = (negative_matches / negative_total * 100) if negative_total else 0.0
+        print_summary_line(
+            threshold,
+            matches,
+            total,
+            match_pct,
+            positive_matches,
+            positive_total,
+            positive_pct,
+            negative_matches,
+            negative_total,
+            negative_pct,
+            algorithm_name
+        )
         all_results.append(ThresholdResultsGroup(threshold=threshold, results=threshold_results, algorithms=[algorithm_name]))
     return all_results
 
@@ -141,6 +171,26 @@ def export_all_results_to_excel(all_results_by_algo, filename="phonetic_results.
         summary_df.to_excel(writer, sheet_name="summary", index=False)
 
 
+def print_summary_line(threshold, matches, total, match_pct, positive_matches, positive_total, positive_pct, negative_matches, negative_total, negative_pct, algorithm_name):
+    matches_colored = colored(str(matches).rjust(2), 'green')
+    total_str = str(total).ljust(2)
+    match_pct_str = f"{match_pct:6.2f}%"
+    positive_matches_colored = colored(str(positive_matches).rjust(2), 'green')
+    positive_total_str = str(positive_total).ljust(2)
+    positive_pct_str = f"{positive_pct:6.2f}%"
+    negative_matches_colored = colored(str(negative_matches).rjust(2), 'cyan')
+    negative_total_str = str(negative_total).ljust(2)
+    negative_pct_str = f"{negative_pct:6.2f}%"
+    resumen = (
+        f"Resumen - Threshold: {str(threshold).ljust(4)} | "
+        f"Total: Matches: {matches_colored}/{total_str} ({match_pct_str}) | "
+        f"Positivos: {positive_matches_colored}/{positive_total_str} ({positive_pct_str}) | "
+        f"Negativos: {negative_matches_colored}/{negative_total_str} ({negative_pct_str}) | "
+        f"Algoritmo: {algorithm_name}"
+    )
+    print(resumen)
+
+
 def main():
     load_cache()
 
@@ -172,9 +222,54 @@ def main():
             comparisons=comparisons,
             algorithm_fn=algo_fn
         )
-      
+        all_results_by_algo[algo_name] = all_results
     export_all_results_to_excel(all_results_by_algo, filename="phonetic_results.xlsx")
     save_cache()
 
+
+    best_option = None
+    best_score = -float('inf')
+    for algo_name, all_results in all_results_by_algo.items():
+        for group in all_results:
+            pos_pct = group.positive_percentage()
+            neg_pct = group.negative_percentage()
+            # Score: prioriza positivos cercanos a 100, pero penaliza negativos bajos
+            score = pos_pct + 0.5 * neg_pct  # Puedes ajustar el peso de los negativos
+            if score > best_score:
+                best_score = score
+                best_option = (algo_name, group.threshold, pos_pct, neg_pct)
+    if best_option:
+        print("\nBest option:")
+        print(f"Algoritmo: {best_option[0]} | Threshold: {best_option[1]} | Positivos: {best_option[2]:.2f}% | Negativos: {best_option[3]:.2f}%")
+        print(f"BEST OPTION | Algoritmo: {best_option[0]} | Threshold: {best_option[1]} | Positivos: {best_option[2]:.2f}% | Negativos: {best_option[3]:.2f}%\n")
+        # Imprimir la línea de resumen completa de la best option
+        best_algo, best_threshold, _, _ = best_option
+        for group in all_results_by_algo[best_algo]:
+            if group.threshold == best_threshold:
+                matches = group.positive_match_count() + group.negative_match_count()
+                total = group.positive_total() + group.negative_total()
+                match_pct = (matches / total * 100) if total else 0.0
+                positive_matches = group.positive_match_count()
+                positive_total = group.positive_total()
+                positive_pct = (positive_matches / positive_total * 100) if positive_total else 0.0
+                negative_matches = group.negative_match_count()
+                negative_total = group.negative_total()
+                negative_pct = (negative_matches / negative_total * 100) if negative_total else 0.0
+                print_summary_line(
+                    best_threshold,
+                    matches,
+                    total,
+                    match_pct,
+                    positive_matches,
+                    positive_total,
+                    positive_pct,
+                    negative_matches,
+                    negative_total,
+                    negative_pct,
+                    best_algo
+                )
+                break
+
 if __name__ == "__main__":
     main()
+
