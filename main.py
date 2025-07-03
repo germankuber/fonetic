@@ -17,14 +17,9 @@ from models import (
     ThresholdResultsGroup,
     ComparisonResult,  
 )
+from print_utils import print_all_algorithm_summaries, print_best_option_summary, print_summary
 from process import convert_array_to_phonetic_results, load_cache, save_cache
 from values import (fail_1, fail_2, success_1, success_2)
-from utils_export import (
-    print_summary_line,
-    save_structured_results_json,
-    get_structured_results_for_json,
-    export_all_algorithms_to_json
-)
 # Wrapper functions for algorithms
 def compare_seq_matcher(a: PhoneticText, b: PhoneticText) -> PhoneticComparisonResult:
     return compare_phonetic_texts(a, b)
@@ -91,77 +86,7 @@ def compute_algorithm_results(comparisons: List[Comparison], algorithm_fn: Calla
         all_results.append(ThresholdResultsGroup(threshold=threshold, results=threshold_results, algorithms=[getattr(algorithm_fn, '__name__', str(algorithm_fn))]))
     return all_results
 
-def print_all_algorithm_summaries(all_algorithm_results: list):
-    for algo_results in all_algorithm_results:
-        for group in algo_results.results:
-            threshold_results = group.results
-            threshold = group.threshold
-            total = len(threshold_results)
-            matches = sum(1 for r in threshold_results if r.is_match)
-            match_pct = (matches / total * 100) if total else 0.0
-            positive_total = sum(1 for r in threshold_results if r.should_be == ComparisonShouldBe.Positive)
-            positive_matches = sum(1 for r in threshold_results if r.should_be == ComparisonShouldBe.Positive and r.is_match)
-            positive_pct = (positive_matches / positive_total * 100) if positive_total else 0.0
-            negative_total = sum(1 for r in threshold_results if r.should_be == ComparisonShouldBe.Negative)
-            negative_matches = sum(1 for r in threshold_results if r.should_be == ComparisonShouldBe.Negative and r.is_match)
-            negative_pct = (negative_matches / negative_total * 100) if negative_total else 0.0
-            print_summary_line(
-                threshold,
-                matches,
-                total,
-                match_pct,
-                positive_matches,
-                positive_total,
-                positive_pct,
-                negative_matches,
-                negative_total,
-                negative_pct,
-                algo_results.name
-            )
 
-def print_best_option_summary(all_algorithm_results):
-    best_option = None
-    best_score = -float('inf')
-    for algo_results in all_algorithm_results:
-        for group in algo_results.results:
-            pos_pct = group.positive_percentage()
-            neg_pct = group.negative_percentage()
-            score = pos_pct + 0.5 * neg_pct
-            if score > best_score:
-                best_score = score
-                best_option = (algo_results.name, group.threshold, pos_pct, neg_pct)
-    if best_option:
-        print("\nBest option:")
-        print(f"Algoritmo: {best_option[0]} | Threshold: {best_option[1]} | Positivos: {best_option[2]:.2f}% | Negativos: {best_option[3]:.2f}%")
-        print(f"BEST OPTION | Algoritmo: {best_option[0]} | Threshold: {best_option[1]} | Positivos: {best_option[2]:.2f}% | Negativos: {best_option[3]:.2f}%\n")
-        best_algo, best_threshold, _, _ = best_option
-        for algo_results in all_algorithm_results:
-            if algo_results.name == best_algo:
-                for group in algo_results.results:
-                    if group.threshold == best_threshold:
-                        matches = group.positive_match_count() + group.negative_match_count()
-                        total = group.positive_total() + group.negative_total()
-                        match_pct = (matches / total * 100) if total else 0.0
-                        positive_matches = group.positive_match_count()
-                        positive_total = group.positive_total()
-                        positive_pct = (positive_matches / positive_total * 100) if positive_total else 0.0
-                        negative_matches = group.negative_match_count()
-                        negative_total = group.negative_total()
-                        negative_pct = (negative_matches / negative_total * 100) if negative_total else 0.0
-                        print_summary_line(
-                            best_threshold,
-                            matches,
-                            total,
-                            match_pct,
-                            positive_matches,
-                            positive_total,
-                            positive_pct,
-                            negative_matches,
-                            negative_total,
-                            negative_pct,
-                            best_algo
-                        )
-                        break
 
 def main():
     load_cache()
@@ -188,7 +113,7 @@ def main():
         comparisons.append(Comparison(brand_1=b1, brand_2=b2, comparison_should_be=ComparisonShouldBe.Negative))
     print(f"Total comparisons: {len(comparisons)}")
         
-    all_algorithm_results = []
+    all_algorithm_results: List[AlgorithmResults] = []
     for algo_name, algo_fn in algorithms:
         algo_results = apply_algorithm_with_thresholds(
             comparisons=comparisons,
@@ -196,22 +121,13 @@ def main():
             algo_name=algo_name
         )
         all_algorithm_results.append(algo_results)
-    # Imprimir todos los resúmenes después de obtener todos los resultados
-    print_all_algorithm_summaries(all_algorithm_results)
+
     save_cache()
 
-    print_best_option_summary(all_algorithm_results)
+    print_summary(all_algorithm_results)
 
-    # Generar y guardar el JSON estructurado usando la nueva función
-    structured_results = get_structured_results_for_json(comparisons, algorithms)
-    save_structured_results_json(structured_results)
 
-    thresholds = [0.3, 0.4, 0.5, 0.6, 0.7, 0.8]
-    all_results_by_algo = {}
-    for algo_name, algo_fn in algorithms:
-        groups = compute_algorithm_results(comparisons, algo_fn, thresholds)
-        all_results_by_algo[algo_name] = groups
-    export_all_algorithms_to_json(all_results_by_algo, "phonetic_structured_results.json")
+    
 
 
 if __name__ == "__main__":
