@@ -4,14 +4,14 @@
     "thresholds": [
       {
         "threshold": 0.3,
-        "total": 43,
-        "matches": 43,
-        "positives": 37,
-        "positives_total": 37,
-        "positives_percent": 100.0,
-        "negatives": 6,
-        "negatives_total": 6,
-        "negatives_percent": 100.0,
+        "total": 72,
+        "matches": 68,
+        "positives": 41,
+        "positives_total": 42,
+        "positives_percent": 97.62,
+        "negatives": 27,
+        "negatives_total": 30,
+        "negatives_percent": 90.0,
         "positives_matched": [
           {
             "brand_1": "Coco Estudio",
@@ -27,6 +27,11 @@
             "brand_1": "Untop",
             "brand_2": "Top Garden",
             "similarity": 0.75
+          },
+          {
+            "brand_1": "Kokko",
+            "brand_2": "Coto",
+            "similarity": 0.545
           },
           {
             "brand_1": "Untop",
@@ -69,6 +74,11 @@
             "similarity": 0.5
           },
           {
+            "brand_1": "Cocoyerba",
+            "brand_2": "Ecoto",
+            "similarity": 0.429
+          },
+          {
             "brand_1": "Black Point Agency",
             "brand_2": "Super Black",
             "similarity": 1.0
@@ -107,6 +117,11 @@
             "brand_1": "Octo Pulse",
             "brand_2": "Octo",
             "similarity": 1.0
+          },
+          {
+            "brand_1": "Lil Khotto",
+            "brand_2": "Coto",
+            "similarity": 0.5
           },
           {
             "brand_1": "Turen",
@@ -197,14 +212,100 @@
             "brand_1": "Fratelli Tutti",
             "brand_2": "Fratelli",
             "similarity": 1.0
+          },
+          {
+            "brand_1": "Cabaña R.A.G (Casa)",
+            "brand_2": "De Pastura Mercado Consciente",
+            "similarity": 0.545
           }
         ],
-        "positives_not_matched": [],
+        "positives_not_matched": [
+          {
+            "brand_1": "Crybaby",
+            "brand_2": "Crabi",
+            "similarity": 0.267
+          }
+        ],
         "negatives_matched": [
           {
             "brand_1": "alma papier",
             "brand_2": "atea a",
             "similarity": 0.5
+          },
+          {
+            "brand_1": "alma papier",
+            "brand_2": "farm frites",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "alma papier",
+            "brand_2": "data manager",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "d sports",
+            "similarity": 0.429
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe moda",
+            "similarity": 0.444
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe",
+            "similarity": 0.444
+          },
+          {
+            "brand_1": "rybomli",
+            "brand_2": "droma",
+            "similarity": 0.429
+          },
+          {
+            "brand_1": "bohmteyo",
+            "brand_2": "coto",
+            "similarity": 0.308
+          },
+          {
+            "brand_1": "conforama",
+            "brand_2": "mañanas informales",
+            "similarity": 0.421
+          },
+          {
+            "brand_1": "sellit",
+            "brand_2": "el logista",
+            "similarity": 0.333
+          },
+          {
+            "brand_1": "olas",
+            "brand_2": "duoclean",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "richet",
+            "similarity": 0.4
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "vale",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "praemie",
+            "brand_2": "brum",
+            "similarity": 0.364
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "toradex",
+            "similarity": 0.333
+          },
+          {
+            "brand_1": "método /iates",
+            "brand_2": "dinatecnica",
+            "similarity": 0.375
           },
           {
             "brand_1": "gran fondo demendoza",
@@ -212,236 +313,34 @@
             "similarity": 0.364
           },
           {
-            "brand_1": "la napolitana",
-            "brand_2": "schock-ba helado artesanal",
-            "similarity": 0.571
+            "brand_1": "amrize",
+            "brand_2": "cristaparin",
+            "similarity": 0.353
           },
           {
-            "brand_1": "universidad nacional de hurlingham",
-            "brand_2": "comunidad coto super beneficios",
-            "similarity": 0.6
+            "brand_1": "amrize",
+            "brand_2": "tesla patricios",
+            "similarity": 0.4
           },
           {
-            "brand_1": "sabri y su tarot»",
-            "brand_2": "escudo de cristal",
-            "similarity": 0.5
-          },
-          {
-            "brand_1": "sabri y su tarot",
-            "brand_2": "gabriela pipman",
-            "similarity": 0.615
-          }
-        ],
-        "negatives_not_matched": []
-      },
-      {
-        "threshold": 0.4,
-        "total": 43,
-        "matches": 42,
-        "positives": 37,
-        "positives_total": 37,
-        "positives_percent": 100.0,
-        "negatives": 5,
-        "negatives_total": 6,
-        "negatives_percent": 83.33,
-        "positives_matched": [
-          {
-            "brand_1": "Coco Estudio",
-            "brand_2": "Coto",
-            "similarity": 0.75
-          },
-          {
-            "brand_1": "Garden Green",
-            "brand_2": "Top Garden",
-            "similarity": 1.0
-          },
-          {
-            "brand_1": "Untop",
-            "brand_2": "Top Garden",
-            "similarity": 0.75
-          },
-          {
-            "brand_1": "Untop",
-            "brand_2": "Top House",
-            "similarity": 0.75
-          },
-          {
-            "brand_1": "Bodevia",
-            "brand_2": "La Bodega",
-            "similarity": 0.769
-          },
-          {
-            "brand_1": "Crossbikes",
-            "brand_2": "Stone Cross",
-            "similarity": 0.783
-          },
-          {
-            "brand_1": "Salma Home Deco",
-            "brand_2": "Decor @ Home Studio",
-            "similarity": 1.0
-          },
-          {
-            "brand_1": "Topaz Banking",
-            "brand_2": "Top House",
-            "similarity": 0.5
-          },
-          {
-            "brand_1": "Forza",
-            "brand_2": "Bioforce",
-            "similarity": 0.615
-          },
-          {
-            "brand_1": "Decodam",
-            "brand_2": "decor@ Home Design",
-            "similarity": 0.5
-          },
-          {
-            "brand_1": "Koth Store",
-            "brand_2": "Coto",
-            "similarity": 0.5
-          },
-          {
-            "brand_1": "Black Point Agency",
-            "brand_2": "Super Black",
-            "similarity": 1.0
-          },
-          {
-            "brand_1": "Aquasmile",
-            "brand_2": "Aqua 90",
-            "similarity": 0.615
-          },
-          {
-            "brand_1": "Corte Oro",
-            "brand_2": "Escudo De Oro",
-            "similarity": 1.0
-          },
-          {
-            "brand_1": "Blanqueador Coco",
-            "brand_2": "Cotot",
+            "brand_1": "fracture  gaming",
+            "brand_2": "mega men",
             "similarity": 0.444
           },
           {
-            "brand_1": "Zona Sports",
-            "brand_2": "B Zona Bowling",
-            "similarity": 1.0
-          },
-          {
-            "brand_1": "Proa Ba De Rio (Barco)",
-            "brand_2": "Pro Bar Coto",
-            "similarity": 0.857
-          },
-          {
-            "brand_1": "Octo Brand",
-            "brand_2": "Octo",
-            "similarity": 1.0
-          },
-          {
-            "brand_1": "Octo Pulse",
-            "brand_2": "Octo",
-            "similarity": 1.0
-          },
-          {
-            "brand_1": "Turen",
-            "brand_2": "Turar",
-            "similarity": 0.6
-          },
-          {
-            "brand_1": "Fa Motores (Bandera)",
-            "brand_2": "Fa Producciones + Diseños",
-            "similarity": 1.0
-          },
-          {
-            "brand_1": "Szeta Shoes",
-            "brand_2": "Vezeta Store",
-            "similarity": 0.727
-          },
-          {
-            "brand_1": "Agrimony (Escudo)(Flor)(Simbolo)(Luna)",
-            "brand_2": "Amony",
-            "similarity": 0.769
-          },
-          {
-            "brand_1": "Multi-germina",
-            "brand_2": "Gemcima",
-            "similarity": 0.625
-          },
-          {
-            "brand_1": "Casapra",
-            "brand_2": "Celebre En Casa",
-            "similarity": 0.727
-          },
-          {
-            "brand_1": "Meta",
-            "brand_2": "Meta Desarrollos",
-            "similarity": 1.0
-          },
-          {
-            "brand_1": "Meta",
-            "brand_2": "Meta Envios",
-            "similarity": 1.0
-          },
-          {
-            "brand_1": "Ima Intima Ambicion",
-            "brand_2": "Ima Reinventando Formas De Acceso A La Medicina",
-            "similarity": 1.0
-          },
-          {
-            "brand_1": "Turasmedica Viajes (Ala)",
-            "brand_2": "Turar",
-            "similarity": 0.5
-          },
-          {
-            "brand_1": "Moka",
-            "brand_2": "La Mocca",
-            "similarity": 0.667
-          },
-          {
-            "brand_1": "D Dynamax",
-            "brand_2": "Dinagas",
-            "similarity": 0.667
-          },
-          {
-            "brand_1": "Carniceria Pampa",
-            "brand_2": "Pampa De Guanacos",
-            "similarity": 1.0
-          },
-          {
-            "brand_1": "Bkh",
-            "brand_2": "Bch",
-            "similarity": 0.75
-          },
-          {
-            "brand_1": "Logistech (Honda)",
-            "brand_2": "El Logista",
-            "similarity": 0.706
-          },
-          {
-            "brand_1": "Meet & Quem Soluciones Alimenticias Mq",
-            "brand_2": "Quem Tienda De Frio",
-            "similarity": 1.0
-          },
-          {
-            "brand_1": "Soluciones Medicas",
-            "brand_2": "Medcenter Solutions",
-            "similarity": 0.737
-          },
-          {
-            "brand_1": "Fratelli Tutti",
-            "brand_2": "Fratelli",
-            "similarity": 1.0
-          }
-        ],
-        "positives_not_matched": [],
-        "negatives_matched": [
-          {
-            "brand_1": "alma papier",
-            "brand_2": "atea a",
-            "similarity": 0.5
+            "brand_1": "fracture  gaming",
+            "brand_2": "activity",
+            "similarity": 0.375
           },
           {
             "brand_1": "la napolitana",
             "brand_2": "schock-ba helado artesanal",
             "similarity": 0.571
+          },
+          {
+            "brand_1": "la napolitana",
+            "brand_2": "indiana motor",
+            "similarity": 0.471
           },
           {
             "brand_1": "universidad nacional de hurlingham",
@@ -457,259 +356,419 @@
             "brand_1": "sabri y su tarot",
             "brand_2": "gabriela pipman",
             "similarity": 0.615
+          },
+          {
+            "brand_1": "cartent λ",
+            "brand_2": "argentinos al mundo",
+            "similarity": 0.588
           }
         ],
         "negatives_not_matched": [
           {
+            "brand_1": "esbomay",
+            "brand_2": "crom",
+            "similarity": 0.182
+          },
+          {
+            "brand_1": "ofd",
+            "brand_2": "opodo",
+            "similarity": 0.25
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "mundo coto",
+            "similarity": 0.286
+          }
+        ]
+      },
+      {
+        "threshold": 0.4,
+        "total": 72,
+        "matches": 60,
+        "positives": 41,
+        "positives_total": 42,
+        "positives_percent": 97.62,
+        "negatives": 19,
+        "negatives_total": 30,
+        "negatives_percent": 63.33,
+        "positives_matched": [
+          {
+            "brand_1": "Coco Estudio",
+            "brand_2": "Coto",
+            "similarity": 0.75
+          },
+          {
+            "brand_1": "Garden Green",
+            "brand_2": "Top Garden",
+            "similarity": 1.0
+          },
+          {
+            "brand_1": "Untop",
+            "brand_2": "Top Garden",
+            "similarity": 0.75
+          },
+          {
+            "brand_1": "Kokko",
+            "brand_2": "Coto",
+            "similarity": 0.545
+          },
+          {
+            "brand_1": "Untop",
+            "brand_2": "Top House",
+            "similarity": 0.75
+          },
+          {
+            "brand_1": "Bodevia",
+            "brand_2": "La Bodega",
+            "similarity": 0.769
+          },
+          {
+            "brand_1": "Crossbikes",
+            "brand_2": "Stone Cross",
+            "similarity": 0.783
+          },
+          {
+            "brand_1": "Salma Home Deco",
+            "brand_2": "Decor @ Home Studio",
+            "similarity": 1.0
+          },
+          {
+            "brand_1": "Topaz Banking",
+            "brand_2": "Top House",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "Forza",
+            "brand_2": "Bioforce",
+            "similarity": 0.615
+          },
+          {
+            "brand_1": "Decodam",
+            "brand_2": "decor@ Home Design",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "Koth Store",
+            "brand_2": "Coto",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "Cocoyerba",
+            "brand_2": "Ecoto",
+            "similarity": 0.429
+          },
+          {
+            "brand_1": "Black Point Agency",
+            "brand_2": "Super Black",
+            "similarity": 1.0
+          },
+          {
+            "brand_1": "Aquasmile",
+            "brand_2": "Aqua 90",
+            "similarity": 0.615
+          },
+          {
+            "brand_1": "Corte Oro",
+            "brand_2": "Escudo De Oro",
+            "similarity": 1.0
+          },
+          {
+            "brand_1": "Blanqueador Coco",
+            "brand_2": "Cotot",
+            "similarity": 0.444
+          },
+          {
+            "brand_1": "Zona Sports",
+            "brand_2": "B Zona Bowling",
+            "similarity": 1.0
+          },
+          {
+            "brand_1": "Proa Ba De Rio (Barco)",
+            "brand_2": "Pro Bar Coto",
+            "similarity": 0.857
+          },
+          {
+            "brand_1": "Octo Brand",
+            "brand_2": "Octo",
+            "similarity": 1.0
+          },
+          {
+            "brand_1": "Octo Pulse",
+            "brand_2": "Octo",
+            "similarity": 1.0
+          },
+          {
+            "brand_1": "Lil Khotto",
+            "brand_2": "Coto",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "Turen",
+            "brand_2": "Turar",
+            "similarity": 0.6
+          },
+          {
+            "brand_1": "Fa Motores (Bandera)",
+            "brand_2": "Fa Producciones + Diseños",
+            "similarity": 1.0
+          },
+          {
+            "brand_1": "Szeta Shoes",
+            "brand_2": "Vezeta Store",
+            "similarity": 0.727
+          },
+          {
+            "brand_1": "Agrimony (Escudo)(Flor)(Simbolo)(Luna)",
+            "brand_2": "Amony",
+            "similarity": 0.769
+          },
+          {
+            "brand_1": "Multi-germina",
+            "brand_2": "Gemcima",
+            "similarity": 0.625
+          },
+          {
+            "brand_1": "Casapra",
+            "brand_2": "Celebre En Casa",
+            "similarity": 0.727
+          },
+          {
+            "brand_1": "Meta",
+            "brand_2": "Meta Desarrollos",
+            "similarity": 1.0
+          },
+          {
+            "brand_1": "Meta",
+            "brand_2": "Meta Envios",
+            "similarity": 1.0
+          },
+          {
+            "brand_1": "Ima Intima Ambicion",
+            "brand_2": "Ima Reinventando Formas De Acceso A La Medicina",
+            "similarity": 1.0
+          },
+          {
+            "brand_1": "Turasmedica Viajes (Ala)",
+            "brand_2": "Turar",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "Moka",
+            "brand_2": "La Mocca",
+            "similarity": 0.667
+          },
+          {
+            "brand_1": "D Dynamax",
+            "brand_2": "Dinagas",
+            "similarity": 0.667
+          },
+          {
+            "brand_1": "Carniceria Pampa",
+            "brand_2": "Pampa De Guanacos",
+            "similarity": 1.0
+          },
+          {
+            "brand_1": "Bkh",
+            "brand_2": "Bch",
+            "similarity": 0.75
+          },
+          {
+            "brand_1": "Logistech (Honda)",
+            "brand_2": "El Logista",
+            "similarity": 0.706
+          },
+          {
+            "brand_1": "Meet & Quem Soluciones Alimenticias Mq",
+            "brand_2": "Quem Tienda De Frio",
+            "similarity": 1.0
+          },
+          {
+            "brand_1": "Soluciones Medicas",
+            "brand_2": "Medcenter Solutions",
+            "similarity": 0.737
+          },
+          {
+            "brand_1": "Fratelli Tutti",
+            "brand_2": "Fratelli",
+            "similarity": 1.0
+          },
+          {
+            "brand_1": "Cabaña R.A.G (Casa)",
+            "brand_2": "De Pastura Mercado Consciente",
+            "similarity": 0.545
+          }
+        ],
+        "positives_not_matched": [
+          {
+            "brand_1": "Crybaby",
+            "brand_2": "Crabi",
+            "similarity": 0.267
+          }
+        ],
+        "negatives_matched": [
+          {
+            "brand_1": "alma papier",
+            "brand_2": "atea a",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "alma papier",
+            "brand_2": "farm frites",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "alma papier",
+            "brand_2": "data manager",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "d sports",
+            "similarity": 0.429
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe moda",
+            "similarity": 0.444
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe",
+            "similarity": 0.444
+          },
+          {
+            "brand_1": "rybomli",
+            "brand_2": "droma",
+            "similarity": 0.429
+          },
+          {
+            "brand_1": "conforama",
+            "brand_2": "mañanas informales",
+            "similarity": 0.421
+          },
+          {
+            "brand_1": "olas",
+            "brand_2": "duoclean",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "richet",
+            "similarity": 0.4
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "vale",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "tesla patricios",
+            "similarity": 0.4
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "mega men",
+            "similarity": 0.444
+          },
+          {
+            "brand_1": "la napolitana",
+            "brand_2": "schock-ba helado artesanal",
+            "similarity": 0.571
+          },
+          {
+            "brand_1": "la napolitana",
+            "brand_2": "indiana motor",
+            "similarity": 0.471
+          },
+          {
+            "brand_1": "universidad nacional de hurlingham",
+            "brand_2": "comunidad coto super beneficios",
+            "similarity": 0.6
+          },
+          {
+            "brand_1": "sabri y su tarot»",
+            "brand_2": "escudo de cristal",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "sabri y su tarot",
+            "brand_2": "gabriela pipman",
+            "similarity": 0.615
+          },
+          {
+            "brand_1": "cartent λ",
+            "brand_2": "argentinos al mundo",
+            "similarity": 0.588
+          }
+        ],
+        "negatives_not_matched": [
+          {
+            "brand_1": "esbomay",
+            "brand_2": "crom",
+            "similarity": 0.182
+          },
+          {
+            "brand_1": "bohmteyo",
+            "brand_2": "coto",
+            "similarity": 0.308
+          },
+          {
+            "brand_1": "sellit",
+            "brand_2": "el logista",
+            "similarity": 0.333
+          },
+          {
+            "brand_1": "praemie",
+            "brand_2": "brum",
+            "similarity": 0.364
+          },
+          {
+            "brand_1": "ofd",
+            "brand_2": "opodo",
+            "similarity": 0.25
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "toradex",
+            "similarity": 0.333
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "mundo coto",
+            "similarity": 0.286
+          },
+          {
+            "brand_1": "método /iates",
+            "brand_2": "dinatecnica",
+            "similarity": 0.375
+          },
+          {
             "brand_1": "gran fondo demendoza",
             "brand_2": "la casa de los pajaros (aves)",
             "similarity": 0.364
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "cristaparin",
+            "similarity": 0.353
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "activity",
+            "similarity": 0.375
           }
         ]
       },
       {
         "threshold": 0.5,
-        "total": 43,
-        "matches": 41,
-        "positives": 36,
-        "positives_total": 37,
-        "positives_percent": 97.3,
-        "negatives": 5,
-        "negatives_total": 6,
-        "negatives_percent": 83.33,
-        "positives_matched": [
-          {
-            "brand_1": "Coco Estudio",
-            "brand_2": "Coto",
-            "similarity": 0.75
-          },
-          {
-            "brand_1": "Garden Green",
-            "brand_2": "Top Garden",
-            "similarity": 1.0
-          },
-          {
-            "brand_1": "Untop",
-            "brand_2": "Top Garden",
-            "similarity": 0.75
-          },
-          {
-            "brand_1": "Untop",
-            "brand_2": "Top House",
-            "similarity": 0.75
-          },
-          {
-            "brand_1": "Bodevia",
-            "brand_2": "La Bodega",
-            "similarity": 0.769
-          },
-          {
-            "brand_1": "Crossbikes",
-            "brand_2": "Stone Cross",
-            "similarity": 0.783
-          },
-          {
-            "brand_1": "Salma Home Deco",
-            "brand_2": "Decor @ Home Studio",
-            "similarity": 1.0
-          },
-          {
-            "brand_1": "Topaz Banking",
-            "brand_2": "Top House",
-            "similarity": 0.5
-          },
-          {
-            "brand_1": "Forza",
-            "brand_2": "Bioforce",
-            "similarity": 0.615
-          },
-          {
-            "brand_1": "Decodam",
-            "brand_2": "decor@ Home Design",
-            "similarity": 0.5
-          },
-          {
-            "brand_1": "Koth Store",
-            "brand_2": "Coto",
-            "similarity": 0.5
-          },
-          {
-            "brand_1": "Black Point Agency",
-            "brand_2": "Super Black",
-            "similarity": 1.0
-          },
-          {
-            "brand_1": "Aquasmile",
-            "brand_2": "Aqua 90",
-            "similarity": 0.615
-          },
-          {
-            "brand_1": "Corte Oro",
-            "brand_2": "Escudo De Oro",
-            "similarity": 1.0
-          },
-          {
-            "brand_1": "Zona Sports",
-            "brand_2": "B Zona Bowling",
-            "similarity": 1.0
-          },
-          {
-            "brand_1": "Proa Ba De Rio (Barco)",
-            "brand_2": "Pro Bar Coto",
-            "similarity": 0.857
-          },
-          {
-            "brand_1": "Octo Brand",
-            "brand_2": "Octo",
-            "similarity": 1.0
-          },
-          {
-            "brand_1": "Octo Pulse",
-            "brand_2": "Octo",
-            "similarity": 1.0
-          },
-          {
-            "brand_1": "Turen",
-            "brand_2": "Turar",
-            "similarity": 0.6
-          },
-          {
-            "brand_1": "Fa Motores (Bandera)",
-            "brand_2": "Fa Producciones + Diseños",
-            "similarity": 1.0
-          },
-          {
-            "brand_1": "Szeta Shoes",
-            "brand_2": "Vezeta Store",
-            "similarity": 0.727
-          },
-          {
-            "brand_1": "Agrimony (Escudo)(Flor)(Simbolo)(Luna)",
-            "brand_2": "Amony",
-            "similarity": 0.769
-          },
-          {
-            "brand_1": "Multi-germina",
-            "brand_2": "Gemcima",
-            "similarity": 0.625
-          },
-          {
-            "brand_1": "Casapra",
-            "brand_2": "Celebre En Casa",
-            "similarity": 0.727
-          },
-          {
-            "brand_1": "Meta",
-            "brand_2": "Meta Desarrollos",
-            "similarity": 1.0
-          },
-          {
-            "brand_1": "Meta",
-            "brand_2": "Meta Envios",
-            "similarity": 1.0
-          },
-          {
-            "brand_1": "Ima Intima Ambicion",
-            "brand_2": "Ima Reinventando Formas De Acceso A La Medicina",
-            "similarity": 1.0
-          },
-          {
-            "brand_1": "Turasmedica Viajes (Ala)",
-            "brand_2": "Turar",
-            "similarity": 0.5
-          },
-          {
-            "brand_1": "Moka",
-            "brand_2": "La Mocca",
-            "similarity": 0.667
-          },
-          {
-            "brand_1": "D Dynamax",
-            "brand_2": "Dinagas",
-            "similarity": 0.667
-          },
-          {
-            "brand_1": "Carniceria Pampa",
-            "brand_2": "Pampa De Guanacos",
-            "similarity": 1.0
-          },
-          {
-            "brand_1": "Bkh",
-            "brand_2": "Bch",
-            "similarity": 0.75
-          },
-          {
-            "brand_1": "Logistech (Honda)",
-            "brand_2": "El Logista",
-            "similarity": 0.706
-          },
-          {
-            "brand_1": "Meet & Quem Soluciones Alimenticias Mq",
-            "brand_2": "Quem Tienda De Frio",
-            "similarity": 1.0
-          },
-          {
-            "brand_1": "Soluciones Medicas",
-            "brand_2": "Medcenter Solutions",
-            "similarity": 0.737
-          },
-          {
-            "brand_1": "Fratelli Tutti",
-            "brand_2": "Fratelli",
-            "similarity": 1.0
-          }
-        ],
-        "positives_not_matched": [
-          {
-            "brand_1": "Blanqueador Coco",
-            "brand_2": "Cotot",
-            "similarity": 0.444
-          }
-        ],
-        "negatives_matched": [
-          {
-            "brand_1": "alma papier",
-            "brand_2": "atea a",
-            "similarity": 0.5
-          },
-          {
-            "brand_1": "la napolitana",
-            "brand_2": "schock-ba helado artesanal",
-            "similarity": 0.571
-          },
-          {
-            "brand_1": "universidad nacional de hurlingham",
-            "brand_2": "comunidad coto super beneficios",
-            "similarity": 0.6
-          },
-          {
-            "brand_1": "sabri y su tarot»",
-            "brand_2": "escudo de cristal",
-            "similarity": 0.5
-          },
-          {
-            "brand_1": "sabri y su tarot",
-            "brand_2": "gabriela pipman",
-            "similarity": 0.615
-          }
-        ],
-        "negatives_not_matched": [
-          {
-            "brand_1": "gran fondo demendoza",
-            "brand_2": "la casa de los pajaros (aves)",
-            "similarity": 0.364
-          }
-        ]
-      },
-      {
-        "threshold": 0.6,
-        "total": 43,
-        "matches": 34,
-        "positives": 32,
-        "positives_total": 37,
-        "positives_percent": 86.49,
-        "negatives": 2,
-        "negatives_total": 6,
+        "total": 72,
+        "matches": 49,
+        "positives": 39,
+        "positives_total": 42,
+        "positives_percent": 92.86,
+        "negatives": 10,
+        "negatives_total": 30,
         "negatives_percent": 33.33,
         "positives_matched": [
           {
@@ -728,6 +787,385 @@
             "similarity": 0.75
           },
           {
+            "brand_1": "Kokko",
+            "brand_2": "Coto",
+            "similarity": 0.545
+          },
+          {
+            "brand_1": "Untop",
+            "brand_2": "Top House",
+            "similarity": 0.75
+          },
+          {
+            "brand_1": "Bodevia",
+            "brand_2": "La Bodega",
+            "similarity": 0.769
+          },
+          {
+            "brand_1": "Crossbikes",
+            "brand_2": "Stone Cross",
+            "similarity": 0.783
+          },
+          {
+            "brand_1": "Salma Home Deco",
+            "brand_2": "Decor @ Home Studio",
+            "similarity": 1.0
+          },
+          {
+            "brand_1": "Topaz Banking",
+            "brand_2": "Top House",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "Forza",
+            "brand_2": "Bioforce",
+            "similarity": 0.615
+          },
+          {
+            "brand_1": "Decodam",
+            "brand_2": "decor@ Home Design",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "Koth Store",
+            "brand_2": "Coto",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "Black Point Agency",
+            "brand_2": "Super Black",
+            "similarity": 1.0
+          },
+          {
+            "brand_1": "Aquasmile",
+            "brand_2": "Aqua 90",
+            "similarity": 0.615
+          },
+          {
+            "brand_1": "Corte Oro",
+            "brand_2": "Escudo De Oro",
+            "similarity": 1.0
+          },
+          {
+            "brand_1": "Zona Sports",
+            "brand_2": "B Zona Bowling",
+            "similarity": 1.0
+          },
+          {
+            "brand_1": "Proa Ba De Rio (Barco)",
+            "brand_2": "Pro Bar Coto",
+            "similarity": 0.857
+          },
+          {
+            "brand_1": "Octo Brand",
+            "brand_2": "Octo",
+            "similarity": 1.0
+          },
+          {
+            "brand_1": "Octo Pulse",
+            "brand_2": "Octo",
+            "similarity": 1.0
+          },
+          {
+            "brand_1": "Lil Khotto",
+            "brand_2": "Coto",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "Turen",
+            "brand_2": "Turar",
+            "similarity": 0.6
+          },
+          {
+            "brand_1": "Fa Motores (Bandera)",
+            "brand_2": "Fa Producciones + Diseños",
+            "similarity": 1.0
+          },
+          {
+            "brand_1": "Szeta Shoes",
+            "brand_2": "Vezeta Store",
+            "similarity": 0.727
+          },
+          {
+            "brand_1": "Agrimony (Escudo)(Flor)(Simbolo)(Luna)",
+            "brand_2": "Amony",
+            "similarity": 0.769
+          },
+          {
+            "brand_1": "Multi-germina",
+            "brand_2": "Gemcima",
+            "similarity": 0.625
+          },
+          {
+            "brand_1": "Casapra",
+            "brand_2": "Celebre En Casa",
+            "similarity": 0.727
+          },
+          {
+            "brand_1": "Meta",
+            "brand_2": "Meta Desarrollos",
+            "similarity": 1.0
+          },
+          {
+            "brand_1": "Meta",
+            "brand_2": "Meta Envios",
+            "similarity": 1.0
+          },
+          {
+            "brand_1": "Ima Intima Ambicion",
+            "brand_2": "Ima Reinventando Formas De Acceso A La Medicina",
+            "similarity": 1.0
+          },
+          {
+            "brand_1": "Turasmedica Viajes (Ala)",
+            "brand_2": "Turar",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "Moka",
+            "brand_2": "La Mocca",
+            "similarity": 0.667
+          },
+          {
+            "brand_1": "D Dynamax",
+            "brand_2": "Dinagas",
+            "similarity": 0.667
+          },
+          {
+            "brand_1": "Carniceria Pampa",
+            "brand_2": "Pampa De Guanacos",
+            "similarity": 1.0
+          },
+          {
+            "brand_1": "Bkh",
+            "brand_2": "Bch",
+            "similarity": 0.75
+          },
+          {
+            "brand_1": "Logistech (Honda)",
+            "brand_2": "El Logista",
+            "similarity": 0.706
+          },
+          {
+            "brand_1": "Meet & Quem Soluciones Alimenticias Mq",
+            "brand_2": "Quem Tienda De Frio",
+            "similarity": 1.0
+          },
+          {
+            "brand_1": "Soluciones Medicas",
+            "brand_2": "Medcenter Solutions",
+            "similarity": 0.737
+          },
+          {
+            "brand_1": "Fratelli Tutti",
+            "brand_2": "Fratelli",
+            "similarity": 1.0
+          },
+          {
+            "brand_1": "Cabaña R.A.G (Casa)",
+            "brand_2": "De Pastura Mercado Consciente",
+            "similarity": 0.545
+          }
+        ],
+        "positives_not_matched": [
+          {
+            "brand_1": "Crybaby",
+            "brand_2": "Crabi",
+            "similarity": 0.267
+          },
+          {
+            "brand_1": "Cocoyerba",
+            "brand_2": "Ecoto",
+            "similarity": 0.429
+          },
+          {
+            "brand_1": "Blanqueador Coco",
+            "brand_2": "Cotot",
+            "similarity": 0.444
+          }
+        ],
+        "negatives_matched": [
+          {
+            "brand_1": "alma papier",
+            "brand_2": "atea a",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "alma papier",
+            "brand_2": "farm frites",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "alma papier",
+            "brand_2": "data manager",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "olas",
+            "brand_2": "duoclean",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "vale",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "la napolitana",
+            "brand_2": "schock-ba helado artesanal",
+            "similarity": 0.571
+          },
+          {
+            "brand_1": "universidad nacional de hurlingham",
+            "brand_2": "comunidad coto super beneficios",
+            "similarity": 0.6
+          },
+          {
+            "brand_1": "sabri y su tarot»",
+            "brand_2": "escudo de cristal",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "sabri y su tarot",
+            "brand_2": "gabriela pipman",
+            "similarity": 0.615
+          },
+          {
+            "brand_1": "cartent λ",
+            "brand_2": "argentinos al mundo",
+            "similarity": 0.588
+          }
+        ],
+        "negatives_not_matched": [
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "d sports",
+            "similarity": 0.429
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe moda",
+            "similarity": 0.444
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe",
+            "similarity": 0.444
+          },
+          {
+            "brand_1": "esbomay",
+            "brand_2": "crom",
+            "similarity": 0.182
+          },
+          {
+            "brand_1": "rybomli",
+            "brand_2": "droma",
+            "similarity": 0.429
+          },
+          {
+            "brand_1": "bohmteyo",
+            "brand_2": "coto",
+            "similarity": 0.308
+          },
+          {
+            "brand_1": "conforama",
+            "brand_2": "mañanas informales",
+            "similarity": 0.421
+          },
+          {
+            "brand_1": "sellit",
+            "brand_2": "el logista",
+            "similarity": 0.333
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "richet",
+            "similarity": 0.4
+          },
+          {
+            "brand_1": "praemie",
+            "brand_2": "brum",
+            "similarity": 0.364
+          },
+          {
+            "brand_1": "ofd",
+            "brand_2": "opodo",
+            "similarity": 0.25
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "toradex",
+            "similarity": 0.333
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "mundo coto",
+            "similarity": 0.286
+          },
+          {
+            "brand_1": "método /iates",
+            "brand_2": "dinatecnica",
+            "similarity": 0.375
+          },
+          {
+            "brand_1": "gran fondo demendoza",
+            "brand_2": "la casa de los pajaros (aves)",
+            "similarity": 0.364
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "cristaparin",
+            "similarity": 0.353
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "tesla patricios",
+            "similarity": 0.4
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "mega men",
+            "similarity": 0.444
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "activity",
+            "similarity": 0.375
+          },
+          {
+            "brand_1": "la napolitana",
+            "brand_2": "indiana motor",
+            "similarity": 0.471
+          }
+        ]
+      },
+      {
+        "threshold": 0.6,
+        "total": 72,
+        "matches": 34,
+        "positives": 32,
+        "positives_total": 42,
+        "positives_percent": 76.19,
+        "negatives": 2,
+        "negatives_total": 30,
+        "negatives_percent": 6.67,
+        "positives_matched": [
+          {
+            "brand_1": "Coco Estudio",
+            "brand_2": "Coto",
+            "similarity": 0.75
+          },
+          {
+            "brand_1": "Garden Green",
+            "brand_2": "Top Garden",
+            "similarity": 1.0
+          },
+          {
+            "brand_1": "Untop",
+            "brand_2": "Top Garden",
+            "similarity": 0.75
+          },
+          {
             "brand_1": "Untop",
             "brand_2": "Top House",
             "similarity": 0.75
@@ -875,6 +1313,11 @@
         ],
         "positives_not_matched": [
           {
+            "brand_1": "Kokko",
+            "brand_2": "Coto",
+            "similarity": 0.545
+          },
+          {
             "brand_1": "Topaz Banking",
             "brand_2": "Top House",
             "similarity": 0.5
@@ -885,9 +1328,19 @@
             "similarity": 0.5
           },
           {
+            "brand_1": "Crybaby",
+            "brand_2": "Crabi",
+            "similarity": 0.267
+          },
+          {
             "brand_1": "Koth Store",
             "brand_2": "Coto",
             "similarity": 0.5
+          },
+          {
+            "brand_1": "Cocoyerba",
+            "brand_2": "Ecoto",
+            "similarity": 0.429
           },
           {
             "brand_1": "Blanqueador Coco",
@@ -895,9 +1348,19 @@
             "similarity": 0.444
           },
           {
+            "brand_1": "Lil Khotto",
+            "brand_2": "Coto",
+            "similarity": 0.5
+          },
+          {
             "brand_1": "Turasmedica Viajes (Ala)",
             "brand_2": "Turar",
             "similarity": 0.5
+          },
+          {
+            "brand_1": "Cabaña R.A.G (Casa)",
+            "brand_2": "De Pastura Mercado Consciente",
+            "similarity": 0.545
           }
         ],
         "negatives_matched": [
@@ -919,9 +1382,119 @@
             "similarity": 0.5
           },
           {
+            "brand_1": "alma papier",
+            "brand_2": "farm frites",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "alma papier",
+            "brand_2": "data manager",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "d sports",
+            "similarity": 0.429
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe moda",
+            "similarity": 0.444
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe",
+            "similarity": 0.444
+          },
+          {
+            "brand_1": "esbomay",
+            "brand_2": "crom",
+            "similarity": 0.182
+          },
+          {
+            "brand_1": "rybomli",
+            "brand_2": "droma",
+            "similarity": 0.429
+          },
+          {
+            "brand_1": "bohmteyo",
+            "brand_2": "coto",
+            "similarity": 0.308
+          },
+          {
+            "brand_1": "conforama",
+            "brand_2": "mañanas informales",
+            "similarity": 0.421
+          },
+          {
+            "brand_1": "sellit",
+            "brand_2": "el logista",
+            "similarity": 0.333
+          },
+          {
+            "brand_1": "olas",
+            "brand_2": "duoclean",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "richet",
+            "similarity": 0.4
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "vale",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "praemie",
+            "brand_2": "brum",
+            "similarity": 0.364
+          },
+          {
+            "brand_1": "ofd",
+            "brand_2": "opodo",
+            "similarity": 0.25
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "toradex",
+            "similarity": 0.333
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "mundo coto",
+            "similarity": 0.286
+          },
+          {
+            "brand_1": "método /iates",
+            "brand_2": "dinatecnica",
+            "similarity": 0.375
+          },
+          {
             "brand_1": "gran fondo demendoza",
             "brand_2": "la casa de los pajaros (aves)",
             "similarity": 0.364
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "cristaparin",
+            "similarity": 0.353
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "tesla patricios",
+            "similarity": 0.4
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "mega men",
+            "similarity": 0.444
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "activity",
+            "similarity": 0.375
           },
           {
             "brand_1": "la napolitana",
@@ -929,21 +1502,31 @@
             "similarity": 0.571
           },
           {
+            "brand_1": "la napolitana",
+            "brand_2": "indiana motor",
+            "similarity": 0.471
+          },
+          {
             "brand_1": "sabri y su tarot»",
             "brand_2": "escudo de cristal",
             "similarity": 0.5
+          },
+          {
+            "brand_1": "cartent λ",
+            "brand_2": "argentinos al mundo",
+            "similarity": 0.588
           }
         ]
       },
       {
         "threshold": 0.7,
-        "total": 43,
+        "total": 72,
         "matches": 26,
         "positives": 26,
-        "positives_total": 37,
-        "positives_percent": 70.27,
+        "positives_total": 42,
+        "positives_percent": 61.9,
         "negatives": 0,
-        "negatives_total": 6,
+        "negatives_total": 30,
         "negatives_percent": 0.0,
         "positives_matched": [
           {
@@ -1079,6 +1662,11 @@
         ],
         "positives_not_matched": [
           {
+            "brand_1": "Kokko",
+            "brand_2": "Coto",
+            "similarity": 0.545
+          },
+          {
             "brand_1": "Topaz Banking",
             "brand_2": "Top House",
             "similarity": 0.5
@@ -1094,9 +1682,19 @@
             "similarity": 0.5
           },
           {
+            "brand_1": "Crybaby",
+            "brand_2": "Crabi",
+            "similarity": 0.267
+          },
+          {
             "brand_1": "Koth Store",
             "brand_2": "Coto",
             "similarity": 0.5
+          },
+          {
+            "brand_1": "Cocoyerba",
+            "brand_2": "Ecoto",
+            "similarity": 0.429
           },
           {
             "brand_1": "Aquasmile",
@@ -1107,6 +1705,11 @@
             "brand_1": "Blanqueador Coco",
             "brand_2": "Cotot",
             "similarity": 0.444
+          },
+          {
+            "brand_1": "Lil Khotto",
+            "brand_2": "Coto",
+            "similarity": 0.5
           },
           {
             "brand_1": "Turen",
@@ -1132,6 +1735,11 @@
             "brand_1": "D Dynamax",
             "brand_2": "Dinagas",
             "similarity": 0.667
+          },
+          {
+            "brand_1": "Cabaña R.A.G (Casa)",
+            "brand_2": "De Pastura Mercado Consciente",
+            "similarity": 0.545
           }
         ],
         "negatives_matched": [],
@@ -1142,14 +1750,129 @@
             "similarity": 0.5
           },
           {
+            "brand_1": "alma papier",
+            "brand_2": "farm frites",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "alma papier",
+            "brand_2": "data manager",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "d sports",
+            "similarity": 0.429
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe moda",
+            "similarity": 0.444
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe",
+            "similarity": 0.444
+          },
+          {
+            "brand_1": "esbomay",
+            "brand_2": "crom",
+            "similarity": 0.182
+          },
+          {
+            "brand_1": "rybomli",
+            "brand_2": "droma",
+            "similarity": 0.429
+          },
+          {
+            "brand_1": "bohmteyo",
+            "brand_2": "coto",
+            "similarity": 0.308
+          },
+          {
+            "brand_1": "conforama",
+            "brand_2": "mañanas informales",
+            "similarity": 0.421
+          },
+          {
+            "brand_1": "sellit",
+            "brand_2": "el logista",
+            "similarity": 0.333
+          },
+          {
+            "brand_1": "olas",
+            "brand_2": "duoclean",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "richet",
+            "similarity": 0.4
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "vale",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "praemie",
+            "brand_2": "brum",
+            "similarity": 0.364
+          },
+          {
+            "brand_1": "ofd",
+            "brand_2": "opodo",
+            "similarity": 0.25
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "toradex",
+            "similarity": 0.333
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "mundo coto",
+            "similarity": 0.286
+          },
+          {
+            "brand_1": "método /iates",
+            "brand_2": "dinatecnica",
+            "similarity": 0.375
+          },
+          {
             "brand_1": "gran fondo demendoza",
             "brand_2": "la casa de los pajaros (aves)",
             "similarity": 0.364
           },
           {
+            "brand_1": "amrize",
+            "brand_2": "cristaparin",
+            "similarity": 0.353
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "tesla patricios",
+            "similarity": 0.4
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "mega men",
+            "similarity": 0.444
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "activity",
+            "similarity": 0.375
+          },
+          {
             "brand_1": "la napolitana",
             "brand_2": "schock-ba helado artesanal",
             "similarity": 0.571
+          },
+          {
+            "brand_1": "la napolitana",
+            "brand_2": "indiana motor",
+            "similarity": 0.471
           },
           {
             "brand_1": "universidad nacional de hurlingham",
@@ -1165,18 +1888,23 @@
             "brand_1": "sabri y su tarot",
             "brand_2": "gabriela pipman",
             "similarity": 0.615
+          },
+          {
+            "brand_1": "cartent λ",
+            "brand_2": "argentinos al mundo",
+            "similarity": 0.588
           }
         ]
       },
       {
         "threshold": 0.8,
-        "total": 43,
+        "total": 72,
         "matches": 15,
         "positives": 15,
-        "positives_total": 37,
-        "positives_percent": 40.54,
+        "positives_total": 42,
+        "positives_percent": 35.71,
         "negatives": 0,
-        "negatives_total": 6,
+        "negatives_total": 30,
         "negatives_percent": 0.0,
         "positives_matched": [
           {
@@ -1267,6 +1995,11 @@
             "similarity": 0.75
           },
           {
+            "brand_1": "Kokko",
+            "brand_2": "Coto",
+            "similarity": 0.545
+          },
+          {
             "brand_1": "Untop",
             "brand_2": "Top House",
             "similarity": 0.75
@@ -1297,9 +2030,19 @@
             "similarity": 0.5
           },
           {
+            "brand_1": "Crybaby",
+            "brand_2": "Crabi",
+            "similarity": 0.267
+          },
+          {
             "brand_1": "Koth Store",
             "brand_2": "Coto",
             "similarity": 0.5
+          },
+          {
+            "brand_1": "Cocoyerba",
+            "brand_2": "Ecoto",
+            "similarity": 0.429
           },
           {
             "brand_1": "Aquasmile",
@@ -1310,6 +2053,11 @@
             "brand_1": "Blanqueador Coco",
             "brand_2": "Cotot",
             "similarity": 0.444
+          },
+          {
+            "brand_1": "Lil Khotto",
+            "brand_2": "Coto",
+            "similarity": 0.5
           },
           {
             "brand_1": "Turen",
@@ -1365,6 +2113,11 @@
             "brand_1": "Soluciones Medicas",
             "brand_2": "Medcenter Solutions",
             "similarity": 0.737
+          },
+          {
+            "brand_1": "Cabaña R.A.G (Casa)",
+            "brand_2": "De Pastura Mercado Consciente",
+            "similarity": 0.545
           }
         ],
         "negatives_matched": [],
@@ -1375,14 +2128,129 @@
             "similarity": 0.5
           },
           {
+            "brand_1": "alma papier",
+            "brand_2": "farm frites",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "alma papier",
+            "brand_2": "data manager",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "d sports",
+            "similarity": 0.429
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe moda",
+            "similarity": 0.444
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe",
+            "similarity": 0.444
+          },
+          {
+            "brand_1": "esbomay",
+            "brand_2": "crom",
+            "similarity": 0.182
+          },
+          {
+            "brand_1": "rybomli",
+            "brand_2": "droma",
+            "similarity": 0.429
+          },
+          {
+            "brand_1": "bohmteyo",
+            "brand_2": "coto",
+            "similarity": 0.308
+          },
+          {
+            "brand_1": "conforama",
+            "brand_2": "mañanas informales",
+            "similarity": 0.421
+          },
+          {
+            "brand_1": "sellit",
+            "brand_2": "el logista",
+            "similarity": 0.333
+          },
+          {
+            "brand_1": "olas",
+            "brand_2": "duoclean",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "richet",
+            "similarity": 0.4
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "vale",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "praemie",
+            "brand_2": "brum",
+            "similarity": 0.364
+          },
+          {
+            "brand_1": "ofd",
+            "brand_2": "opodo",
+            "similarity": 0.25
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "toradex",
+            "similarity": 0.333
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "mundo coto",
+            "similarity": 0.286
+          },
+          {
+            "brand_1": "método /iates",
+            "brand_2": "dinatecnica",
+            "similarity": 0.375
+          },
+          {
             "brand_1": "gran fondo demendoza",
             "brand_2": "la casa de los pajaros (aves)",
             "similarity": 0.364
           },
           {
+            "brand_1": "amrize",
+            "brand_2": "cristaparin",
+            "similarity": 0.353
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "tesla patricios",
+            "similarity": 0.4
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "mega men",
+            "similarity": 0.444
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "activity",
+            "similarity": 0.375
+          },
+          {
             "brand_1": "la napolitana",
             "brand_2": "schock-ba helado artesanal",
             "similarity": 0.571
+          },
+          {
+            "brand_1": "la napolitana",
+            "brand_2": "indiana motor",
+            "similarity": 0.471
           },
           {
             "brand_1": "universidad nacional de hurlingham",
@@ -1398,6 +2266,11 @@
             "brand_1": "sabri y su tarot",
             "brand_2": "gabriela pipman",
             "similarity": 0.615
+          },
+          {
+            "brand_1": "cartent λ",
+            "brand_2": "argentinos al mundo",
+            "similarity": 0.588
           }
         ]
       }
@@ -1408,14 +2281,14 @@
     "thresholds": [
       {
         "threshold": 0.3,
-        "total": 43,
-        "matches": 42,
-        "positives": 37,
-        "positives_total": 37,
-        "positives_percent": 100.0,
-        "negatives": 5,
-        "negatives_total": 6,
-        "negatives_percent": 83.33,
+        "total": 72,
+        "matches": 54,
+        "positives": 41,
+        "positives_total": 42,
+        "positives_percent": 97.62,
+        "negatives": 13,
+        "negatives_total": 30,
+        "negatives_percent": 43.33,
         "positives_matched": [
           {
             "brand_1": "Coco Estudio",
@@ -1431,6 +2304,11 @@
             "brand_1": "Untop",
             "brand_2": "Top Garden",
             "similarity": 0.6
+          },
+          {
+            "brand_1": "Kokko",
+            "brand_2": "Coto",
+            "similarity": 0.429
           },
           {
             "brand_1": "Untop",
@@ -1466,6 +2344,11 @@
             "brand_1": "Decodam",
             "brand_2": "decor@ Home Design",
             "similarity": 0.429
+          },
+          {
+            "brand_1": "Crybaby",
+            "brand_2": "Crabi",
+            "similarity": 0.3
           },
           {
             "brand_1": "Koth Store",
@@ -1511,6 +2394,11 @@
             "brand_1": "Octo Pulse",
             "brand_2": "Octo",
             "similarity": 1.0
+          },
+          {
+            "brand_1": "Lil Khotto",
+            "brand_2": "Coto",
+            "similarity": 0.333
           },
           {
             "brand_1": "Turen",
@@ -1601,9 +2489,20 @@
             "brand_1": "Fratelli Tutti",
             "brand_2": "Fratelli",
             "similarity": 1.0
+          },
+          {
+            "brand_1": "Cabaña R.A.G (Casa)",
+            "brand_2": "De Pastura Mercado Consciente",
+            "similarity": 0.429
           }
         ],
-        "positives_not_matched": [],
+        "positives_not_matched": [
+          {
+            "brand_1": "Cocoyerba",
+            "brand_2": "Ecoto",
+            "similarity": 0.222
+          }
+        ],
         "negatives_matched": [
           {
             "brand_1": "alma papier",
@@ -1611,9 +2510,44 @@
             "similarity": 0.5
           },
           {
+            "brand_1": "alma papier",
+            "brand_2": "data manager",
+            "similarity": 0.429
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe moda",
+            "similarity": 0.4
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe",
+            "similarity": 0.4
+          },
+          {
+            "brand_1": "olas",
+            "brand_2": "duoclean",
+            "similarity": 0.375
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "richet",
+            "similarity": 0.333
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "tesla patricios",
+            "similarity": 0.333
+          },
+          {
             "brand_1": "la napolitana",
             "brand_2": "schock-ba helado artesanal",
             "similarity": 0.5
+          },
+          {
+            "brand_1": "la napolitana",
+            "brand_2": "indiana motor",
+            "similarity": 0.3
           },
           {
             "brand_1": "universidad nacional de hurlingham",
@@ -1629,26 +2563,111 @@
             "brand_1": "sabri y su tarot",
             "brand_2": "gabriela pipman",
             "similarity": 0.5
+          },
+          {
+            "brand_1": "cartent λ",
+            "brand_2": "argentinos al mundo",
+            "similarity": 0.4
           }
         ],
         "negatives_not_matched": [
           {
+            "brand_1": "alma papier",
+            "brand_2": "farm frites",
+            "similarity": 0.25
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "d sports",
+            "similarity": 0.222
+          },
+          {
+            "brand_1": "esbomay",
+            "brand_2": "crom",
+            "similarity": 0.143
+          },
+          {
+            "brand_1": "rybomli",
+            "brand_2": "droma",
+            "similarity": 0.222
+          },
+          {
+            "brand_1": "bohmteyo",
+            "brand_2": "coto",
+            "similarity": 0.222
+          },
+          {
+            "brand_1": "conforama",
+            "brand_2": "mañanas informales",
+            "similarity": 0.2
+          },
+          {
+            "brand_1": "sellit",
+            "brand_2": "el logista",
+            "similarity": 0.286
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "vale",
+            "similarity": 0.25
+          },
+          {
+            "brand_1": "praemie",
+            "brand_2": "brum",
+            "similarity": 0.286
+          },
+          {
+            "brand_1": "ofd",
+            "brand_2": "opodo",
+            "similarity": 0.2
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "toradex",
+            "similarity": 0.1
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "mundo coto",
+            "similarity": 0.1
+          },
+          {
+            "brand_1": "método /iates",
+            "brand_2": "dinatecnica",
+            "similarity": 0.273
+          },
+          {
             "brand_1": "gran fondo demendoza",
             "brand_2": "la casa de los pajaros (aves)",
             "similarity": 0.25
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "cristaparin",
+            "similarity": 0.182
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "mega men",
+            "similarity": 0.2
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "activity",
+            "similarity": 0.125
           }
         ]
       },
       {
         "threshold": 0.4,
-        "total": 43,
-        "matches": 38,
-        "positives": 35,
-        "positives_total": 37,
-        "positives_percent": 94.59,
-        "negatives": 3,
-        "negatives_total": 6,
-        "negatives_percent": 50.0,
+        "total": 72,
+        "matches": 44,
+        "positives": 37,
+        "positives_total": 42,
+        "positives_percent": 88.1,
+        "negatives": 7,
+        "negatives_total": 30,
+        "negatives_percent": 23.33,
         "positives_matched": [
           {
             "brand_1": "Coco Estudio",
@@ -1664,6 +2683,11 @@
             "brand_1": "Untop",
             "brand_2": "Top Garden",
             "similarity": 0.6
+          },
+          {
+            "brand_1": "Kokko",
+            "brand_2": "Coto",
+            "similarity": 0.429
           },
           {
             "brand_1": "Untop",
@@ -1824,13 +2848,33 @@
             "brand_1": "Fratelli Tutti",
             "brand_2": "Fratelli",
             "similarity": 1.0
+          },
+          {
+            "brand_1": "Cabaña R.A.G (Casa)",
+            "brand_2": "De Pastura Mercado Consciente",
+            "similarity": 0.429
           }
         ],
         "positives_not_matched": [
           {
+            "brand_1": "Crybaby",
+            "brand_2": "Crabi",
+            "similarity": 0.3
+          },
+          {
             "brand_1": "Koth Store",
             "brand_2": "Coto",
             "similarity": 0.375
+          },
+          {
+            "brand_1": "Cocoyerba",
+            "brand_2": "Ecoto",
+            "similarity": 0.222
+          },
+          {
+            "brand_1": "Lil Khotto",
+            "brand_2": "Coto",
+            "similarity": 0.333
           },
           {
             "brand_1": "Turasmedica Viajes (Ala)",
@@ -1845,6 +2889,21 @@
             "similarity": 0.5
           },
           {
+            "brand_1": "alma papier",
+            "brand_2": "data manager",
+            "similarity": 0.429
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe moda",
+            "similarity": 0.4
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe",
+            "similarity": 0.4
+          },
+          {
             "brand_1": "la napolitana",
             "brand_2": "schock-ba helado artesanal",
             "similarity": 0.5
@@ -1853,13 +2912,118 @@
             "brand_1": "sabri y su tarot",
             "brand_2": "gabriela pipman",
             "similarity": 0.5
+          },
+          {
+            "brand_1": "cartent λ",
+            "brand_2": "argentinos al mundo",
+            "similarity": 0.4
           }
         ],
         "negatives_not_matched": [
           {
+            "brand_1": "alma papier",
+            "brand_2": "farm frites",
+            "similarity": 0.25
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "d sports",
+            "similarity": 0.222
+          },
+          {
+            "brand_1": "esbomay",
+            "brand_2": "crom",
+            "similarity": 0.143
+          },
+          {
+            "brand_1": "rybomli",
+            "brand_2": "droma",
+            "similarity": 0.222
+          },
+          {
+            "brand_1": "bohmteyo",
+            "brand_2": "coto",
+            "similarity": 0.222
+          },
+          {
+            "brand_1": "conforama",
+            "brand_2": "mañanas informales",
+            "similarity": 0.2
+          },
+          {
+            "brand_1": "sellit",
+            "brand_2": "el logista",
+            "similarity": 0.286
+          },
+          {
+            "brand_1": "olas",
+            "brand_2": "duoclean",
+            "similarity": 0.375
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "richet",
+            "similarity": 0.333
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "vale",
+            "similarity": 0.25
+          },
+          {
+            "brand_1": "praemie",
+            "brand_2": "brum",
+            "similarity": 0.286
+          },
+          {
+            "brand_1": "ofd",
+            "brand_2": "opodo",
+            "similarity": 0.2
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "toradex",
+            "similarity": 0.1
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "mundo coto",
+            "similarity": 0.1
+          },
+          {
+            "brand_1": "método /iates",
+            "brand_2": "dinatecnica",
+            "similarity": 0.273
+          },
+          {
             "brand_1": "gran fondo demendoza",
             "brand_2": "la casa de los pajaros (aves)",
             "similarity": 0.25
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "cristaparin",
+            "similarity": 0.182
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "tesla patricios",
+            "similarity": 0.333
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "mega men",
+            "similarity": 0.2
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "activity",
+            "similarity": 0.125
+          },
+          {
+            "brand_1": "la napolitana",
+            "brand_2": "indiana motor",
+            "similarity": 0.3
           },
           {
             "brand_1": "universidad nacional de hurlingham",
@@ -1875,14 +3039,14 @@
       },
       {
         "threshold": 0.5,
-        "total": 43,
+        "total": 72,
         "matches": 33,
         "positives": 30,
-        "positives_total": 37,
-        "positives_percent": 81.08,
+        "positives_total": 42,
+        "positives_percent": 71.43,
         "negatives": 3,
-        "negatives_total": 6,
-        "negatives_percent": 50.0,
+        "negatives_total": 30,
+        "negatives_percent": 10.0,
         "positives_matched": [
           {
             "brand_1": "Coco Estudio",
@@ -2037,6 +3201,11 @@
         ],
         "positives_not_matched": [
           {
+            "brand_1": "Kokko",
+            "brand_2": "Coto",
+            "similarity": 0.429
+          },
+          {
             "brand_1": "Topaz Banking",
             "brand_2": "Top House",
             "similarity": 0.4
@@ -2047,9 +3216,19 @@
             "similarity": 0.429
           },
           {
+            "brand_1": "Crybaby",
+            "brand_2": "Crabi",
+            "similarity": 0.3
+          },
+          {
             "brand_1": "Koth Store",
             "brand_2": "Coto",
             "similarity": 0.375
+          },
+          {
+            "brand_1": "Cocoyerba",
+            "brand_2": "Ecoto",
+            "similarity": 0.222
           },
           {
             "brand_1": "Aquasmile",
@@ -2062,6 +3241,11 @@
             "similarity": 0.4
           },
           {
+            "brand_1": "Lil Khotto",
+            "brand_2": "Coto",
+            "similarity": 0.333
+          },
+          {
             "brand_1": "Multi-germina",
             "brand_2": "Gemcima",
             "similarity": 0.444
@@ -2070,6 +3254,11 @@
             "brand_1": "Turasmedica Viajes (Ala)",
             "brand_2": "Turar",
             "similarity": 0.364
+          },
+          {
+            "brand_1": "Cabaña R.A.G (Casa)",
+            "brand_2": "De Pastura Mercado Consciente",
+            "similarity": 0.429
           }
         ],
         "negatives_matched": [
@@ -2091,9 +3280,124 @@
         ],
         "negatives_not_matched": [
           {
+            "brand_1": "alma papier",
+            "brand_2": "farm frites",
+            "similarity": 0.25
+          },
+          {
+            "brand_1": "alma papier",
+            "brand_2": "data manager",
+            "similarity": 0.429
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "d sports",
+            "similarity": 0.222
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe moda",
+            "similarity": 0.4
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe",
+            "similarity": 0.4
+          },
+          {
+            "brand_1": "esbomay",
+            "brand_2": "crom",
+            "similarity": 0.143
+          },
+          {
+            "brand_1": "rybomli",
+            "brand_2": "droma",
+            "similarity": 0.222
+          },
+          {
+            "brand_1": "bohmteyo",
+            "brand_2": "coto",
+            "similarity": 0.222
+          },
+          {
+            "brand_1": "conforama",
+            "brand_2": "mañanas informales",
+            "similarity": 0.2
+          },
+          {
+            "brand_1": "sellit",
+            "brand_2": "el logista",
+            "similarity": 0.286
+          },
+          {
+            "brand_1": "olas",
+            "brand_2": "duoclean",
+            "similarity": 0.375
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "richet",
+            "similarity": 0.333
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "vale",
+            "similarity": 0.25
+          },
+          {
+            "brand_1": "praemie",
+            "brand_2": "brum",
+            "similarity": 0.286
+          },
+          {
+            "brand_1": "ofd",
+            "brand_2": "opodo",
+            "similarity": 0.2
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "toradex",
+            "similarity": 0.1
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "mundo coto",
+            "similarity": 0.1
+          },
+          {
+            "brand_1": "método /iates",
+            "brand_2": "dinatecnica",
+            "similarity": 0.273
+          },
+          {
             "brand_1": "gran fondo demendoza",
             "brand_2": "la casa de los pajaros (aves)",
             "similarity": 0.25
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "cristaparin",
+            "similarity": 0.182
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "tesla patricios",
+            "similarity": 0.333
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "mega men",
+            "similarity": 0.2
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "activity",
+            "similarity": 0.125
+          },
+          {
+            "brand_1": "la napolitana",
+            "brand_2": "indiana motor",
+            "similarity": 0.3
           },
           {
             "brand_1": "universidad nacional de hurlingham",
@@ -2104,18 +3408,23 @@
             "brand_1": "sabri y su tarot»",
             "brand_2": "escudo de cristal",
             "similarity": 0.333
+          },
+          {
+            "brand_1": "cartent λ",
+            "brand_2": "argentinos al mundo",
+            "similarity": 0.4
           }
         ]
       },
       {
         "threshold": 0.6,
-        "total": 43,
+        "total": 72,
         "matches": 28,
         "positives": 28,
-        "positives_total": 37,
-        "positives_percent": 75.68,
+        "positives_total": 42,
+        "positives_percent": 66.67,
         "negatives": 0,
-        "negatives_total": 6,
+        "negatives_total": 30,
         "negatives_percent": 0.0,
         "positives_matched": [
           {
@@ -2261,6 +3570,11 @@
         ],
         "positives_not_matched": [
           {
+            "brand_1": "Kokko",
+            "brand_2": "Coto",
+            "similarity": 0.429
+          },
+          {
             "brand_1": "Topaz Banking",
             "brand_2": "Top House",
             "similarity": 0.4
@@ -2276,9 +3590,19 @@
             "similarity": 0.429
           },
           {
+            "brand_1": "Crybaby",
+            "brand_2": "Crabi",
+            "similarity": 0.3
+          },
+          {
             "brand_1": "Koth Store",
             "brand_2": "Coto",
             "similarity": 0.375
+          },
+          {
+            "brand_1": "Cocoyerba",
+            "brand_2": "Ecoto",
+            "similarity": 0.222
           },
           {
             "brand_1": "Aquasmile",
@@ -2289,6 +3613,11 @@
             "brand_1": "Blanqueador Coco",
             "brand_2": "Cotot",
             "similarity": 0.4
+          },
+          {
+            "brand_1": "Lil Khotto",
+            "brand_2": "Coto",
+            "similarity": 0.333
           },
           {
             "brand_1": "Multi-germina",
@@ -2304,6 +3633,11 @@
             "brand_1": "Turasmedica Viajes (Ala)",
             "brand_2": "Turar",
             "similarity": 0.364
+          },
+          {
+            "brand_1": "Cabaña R.A.G (Casa)",
+            "brand_2": "De Pastura Mercado Consciente",
+            "similarity": 0.429
           }
         ],
         "negatives_matched": [],
@@ -2314,14 +3648,129 @@
             "similarity": 0.5
           },
           {
+            "brand_1": "alma papier",
+            "brand_2": "farm frites",
+            "similarity": 0.25
+          },
+          {
+            "brand_1": "alma papier",
+            "brand_2": "data manager",
+            "similarity": 0.429
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "d sports",
+            "similarity": 0.222
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe moda",
+            "similarity": 0.4
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe",
+            "similarity": 0.4
+          },
+          {
+            "brand_1": "esbomay",
+            "brand_2": "crom",
+            "similarity": 0.143
+          },
+          {
+            "brand_1": "rybomli",
+            "brand_2": "droma",
+            "similarity": 0.222
+          },
+          {
+            "brand_1": "bohmteyo",
+            "brand_2": "coto",
+            "similarity": 0.222
+          },
+          {
+            "brand_1": "conforama",
+            "brand_2": "mañanas informales",
+            "similarity": 0.2
+          },
+          {
+            "brand_1": "sellit",
+            "brand_2": "el logista",
+            "similarity": 0.286
+          },
+          {
+            "brand_1": "olas",
+            "brand_2": "duoclean",
+            "similarity": 0.375
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "richet",
+            "similarity": 0.333
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "vale",
+            "similarity": 0.25
+          },
+          {
+            "brand_1": "praemie",
+            "brand_2": "brum",
+            "similarity": 0.286
+          },
+          {
+            "brand_1": "ofd",
+            "brand_2": "opodo",
+            "similarity": 0.2
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "toradex",
+            "similarity": 0.1
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "mundo coto",
+            "similarity": 0.1
+          },
+          {
+            "brand_1": "método /iates",
+            "brand_2": "dinatecnica",
+            "similarity": 0.273
+          },
+          {
             "brand_1": "gran fondo demendoza",
             "brand_2": "la casa de los pajaros (aves)",
             "similarity": 0.25
           },
           {
+            "brand_1": "amrize",
+            "brand_2": "cristaparin",
+            "similarity": 0.182
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "tesla patricios",
+            "similarity": 0.333
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "mega men",
+            "similarity": 0.2
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "activity",
+            "similarity": 0.125
+          },
+          {
             "brand_1": "la napolitana",
             "brand_2": "schock-ba helado artesanal",
             "similarity": 0.5
+          },
+          {
+            "brand_1": "la napolitana",
+            "brand_2": "indiana motor",
+            "similarity": 0.3
           },
           {
             "brand_1": "universidad nacional de hurlingham",
@@ -2337,18 +3786,23 @@
             "brand_1": "sabri y su tarot",
             "brand_2": "gabriela pipman",
             "similarity": 0.5
+          },
+          {
+            "brand_1": "cartent λ",
+            "brand_2": "argentinos al mundo",
+            "similarity": 0.4
           }
         ]
       },
       {
         "threshold": 0.7,
-        "total": 43,
+        "total": 72,
         "matches": 19,
         "positives": 19,
-        "positives_total": 37,
-        "positives_percent": 51.35,
+        "positives_total": 42,
+        "positives_percent": 45.24,
         "negatives": 0,
-        "negatives_total": 6,
+        "negatives_total": 30,
         "negatives_percent": 0.0,
         "positives_matched": [
           {
@@ -2454,6 +3908,11 @@
             "similarity": 0.6
           },
           {
+            "brand_1": "Kokko",
+            "brand_2": "Coto",
+            "similarity": 0.429
+          },
+          {
             "brand_1": "Untop",
             "brand_2": "Top House",
             "similarity": 0.6
@@ -2479,9 +3938,19 @@
             "similarity": 0.429
           },
           {
+            "brand_1": "Crybaby",
+            "brand_2": "Crabi",
+            "similarity": 0.3
+          },
+          {
             "brand_1": "Koth Store",
             "brand_2": "Coto",
             "similarity": 0.375
+          },
+          {
+            "brand_1": "Cocoyerba",
+            "brand_2": "Ecoto",
+            "similarity": 0.222
           },
           {
             "brand_1": "Aquasmile",
@@ -2492,6 +3961,11 @@
             "brand_1": "Blanqueador Coco",
             "brand_2": "Cotot",
             "similarity": 0.4
+          },
+          {
+            "brand_1": "Lil Khotto",
+            "brand_2": "Coto",
+            "similarity": 0.333
           },
           {
             "brand_1": "Turen",
@@ -2537,6 +4011,11 @@
             "brand_1": "Logistech (Honda)",
             "brand_2": "El Logista",
             "similarity": 0.6
+          },
+          {
+            "brand_1": "Cabaña R.A.G (Casa)",
+            "brand_2": "De Pastura Mercado Consciente",
+            "similarity": 0.429
           }
         ],
         "negatives_matched": [],
@@ -2547,14 +4026,129 @@
             "similarity": 0.5
           },
           {
+            "brand_1": "alma papier",
+            "brand_2": "farm frites",
+            "similarity": 0.25
+          },
+          {
+            "brand_1": "alma papier",
+            "brand_2": "data manager",
+            "similarity": 0.429
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "d sports",
+            "similarity": 0.222
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe moda",
+            "similarity": 0.4
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe",
+            "similarity": 0.4
+          },
+          {
+            "brand_1": "esbomay",
+            "brand_2": "crom",
+            "similarity": 0.143
+          },
+          {
+            "brand_1": "rybomli",
+            "brand_2": "droma",
+            "similarity": 0.222
+          },
+          {
+            "brand_1": "bohmteyo",
+            "brand_2": "coto",
+            "similarity": 0.222
+          },
+          {
+            "brand_1": "conforama",
+            "brand_2": "mañanas informales",
+            "similarity": 0.2
+          },
+          {
+            "brand_1": "sellit",
+            "brand_2": "el logista",
+            "similarity": 0.286
+          },
+          {
+            "brand_1": "olas",
+            "brand_2": "duoclean",
+            "similarity": 0.375
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "richet",
+            "similarity": 0.333
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "vale",
+            "similarity": 0.25
+          },
+          {
+            "brand_1": "praemie",
+            "brand_2": "brum",
+            "similarity": 0.286
+          },
+          {
+            "brand_1": "ofd",
+            "brand_2": "opodo",
+            "similarity": 0.2
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "toradex",
+            "similarity": 0.1
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "mundo coto",
+            "similarity": 0.1
+          },
+          {
+            "brand_1": "método /iates",
+            "brand_2": "dinatecnica",
+            "similarity": 0.273
+          },
+          {
             "brand_1": "gran fondo demendoza",
             "brand_2": "la casa de los pajaros (aves)",
             "similarity": 0.25
           },
           {
+            "brand_1": "amrize",
+            "brand_2": "cristaparin",
+            "similarity": 0.182
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "tesla patricios",
+            "similarity": 0.333
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "mega men",
+            "similarity": 0.2
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "activity",
+            "similarity": 0.125
+          },
+          {
             "brand_1": "la napolitana",
             "brand_2": "schock-ba helado artesanal",
             "similarity": 0.5
+          },
+          {
+            "brand_1": "la napolitana",
+            "brand_2": "indiana motor",
+            "similarity": 0.3
           },
           {
             "brand_1": "universidad nacional de hurlingham",
@@ -2570,18 +4164,23 @@
             "brand_1": "sabri y su tarot",
             "brand_2": "gabriela pipman",
             "similarity": 0.5
+          },
+          {
+            "brand_1": "cartent λ",
+            "brand_2": "argentinos al mundo",
+            "similarity": 0.4
           }
         ]
       },
       {
         "threshold": 0.8,
-        "total": 43,
+        "total": 72,
         "matches": 14,
         "positives": 14,
-        "positives_total": 37,
-        "positives_percent": 37.84,
+        "positives_total": 42,
+        "positives_percent": 33.33,
         "negatives": 0,
-        "negatives_total": 6,
+        "negatives_total": 30,
         "negatives_percent": 0.0,
         "positives_matched": [
           {
@@ -2667,6 +4266,11 @@
             "similarity": 0.6
           },
           {
+            "brand_1": "Kokko",
+            "brand_2": "Coto",
+            "similarity": 0.429
+          },
+          {
             "brand_1": "Untop",
             "brand_2": "Top House",
             "similarity": 0.6
@@ -2697,9 +4301,19 @@
             "similarity": 0.429
           },
           {
+            "brand_1": "Crybaby",
+            "brand_2": "Crabi",
+            "similarity": 0.3
+          },
+          {
             "brand_1": "Koth Store",
             "brand_2": "Coto",
             "similarity": 0.375
+          },
+          {
+            "brand_1": "Cocoyerba",
+            "brand_2": "Ecoto",
+            "similarity": 0.222
           },
           {
             "brand_1": "Aquasmile",
@@ -2715,6 +4329,11 @@
             "brand_1": "Proa Ba De Rio (Barco)",
             "brand_2": "Pro Bar Coto",
             "similarity": 0.75
+          },
+          {
+            "brand_1": "Lil Khotto",
+            "brand_2": "Coto",
+            "similarity": 0.333
           },
           {
             "brand_1": "Turen",
@@ -2770,6 +4389,11 @@
             "brand_1": "Soluciones Medicas",
             "brand_2": "Medcenter Solutions",
             "similarity": 0.7
+          },
+          {
+            "brand_1": "Cabaña R.A.G (Casa)",
+            "brand_2": "De Pastura Mercado Consciente",
+            "similarity": 0.429
           }
         ],
         "negatives_matched": [],
@@ -2780,14 +4404,129 @@
             "similarity": 0.5
           },
           {
+            "brand_1": "alma papier",
+            "brand_2": "farm frites",
+            "similarity": 0.25
+          },
+          {
+            "brand_1": "alma papier",
+            "brand_2": "data manager",
+            "similarity": 0.429
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "d sports",
+            "similarity": 0.222
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe moda",
+            "similarity": 0.4
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe",
+            "similarity": 0.4
+          },
+          {
+            "brand_1": "esbomay",
+            "brand_2": "crom",
+            "similarity": 0.143
+          },
+          {
+            "brand_1": "rybomli",
+            "brand_2": "droma",
+            "similarity": 0.222
+          },
+          {
+            "brand_1": "bohmteyo",
+            "brand_2": "coto",
+            "similarity": 0.222
+          },
+          {
+            "brand_1": "conforama",
+            "brand_2": "mañanas informales",
+            "similarity": 0.2
+          },
+          {
+            "brand_1": "sellit",
+            "brand_2": "el logista",
+            "similarity": 0.286
+          },
+          {
+            "brand_1": "olas",
+            "brand_2": "duoclean",
+            "similarity": 0.375
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "richet",
+            "similarity": 0.333
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "vale",
+            "similarity": 0.25
+          },
+          {
+            "brand_1": "praemie",
+            "brand_2": "brum",
+            "similarity": 0.286
+          },
+          {
+            "brand_1": "ofd",
+            "brand_2": "opodo",
+            "similarity": 0.2
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "toradex",
+            "similarity": 0.1
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "mundo coto",
+            "similarity": 0.1
+          },
+          {
+            "brand_1": "método /iates",
+            "brand_2": "dinatecnica",
+            "similarity": 0.273
+          },
+          {
             "brand_1": "gran fondo demendoza",
             "brand_2": "la casa de los pajaros (aves)",
             "similarity": 0.25
           },
           {
+            "brand_1": "amrize",
+            "brand_2": "cristaparin",
+            "similarity": 0.182
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "tesla patricios",
+            "similarity": 0.333
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "mega men",
+            "similarity": 0.2
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "activity",
+            "similarity": 0.125
+          },
+          {
             "brand_1": "la napolitana",
             "brand_2": "schock-ba helado artesanal",
             "similarity": 0.5
+          },
+          {
+            "brand_1": "la napolitana",
+            "brand_2": "indiana motor",
+            "similarity": 0.3
           },
           {
             "brand_1": "universidad nacional de hurlingham",
@@ -2803,6 +4542,11 @@
             "brand_1": "sabri y su tarot",
             "brand_2": "gabriela pipman",
             "similarity": 0.5
+          },
+          {
+            "brand_1": "cartent λ",
+            "brand_2": "argentinos al mundo",
+            "similarity": 0.4
           }
         ]
       }
@@ -2813,13 +4557,13 @@
     "thresholds": [
       {
         "threshold": 0.3,
-        "total": 43,
-        "matches": 41,
-        "positives": 35,
-        "positives_total": 37,
-        "positives_percent": 94.59,
-        "negatives": 6,
-        "negatives_total": 6,
+        "total": 72,
+        "matches": 70,
+        "positives": 40,
+        "positives_total": 42,
+        "positives_percent": 95.24,
+        "negatives": 30,
+        "negatives_total": 30,
         "negatives_percent": 100.0,
         "positives_matched": [
           {
@@ -2831,6 +4575,11 @@
             "brand_1": "Garden Green",
             "brand_2": "Top Garden",
             "similarity": 1.0
+          },
+          {
+            "brand_1": "Kokko",
+            "brand_2": "Coto",
+            "similarity": 0.676
           },
           {
             "brand_1": "Bodevia",
@@ -2863,9 +4612,19 @@
             "similarity": 0.773
           },
           {
+            "brand_1": "Crybaby",
+            "brand_2": "Crabi",
+            "similarity": 0.522
+          },
+          {
             "brand_1": "Koth Store",
             "brand_2": "Coto",
             "similarity": 0.796
+          },
+          {
+            "brand_1": "Cocoyerba",
+            "brand_2": "Ecoto",
+            "similarity": 0.644
           },
           {
             "brand_1": "Black Point Agency",
@@ -2906,6 +4665,11 @@
             "brand_1": "Octo Pulse",
             "brand_2": "Octo",
             "similarity": 1.0
+          },
+          {
+            "brand_1": "Lil Khotto",
+            "brand_2": "Coto",
+            "similarity": 0.6
           },
           {
             "brand_1": "Turen",
@@ -2996,6 +4760,11 @@
             "brand_1": "Fratelli Tutti",
             "brand_2": "Fratelli",
             "similarity": 1.0
+          },
+          {
+            "brand_1": "Cabaña R.A.G (Casa)",
+            "brand_2": "De Pastura Mercado Consciente",
+            "similarity": 0.61
           }
         ],
         "positives_not_matched": [
@@ -3017,14 +4786,129 @@
             "similarity": 0.775
           },
           {
+            "brand_1": "alma papier",
+            "brand_2": "farm frites",
+            "similarity": 0.667
+          },
+          {
+            "brand_1": "alma papier",
+            "brand_2": "data manager",
+            "similarity": 0.667
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "d sports",
+            "similarity": 0.698
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe moda",
+            "similarity": 0.633
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe",
+            "similarity": 0.633
+          },
+          {
+            "brand_1": "esbomay",
+            "brand_2": "crom",
+            "similarity": 0.464
+          },
+          {
+            "brand_1": "rybomli",
+            "brand_2": "droma",
+            "similarity": 0.644
+          },
+          {
+            "brand_1": "bohmteyo",
+            "brand_2": "coto",
+            "similarity": 0.454
+          },
+          {
+            "brand_1": "conforama",
+            "brand_2": "mañanas informales",
+            "similarity": 0.519
+          },
+          {
+            "brand_1": "sellit",
+            "brand_2": "el logista",
+            "similarity": 0.567
+          },
+          {
+            "brand_1": "olas",
+            "brand_2": "duoclean",
+            "similarity": 0.583
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "richet",
+            "similarity": 0.611
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "vale",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "praemie",
+            "brand_2": "brum",
+            "similarity": 0.595
+          },
+          {
+            "brand_1": "ofd",
+            "brand_2": "opodo",
+            "similarity": 0.511
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "toradex",
+            "similarity": 0.542
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "mundo coto",
+            "similarity": 0.567
+          },
+          {
+            "brand_1": "método /iates",
+            "brand_2": "dinatecnica",
+            "similarity": 0.624
+          },
+          {
             "brand_1": "gran fondo demendoza",
             "brand_2": "la casa de los pajaros (aves)",
             "similarity": 0.793
           },
           {
+            "brand_1": "amrize",
+            "brand_2": "cristaparin",
+            "similarity": 0.419
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "tesla patricios",
+            "similarity": 0.611
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "mega men",
+            "similarity": 0.458
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "activity",
+            "similarity": 0.583
+          },
+          {
             "brand_1": "la napolitana",
             "brand_2": "schock-ba helado artesanal",
             "similarity": 0.8
+          },
+          {
+            "brand_1": "la napolitana",
+            "brand_2": "indiana motor",
+            "similarity": 0.574
           },
           {
             "brand_1": "universidad nacional de hurlingham",
@@ -3040,19 +4924,24 @@
             "brand_1": "sabri y su tarot",
             "brand_2": "gabriela pipman",
             "similarity": 0.767
+          },
+          {
+            "brand_1": "cartent λ",
+            "brand_2": "argentinos al mundo",
+            "similarity": 0.638
           }
         ],
         "negatives_not_matched": []
       },
       {
         "threshold": 0.4,
-        "total": 43,
-        "matches": 41,
-        "positives": 35,
-        "positives_total": 37,
-        "positives_percent": 94.59,
-        "negatives": 6,
-        "negatives_total": 6,
+        "total": 72,
+        "matches": 70,
+        "positives": 40,
+        "positives_total": 42,
+        "positives_percent": 95.24,
+        "negatives": 30,
+        "negatives_total": 30,
         "negatives_percent": 100.0,
         "positives_matched": [
           {
@@ -3064,6 +4953,11 @@
             "brand_1": "Garden Green",
             "brand_2": "Top Garden",
             "similarity": 1.0
+          },
+          {
+            "brand_1": "Kokko",
+            "brand_2": "Coto",
+            "similarity": 0.676
           },
           {
             "brand_1": "Bodevia",
@@ -3096,9 +4990,19 @@
             "similarity": 0.773
           },
           {
+            "brand_1": "Crybaby",
+            "brand_2": "Crabi",
+            "similarity": 0.522
+          },
+          {
             "brand_1": "Koth Store",
             "brand_2": "Coto",
             "similarity": 0.796
+          },
+          {
+            "brand_1": "Cocoyerba",
+            "brand_2": "Ecoto",
+            "similarity": 0.644
           },
           {
             "brand_1": "Black Point Agency",
@@ -3139,6 +5043,11 @@
             "brand_1": "Octo Pulse",
             "brand_2": "Octo",
             "similarity": 1.0
+          },
+          {
+            "brand_1": "Lil Khotto",
+            "brand_2": "Coto",
+            "similarity": 0.6
           },
           {
             "brand_1": "Turen",
@@ -3229,6 +5138,11 @@
             "brand_1": "Fratelli Tutti",
             "brand_2": "Fratelli",
             "similarity": 1.0
+          },
+          {
+            "brand_1": "Cabaña R.A.G (Casa)",
+            "brand_2": "De Pastura Mercado Consciente",
+            "similarity": 0.61
           }
         ],
         "positives_not_matched": [
@@ -3250,14 +5164,129 @@
             "similarity": 0.775
           },
           {
+            "brand_1": "alma papier",
+            "brand_2": "farm frites",
+            "similarity": 0.667
+          },
+          {
+            "brand_1": "alma papier",
+            "brand_2": "data manager",
+            "similarity": 0.667
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "d sports",
+            "similarity": 0.698
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe moda",
+            "similarity": 0.633
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe",
+            "similarity": 0.633
+          },
+          {
+            "brand_1": "esbomay",
+            "brand_2": "crom",
+            "similarity": 0.464
+          },
+          {
+            "brand_1": "rybomli",
+            "brand_2": "droma",
+            "similarity": 0.644
+          },
+          {
+            "brand_1": "bohmteyo",
+            "brand_2": "coto",
+            "similarity": 0.454
+          },
+          {
+            "brand_1": "conforama",
+            "brand_2": "mañanas informales",
+            "similarity": 0.519
+          },
+          {
+            "brand_1": "sellit",
+            "brand_2": "el logista",
+            "similarity": 0.567
+          },
+          {
+            "brand_1": "olas",
+            "brand_2": "duoclean",
+            "similarity": 0.583
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "richet",
+            "similarity": 0.611
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "vale",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "praemie",
+            "brand_2": "brum",
+            "similarity": 0.595
+          },
+          {
+            "brand_1": "ofd",
+            "brand_2": "opodo",
+            "similarity": 0.511
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "toradex",
+            "similarity": 0.542
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "mundo coto",
+            "similarity": 0.567
+          },
+          {
+            "brand_1": "método /iates",
+            "brand_2": "dinatecnica",
+            "similarity": 0.624
+          },
+          {
             "brand_1": "gran fondo demendoza",
             "brand_2": "la casa de los pajaros (aves)",
             "similarity": 0.793
           },
           {
+            "brand_1": "amrize",
+            "brand_2": "cristaparin",
+            "similarity": 0.419
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "tesla patricios",
+            "similarity": 0.611
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "mega men",
+            "similarity": 0.458
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "activity",
+            "similarity": 0.583
+          },
+          {
             "brand_1": "la napolitana",
             "brand_2": "schock-ba helado artesanal",
             "similarity": 0.8
+          },
+          {
+            "brand_1": "la napolitana",
+            "brand_2": "indiana motor",
+            "similarity": 0.574
           },
           {
             "brand_1": "universidad nacional de hurlingham",
@@ -3273,20 +5302,25 @@
             "brand_1": "sabri y su tarot",
             "brand_2": "gabriela pipman",
             "similarity": 0.767
+          },
+          {
+            "brand_1": "cartent λ",
+            "brand_2": "argentinos al mundo",
+            "similarity": 0.638
           }
         ],
         "negatives_not_matched": []
       },
       {
         "threshold": 0.5,
-        "total": 43,
-        "matches": 41,
-        "positives": 35,
-        "positives_total": 37,
-        "positives_percent": 94.59,
-        "negatives": 6,
-        "negatives_total": 6,
-        "negatives_percent": 100.0,
+        "total": 72,
+        "matches": 66,
+        "positives": 40,
+        "positives_total": 42,
+        "positives_percent": 95.24,
+        "negatives": 26,
+        "negatives_total": 30,
+        "negatives_percent": 86.67,
         "positives_matched": [
           {
             "brand_1": "Coco Estudio",
@@ -3297,6 +5331,11 @@
             "brand_1": "Garden Green",
             "brand_2": "Top Garden",
             "similarity": 1.0
+          },
+          {
+            "brand_1": "Kokko",
+            "brand_2": "Coto",
+            "similarity": 0.676
           },
           {
             "brand_1": "Bodevia",
@@ -3329,9 +5368,19 @@
             "similarity": 0.773
           },
           {
+            "brand_1": "Crybaby",
+            "brand_2": "Crabi",
+            "similarity": 0.522
+          },
+          {
             "brand_1": "Koth Store",
             "brand_2": "Coto",
             "similarity": 0.796
+          },
+          {
+            "brand_1": "Cocoyerba",
+            "brand_2": "Ecoto",
+            "similarity": 0.644
           },
           {
             "brand_1": "Black Point Agency",
@@ -3372,6 +5421,11 @@
             "brand_1": "Octo Pulse",
             "brand_2": "Octo",
             "similarity": 1.0
+          },
+          {
+            "brand_1": "Lil Khotto",
+            "brand_2": "Coto",
+            "similarity": 0.6
           },
           {
             "brand_1": "Turen",
@@ -3462,6 +5516,11 @@
             "brand_1": "Fratelli Tutti",
             "brand_2": "Fratelli",
             "similarity": 1.0
+          },
+          {
+            "brand_1": "Cabaña R.A.G (Casa)",
+            "brand_2": "De Pastura Mercado Consciente",
+            "similarity": 0.61
           }
         ],
         "positives_not_matched": [
@@ -3483,14 +5542,109 @@
             "similarity": 0.775
           },
           {
+            "brand_1": "alma papier",
+            "brand_2": "farm frites",
+            "similarity": 0.667
+          },
+          {
+            "brand_1": "alma papier",
+            "brand_2": "data manager",
+            "similarity": 0.667
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "d sports",
+            "similarity": 0.698
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe moda",
+            "similarity": 0.633
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe",
+            "similarity": 0.633
+          },
+          {
+            "brand_1": "rybomli",
+            "brand_2": "droma",
+            "similarity": 0.644
+          },
+          {
+            "brand_1": "conforama",
+            "brand_2": "mañanas informales",
+            "similarity": 0.519
+          },
+          {
+            "brand_1": "sellit",
+            "brand_2": "el logista",
+            "similarity": 0.567
+          },
+          {
+            "brand_1": "olas",
+            "brand_2": "duoclean",
+            "similarity": 0.583
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "richet",
+            "similarity": 0.611
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "vale",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "praemie",
+            "brand_2": "brum",
+            "similarity": 0.595
+          },
+          {
+            "brand_1": "ofd",
+            "brand_2": "opodo",
+            "similarity": 0.511
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "toradex",
+            "similarity": 0.542
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "mundo coto",
+            "similarity": 0.567
+          },
+          {
+            "brand_1": "método /iates",
+            "brand_2": "dinatecnica",
+            "similarity": 0.624
+          },
+          {
             "brand_1": "gran fondo demendoza",
             "brand_2": "la casa de los pajaros (aves)",
             "similarity": 0.793
           },
           {
+            "brand_1": "amrize",
+            "brand_2": "tesla patricios",
+            "similarity": 0.611
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "activity",
+            "similarity": 0.583
+          },
+          {
             "brand_1": "la napolitana",
             "brand_2": "schock-ba helado artesanal",
             "similarity": 0.8
+          },
+          {
+            "brand_1": "la napolitana",
+            "brand_2": "indiana motor",
+            "similarity": 0.574
           },
           {
             "brand_1": "universidad nacional de hurlingham",
@@ -3506,20 +5660,46 @@
             "brand_1": "sabri y su tarot",
             "brand_2": "gabriela pipman",
             "similarity": 0.767
+          },
+          {
+            "brand_1": "cartent λ",
+            "brand_2": "argentinos al mundo",
+            "similarity": 0.638
           }
         ],
-        "negatives_not_matched": []
+        "negatives_not_matched": [
+          {
+            "brand_1": "esbomay",
+            "brand_2": "crom",
+            "similarity": 0.464
+          },
+          {
+            "brand_1": "bohmteyo",
+            "brand_2": "coto",
+            "similarity": 0.454
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "cristaparin",
+            "similarity": 0.419
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "mega men",
+            "similarity": 0.458
+          }
+        ]
       },
       {
         "threshold": 0.6,
-        "total": 43,
-        "matches": 41,
-        "positives": 35,
-        "positives_total": 37,
-        "positives_percent": 94.59,
-        "negatives": 6,
-        "negatives_total": 6,
-        "negatives_percent": 100.0,
+        "total": 72,
+        "matches": 55,
+        "positives": 39,
+        "positives_total": 42,
+        "positives_percent": 92.86,
+        "negatives": 16,
+        "negatives_total": 30,
+        "negatives_percent": 53.33,
         "positives_matched": [
           {
             "brand_1": "Coco Estudio",
@@ -3530,6 +5710,11 @@
             "brand_1": "Garden Green",
             "brand_2": "Top Garden",
             "similarity": 1.0
+          },
+          {
+            "brand_1": "Kokko",
+            "brand_2": "Coto",
+            "similarity": 0.676
           },
           {
             "brand_1": "Bodevia",
@@ -3565,6 +5750,11 @@
             "brand_1": "Koth Store",
             "brand_2": "Coto",
             "similarity": 0.796
+          },
+          {
+            "brand_1": "Cocoyerba",
+            "brand_2": "Ecoto",
+            "similarity": 0.644
           },
           {
             "brand_1": "Black Point Agency",
@@ -3605,6 +5795,11 @@
             "brand_1": "Octo Pulse",
             "brand_2": "Octo",
             "similarity": 1.0
+          },
+          {
+            "brand_1": "Lil Khotto",
+            "brand_2": "Coto",
+            "similarity": 0.6
           },
           {
             "brand_1": "Turen",
@@ -3695,6 +5890,11 @@
             "brand_1": "Fratelli Tutti",
             "brand_2": "Fratelli",
             "similarity": 1.0
+          },
+          {
+            "brand_1": "Cabaña R.A.G (Casa)",
+            "brand_2": "De Pastura Mercado Consciente",
+            "similarity": 0.61
           }
         ],
         "positives_not_matched": [
@@ -3707,6 +5907,11 @@
             "brand_1": "Untop",
             "brand_2": "Top House",
             "similarity": 0.0
+          },
+          {
+            "brand_1": "Crybaby",
+            "brand_2": "Crabi",
+            "similarity": 0.522
           }
         ],
         "negatives_matched": [
@@ -3716,9 +5921,54 @@
             "similarity": 0.775
           },
           {
+            "brand_1": "alma papier",
+            "brand_2": "farm frites",
+            "similarity": 0.667
+          },
+          {
+            "brand_1": "alma papier",
+            "brand_2": "data manager",
+            "similarity": 0.667
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "d sports",
+            "similarity": 0.698
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe moda",
+            "similarity": 0.633
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe",
+            "similarity": 0.633
+          },
+          {
+            "brand_1": "rybomli",
+            "brand_2": "droma",
+            "similarity": 0.644
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "richet",
+            "similarity": 0.611
+          },
+          {
+            "brand_1": "método /iates",
+            "brand_2": "dinatecnica",
+            "similarity": 0.624
+          },
+          {
             "brand_1": "gran fondo demendoza",
             "brand_2": "la casa de los pajaros (aves)",
             "similarity": 0.793
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "tesla patricios",
+            "similarity": 0.611
           },
           {
             "brand_1": "la napolitana",
@@ -3739,20 +5989,96 @@
             "brand_1": "sabri y su tarot",
             "brand_2": "gabriela pipman",
             "similarity": 0.767
+          },
+          {
+            "brand_1": "cartent λ",
+            "brand_2": "argentinos al mundo",
+            "similarity": 0.638
           }
         ],
-        "negatives_not_matched": []
+        "negatives_not_matched": [
+          {
+            "brand_1": "esbomay",
+            "brand_2": "crom",
+            "similarity": 0.464
+          },
+          {
+            "brand_1": "bohmteyo",
+            "brand_2": "coto",
+            "similarity": 0.454
+          },
+          {
+            "brand_1": "conforama",
+            "brand_2": "mañanas informales",
+            "similarity": 0.519
+          },
+          {
+            "brand_1": "sellit",
+            "brand_2": "el logista",
+            "similarity": 0.567
+          },
+          {
+            "brand_1": "olas",
+            "brand_2": "duoclean",
+            "similarity": 0.583
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "vale",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "praemie",
+            "brand_2": "brum",
+            "similarity": 0.595
+          },
+          {
+            "brand_1": "ofd",
+            "brand_2": "opodo",
+            "similarity": 0.511
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "toradex",
+            "similarity": 0.542
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "mundo coto",
+            "similarity": 0.567
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "cristaparin",
+            "similarity": 0.419
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "mega men",
+            "similarity": 0.458
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "activity",
+            "similarity": 0.583
+          },
+          {
+            "brand_1": "la napolitana",
+            "brand_2": "indiana motor",
+            "similarity": 0.574
+          }
+        ]
       },
       {
         "threshold": 0.7,
-        "total": 43,
+        "total": 72,
         "matches": 41,
         "positives": 35,
-        "positives_total": 37,
-        "positives_percent": 94.59,
+        "positives_total": 42,
+        "positives_percent": 83.33,
         "negatives": 6,
-        "negatives_total": 6,
-        "negatives_percent": 100.0,
+        "negatives_total": 30,
+        "negatives_percent": 20.0,
         "positives_matched": [
           {
             "brand_1": "Coco Estudio",
@@ -3937,9 +6263,34 @@
             "similarity": 0.0
           },
           {
+            "brand_1": "Kokko",
+            "brand_2": "Coto",
+            "similarity": 0.676
+          },
+          {
             "brand_1": "Untop",
             "brand_2": "Top House",
             "similarity": 0.0
+          },
+          {
+            "brand_1": "Crybaby",
+            "brand_2": "Crabi",
+            "similarity": 0.522
+          },
+          {
+            "brand_1": "Cocoyerba",
+            "brand_2": "Ecoto",
+            "similarity": 0.644
+          },
+          {
+            "brand_1": "Lil Khotto",
+            "brand_2": "Coto",
+            "similarity": 0.6
+          },
+          {
+            "brand_1": "Cabaña R.A.G (Casa)",
+            "brand_2": "De Pastura Mercado Consciente",
+            "similarity": 0.61
           }
         ],
         "negatives_matched": [
@@ -3974,18 +6325,139 @@
             "similarity": 0.767
           }
         ],
-        "negatives_not_matched": []
+        "negatives_not_matched": [
+          {
+            "brand_1": "alma papier",
+            "brand_2": "farm frites",
+            "similarity": 0.667
+          },
+          {
+            "brand_1": "alma papier",
+            "brand_2": "data manager",
+            "similarity": 0.667
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "d sports",
+            "similarity": 0.698
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe moda",
+            "similarity": 0.633
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe",
+            "similarity": 0.633
+          },
+          {
+            "brand_1": "esbomay",
+            "brand_2": "crom",
+            "similarity": 0.464
+          },
+          {
+            "brand_1": "rybomli",
+            "brand_2": "droma",
+            "similarity": 0.644
+          },
+          {
+            "brand_1": "bohmteyo",
+            "brand_2": "coto",
+            "similarity": 0.454
+          },
+          {
+            "brand_1": "conforama",
+            "brand_2": "mañanas informales",
+            "similarity": 0.519
+          },
+          {
+            "brand_1": "sellit",
+            "brand_2": "el logista",
+            "similarity": 0.567
+          },
+          {
+            "brand_1": "olas",
+            "brand_2": "duoclean",
+            "similarity": 0.583
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "richet",
+            "similarity": 0.611
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "vale",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "praemie",
+            "brand_2": "brum",
+            "similarity": 0.595
+          },
+          {
+            "brand_1": "ofd",
+            "brand_2": "opodo",
+            "similarity": 0.511
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "toradex",
+            "similarity": 0.542
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "mundo coto",
+            "similarity": 0.567
+          },
+          {
+            "brand_1": "método /iates",
+            "brand_2": "dinatecnica",
+            "similarity": 0.624
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "cristaparin",
+            "similarity": 0.419
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "tesla patricios",
+            "similarity": 0.611
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "mega men",
+            "similarity": 0.458
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "activity",
+            "similarity": 0.583
+          },
+          {
+            "brand_1": "la napolitana",
+            "brand_2": "indiana motor",
+            "similarity": 0.574
+          },
+          {
+            "brand_1": "cartent λ",
+            "brand_2": "argentinos al mundo",
+            "similarity": 0.638
+          }
+        ]
       },
       {
         "threshold": 0.8,
-        "total": 43,
+        "total": 72,
         "matches": 27,
         "positives": 26,
-        "positives_total": 37,
-        "positives_percent": 70.27,
+        "positives_total": 42,
+        "positives_percent": 61.9,
         "negatives": 1,
-        "negatives_total": 6,
-        "negatives_percent": 16.67,
+        "negatives_total": 30,
+        "negatives_percent": 3.33,
         "positives_matched": [
           {
             "brand_1": "Coco Estudio",
@@ -4125,6 +6597,11 @@
             "similarity": 0.0
           },
           {
+            "brand_1": "Kokko",
+            "brand_2": "Coto",
+            "similarity": 0.676
+          },
+          {
             "brand_1": "Untop",
             "brand_2": "Top House",
             "similarity": 0.0
@@ -4145,14 +6622,29 @@
             "similarity": 0.773
           },
           {
+            "brand_1": "Crybaby",
+            "brand_2": "Crabi",
+            "similarity": 0.522
+          },
+          {
             "brand_1": "Koth Store",
             "brand_2": "Coto",
             "similarity": 0.796
           },
           {
+            "brand_1": "Cocoyerba",
+            "brand_2": "Ecoto",
+            "similarity": 0.644
+          },
+          {
             "brand_1": "Blanqueador Coco",
             "brand_2": "Cotot",
             "similarity": 0.707
+          },
+          {
+            "brand_1": "Lil Khotto",
+            "brand_2": "Coto",
+            "similarity": 0.6
           },
           {
             "brand_1": "Szeta Shoes",
@@ -4173,6 +6665,11 @@
             "brand_1": "D Dynamax",
             "brand_2": "Dinagas",
             "similarity": 0.78
+          },
+          {
+            "brand_1": "Cabaña R.A.G (Casa)",
+            "brand_2": "De Pastura Mercado Consciente",
+            "similarity": 0.61
           }
         ],
         "negatives_matched": [
@@ -4189,9 +6686,124 @@
             "similarity": 0.775
           },
           {
+            "brand_1": "alma papier",
+            "brand_2": "farm frites",
+            "similarity": 0.667
+          },
+          {
+            "brand_1": "alma papier",
+            "brand_2": "data manager",
+            "similarity": 0.667
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "d sports",
+            "similarity": 0.698
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe moda",
+            "similarity": 0.633
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe",
+            "similarity": 0.633
+          },
+          {
+            "brand_1": "esbomay",
+            "brand_2": "crom",
+            "similarity": 0.464
+          },
+          {
+            "brand_1": "rybomli",
+            "brand_2": "droma",
+            "similarity": 0.644
+          },
+          {
+            "brand_1": "bohmteyo",
+            "brand_2": "coto",
+            "similarity": 0.454
+          },
+          {
+            "brand_1": "conforama",
+            "brand_2": "mañanas informales",
+            "similarity": 0.519
+          },
+          {
+            "brand_1": "sellit",
+            "brand_2": "el logista",
+            "similarity": 0.567
+          },
+          {
+            "brand_1": "olas",
+            "brand_2": "duoclean",
+            "similarity": 0.583
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "richet",
+            "similarity": 0.611
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "vale",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "praemie",
+            "brand_2": "brum",
+            "similarity": 0.595
+          },
+          {
+            "brand_1": "ofd",
+            "brand_2": "opodo",
+            "similarity": 0.511
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "toradex",
+            "similarity": 0.542
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "mundo coto",
+            "similarity": 0.567
+          },
+          {
+            "brand_1": "método /iates",
+            "brand_2": "dinatecnica",
+            "similarity": 0.624
+          },
+          {
             "brand_1": "gran fondo demendoza",
             "brand_2": "la casa de los pajaros (aves)",
             "similarity": 0.793
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "cristaparin",
+            "similarity": 0.419
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "tesla patricios",
+            "similarity": 0.611
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "mega men",
+            "similarity": 0.458
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "activity",
+            "similarity": 0.583
+          },
+          {
+            "brand_1": "la napolitana",
+            "brand_2": "indiana motor",
+            "similarity": 0.574
           },
           {
             "brand_1": "universidad nacional de hurlingham",
@@ -4207,6 +6819,11 @@
             "brand_1": "sabri y su tarot",
             "brand_2": "gabriela pipman",
             "similarity": 0.767
+          },
+          {
+            "brand_1": "cartent λ",
+            "brand_2": "argentinos al mundo",
+            "similarity": 0.638
           }
         ]
       }
@@ -4217,14 +6834,14 @@
     "thresholds": [
       {
         "threshold": 0.3,
-        "total": 43,
-        "matches": 42,
-        "positives": 37,
-        "positives_total": 37,
-        "positives_percent": 100.0,
-        "negatives": 5,
-        "negatives_total": 6,
-        "negatives_percent": 83.33,
+        "total": 72,
+        "matches": 54,
+        "positives": 41,
+        "positives_total": 42,
+        "positives_percent": 97.62,
+        "negatives": 13,
+        "negatives_total": 30,
+        "negatives_percent": 43.33,
         "positives_matched": [
           {
             "brand_1": "Coco Estudio",
@@ -4240,6 +6857,11 @@
             "brand_1": "Untop",
             "brand_2": "Top Garden",
             "similarity": 0.6
+          },
+          {
+            "brand_1": "Kokko",
+            "brand_2": "Coto",
+            "similarity": 0.429
           },
           {
             "brand_1": "Untop",
@@ -4275,6 +6897,11 @@
             "brand_1": "Decodam",
             "brand_2": "decor@ Home Design",
             "similarity": 0.429
+          },
+          {
+            "brand_1": "Crybaby",
+            "brand_2": "Crabi",
+            "similarity": 0.3
           },
           {
             "brand_1": "Koth Store",
@@ -4320,6 +6947,11 @@
             "brand_1": "Octo Pulse",
             "brand_2": "Octo",
             "similarity": 1.0
+          },
+          {
+            "brand_1": "Lil Khotto",
+            "brand_2": "Coto",
+            "similarity": 0.333
           },
           {
             "brand_1": "Turen",
@@ -4410,9 +7042,20 @@
             "brand_1": "Fratelli Tutti",
             "brand_2": "Fratelli",
             "similarity": 1.0
+          },
+          {
+            "brand_1": "Cabaña R.A.G (Casa)",
+            "brand_2": "De Pastura Mercado Consciente",
+            "similarity": 0.429
           }
         ],
-        "positives_not_matched": [],
+        "positives_not_matched": [
+          {
+            "brand_1": "Cocoyerba",
+            "brand_2": "Ecoto",
+            "similarity": 0.222
+          }
+        ],
         "negatives_matched": [
           {
             "brand_1": "alma papier",
@@ -4420,9 +7063,44 @@
             "similarity": 0.5
           },
           {
+            "brand_1": "alma papier",
+            "brand_2": "data manager",
+            "similarity": 0.429
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe moda",
+            "similarity": 0.4
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe",
+            "similarity": 0.4
+          },
+          {
+            "brand_1": "olas",
+            "brand_2": "duoclean",
+            "similarity": 0.375
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "richet",
+            "similarity": 0.333
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "tesla patricios",
+            "similarity": 0.333
+          },
+          {
             "brand_1": "la napolitana",
             "brand_2": "schock-ba helado artesanal",
             "similarity": 0.5
+          },
+          {
+            "brand_1": "la napolitana",
+            "brand_2": "indiana motor",
+            "similarity": 0.3
           },
           {
             "brand_1": "universidad nacional de hurlingham",
@@ -4438,26 +7116,111 @@
             "brand_1": "sabri y su tarot",
             "brand_2": "gabriela pipman",
             "similarity": 0.5
+          },
+          {
+            "brand_1": "cartent λ",
+            "brand_2": "argentinos al mundo",
+            "similarity": 0.4
           }
         ],
         "negatives_not_matched": [
           {
+            "brand_1": "alma papier",
+            "brand_2": "farm frites",
+            "similarity": 0.25
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "d sports",
+            "similarity": 0.222
+          },
+          {
+            "brand_1": "esbomay",
+            "brand_2": "crom",
+            "similarity": 0.143
+          },
+          {
+            "brand_1": "rybomli",
+            "brand_2": "droma",
+            "similarity": 0.222
+          },
+          {
+            "brand_1": "bohmteyo",
+            "brand_2": "coto",
+            "similarity": 0.222
+          },
+          {
+            "brand_1": "conforama",
+            "brand_2": "mañanas informales",
+            "similarity": 0.2
+          },
+          {
+            "brand_1": "sellit",
+            "brand_2": "el logista",
+            "similarity": 0.286
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "vale",
+            "similarity": 0.25
+          },
+          {
+            "brand_1": "praemie",
+            "brand_2": "brum",
+            "similarity": 0.286
+          },
+          {
+            "brand_1": "ofd",
+            "brand_2": "opodo",
+            "similarity": 0.2
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "toradex",
+            "similarity": 0.1
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "mundo coto",
+            "similarity": 0.1
+          },
+          {
+            "brand_1": "método /iates",
+            "brand_2": "dinatecnica",
+            "similarity": 0.273
+          },
+          {
             "brand_1": "gran fondo demendoza",
             "brand_2": "la casa de los pajaros (aves)",
             "similarity": 0.25
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "cristaparin",
+            "similarity": 0.182
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "mega men",
+            "similarity": 0.2
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "activity",
+            "similarity": 0.125
           }
         ]
       },
       {
         "threshold": 0.4,
-        "total": 43,
-        "matches": 38,
-        "positives": 35,
-        "positives_total": 37,
-        "positives_percent": 94.59,
-        "negatives": 3,
-        "negatives_total": 6,
-        "negatives_percent": 50.0,
+        "total": 72,
+        "matches": 44,
+        "positives": 37,
+        "positives_total": 42,
+        "positives_percent": 88.1,
+        "negatives": 7,
+        "negatives_total": 30,
+        "negatives_percent": 23.33,
         "positives_matched": [
           {
             "brand_1": "Coco Estudio",
@@ -4473,6 +7236,11 @@
             "brand_1": "Untop",
             "brand_2": "Top Garden",
             "similarity": 0.6
+          },
+          {
+            "brand_1": "Kokko",
+            "brand_2": "Coto",
+            "similarity": 0.429
           },
           {
             "brand_1": "Untop",
@@ -4633,13 +7401,33 @@
             "brand_1": "Fratelli Tutti",
             "brand_2": "Fratelli",
             "similarity": 1.0
+          },
+          {
+            "brand_1": "Cabaña R.A.G (Casa)",
+            "brand_2": "De Pastura Mercado Consciente",
+            "similarity": 0.429
           }
         ],
         "positives_not_matched": [
           {
+            "brand_1": "Crybaby",
+            "brand_2": "Crabi",
+            "similarity": 0.3
+          },
+          {
             "brand_1": "Koth Store",
             "brand_2": "Coto",
             "similarity": 0.375
+          },
+          {
+            "brand_1": "Cocoyerba",
+            "brand_2": "Ecoto",
+            "similarity": 0.222
+          },
+          {
+            "brand_1": "Lil Khotto",
+            "brand_2": "Coto",
+            "similarity": 0.333
           },
           {
             "brand_1": "Turasmedica Viajes (Ala)",
@@ -4654,6 +7442,21 @@
             "similarity": 0.5
           },
           {
+            "brand_1": "alma papier",
+            "brand_2": "data manager",
+            "similarity": 0.429
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe moda",
+            "similarity": 0.4
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe",
+            "similarity": 0.4
+          },
+          {
             "brand_1": "la napolitana",
             "brand_2": "schock-ba helado artesanal",
             "similarity": 0.5
@@ -4662,13 +7465,118 @@
             "brand_1": "sabri y su tarot",
             "brand_2": "gabriela pipman",
             "similarity": 0.5
+          },
+          {
+            "brand_1": "cartent λ",
+            "brand_2": "argentinos al mundo",
+            "similarity": 0.4
           }
         ],
         "negatives_not_matched": [
           {
+            "brand_1": "alma papier",
+            "brand_2": "farm frites",
+            "similarity": 0.25
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "d sports",
+            "similarity": 0.222
+          },
+          {
+            "brand_1": "esbomay",
+            "brand_2": "crom",
+            "similarity": 0.143
+          },
+          {
+            "brand_1": "rybomli",
+            "brand_2": "droma",
+            "similarity": 0.222
+          },
+          {
+            "brand_1": "bohmteyo",
+            "brand_2": "coto",
+            "similarity": 0.222
+          },
+          {
+            "brand_1": "conforama",
+            "brand_2": "mañanas informales",
+            "similarity": 0.2
+          },
+          {
+            "brand_1": "sellit",
+            "brand_2": "el logista",
+            "similarity": 0.286
+          },
+          {
+            "brand_1": "olas",
+            "brand_2": "duoclean",
+            "similarity": 0.375
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "richet",
+            "similarity": 0.333
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "vale",
+            "similarity": 0.25
+          },
+          {
+            "brand_1": "praemie",
+            "brand_2": "brum",
+            "similarity": 0.286
+          },
+          {
+            "brand_1": "ofd",
+            "brand_2": "opodo",
+            "similarity": 0.2
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "toradex",
+            "similarity": 0.1
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "mundo coto",
+            "similarity": 0.1
+          },
+          {
+            "brand_1": "método /iates",
+            "brand_2": "dinatecnica",
+            "similarity": 0.273
+          },
+          {
             "brand_1": "gran fondo demendoza",
             "brand_2": "la casa de los pajaros (aves)",
             "similarity": 0.25
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "cristaparin",
+            "similarity": 0.182
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "tesla patricios",
+            "similarity": 0.333
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "mega men",
+            "similarity": 0.2
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "activity",
+            "similarity": 0.125
+          },
+          {
+            "brand_1": "la napolitana",
+            "brand_2": "indiana motor",
+            "similarity": 0.3
           },
           {
             "brand_1": "universidad nacional de hurlingham",
@@ -4684,14 +7592,14 @@
       },
       {
         "threshold": 0.5,
-        "total": 43,
+        "total": 72,
         "matches": 33,
         "positives": 30,
-        "positives_total": 37,
-        "positives_percent": 81.08,
+        "positives_total": 42,
+        "positives_percent": 71.43,
         "negatives": 3,
-        "negatives_total": 6,
-        "negatives_percent": 50.0,
+        "negatives_total": 30,
+        "negatives_percent": 10.0,
         "positives_matched": [
           {
             "brand_1": "Coco Estudio",
@@ -4846,6 +7754,11 @@
         ],
         "positives_not_matched": [
           {
+            "brand_1": "Kokko",
+            "brand_2": "Coto",
+            "similarity": 0.429
+          },
+          {
             "brand_1": "Topaz Banking",
             "brand_2": "Top House",
             "similarity": 0.4
@@ -4856,9 +7769,19 @@
             "similarity": 0.429
           },
           {
+            "brand_1": "Crybaby",
+            "brand_2": "Crabi",
+            "similarity": 0.3
+          },
+          {
             "brand_1": "Koth Store",
             "brand_2": "Coto",
             "similarity": 0.375
+          },
+          {
+            "brand_1": "Cocoyerba",
+            "brand_2": "Ecoto",
+            "similarity": 0.222
           },
           {
             "brand_1": "Aquasmile",
@@ -4871,6 +7794,11 @@
             "similarity": 0.4
           },
           {
+            "brand_1": "Lil Khotto",
+            "brand_2": "Coto",
+            "similarity": 0.333
+          },
+          {
             "brand_1": "Multi-germina",
             "brand_2": "Gemcima",
             "similarity": 0.444
@@ -4879,6 +7807,11 @@
             "brand_1": "Turasmedica Viajes (Ala)",
             "brand_2": "Turar",
             "similarity": 0.364
+          },
+          {
+            "brand_1": "Cabaña R.A.G (Casa)",
+            "brand_2": "De Pastura Mercado Consciente",
+            "similarity": 0.429
           }
         ],
         "negatives_matched": [
@@ -4900,9 +7833,124 @@
         ],
         "negatives_not_matched": [
           {
+            "brand_1": "alma papier",
+            "brand_2": "farm frites",
+            "similarity": 0.25
+          },
+          {
+            "brand_1": "alma papier",
+            "brand_2": "data manager",
+            "similarity": 0.429
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "d sports",
+            "similarity": 0.222
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe moda",
+            "similarity": 0.4
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe",
+            "similarity": 0.4
+          },
+          {
+            "brand_1": "esbomay",
+            "brand_2": "crom",
+            "similarity": 0.143
+          },
+          {
+            "brand_1": "rybomli",
+            "brand_2": "droma",
+            "similarity": 0.222
+          },
+          {
+            "brand_1": "bohmteyo",
+            "brand_2": "coto",
+            "similarity": 0.222
+          },
+          {
+            "brand_1": "conforama",
+            "brand_2": "mañanas informales",
+            "similarity": 0.2
+          },
+          {
+            "brand_1": "sellit",
+            "brand_2": "el logista",
+            "similarity": 0.286
+          },
+          {
+            "brand_1": "olas",
+            "brand_2": "duoclean",
+            "similarity": 0.375
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "richet",
+            "similarity": 0.333
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "vale",
+            "similarity": 0.25
+          },
+          {
+            "brand_1": "praemie",
+            "brand_2": "brum",
+            "similarity": 0.286
+          },
+          {
+            "brand_1": "ofd",
+            "brand_2": "opodo",
+            "similarity": 0.2
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "toradex",
+            "similarity": 0.1
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "mundo coto",
+            "similarity": 0.1
+          },
+          {
+            "brand_1": "método /iates",
+            "brand_2": "dinatecnica",
+            "similarity": 0.273
+          },
+          {
             "brand_1": "gran fondo demendoza",
             "brand_2": "la casa de los pajaros (aves)",
             "similarity": 0.25
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "cristaparin",
+            "similarity": 0.182
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "tesla patricios",
+            "similarity": 0.333
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "mega men",
+            "similarity": 0.2
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "activity",
+            "similarity": 0.125
+          },
+          {
+            "brand_1": "la napolitana",
+            "brand_2": "indiana motor",
+            "similarity": 0.3
           },
           {
             "brand_1": "universidad nacional de hurlingham",
@@ -4913,18 +7961,23 @@
             "brand_1": "sabri y su tarot»",
             "brand_2": "escudo de cristal",
             "similarity": 0.333
+          },
+          {
+            "brand_1": "cartent λ",
+            "brand_2": "argentinos al mundo",
+            "similarity": 0.4
           }
         ]
       },
       {
         "threshold": 0.6,
-        "total": 43,
+        "total": 72,
         "matches": 28,
         "positives": 28,
-        "positives_total": 37,
-        "positives_percent": 75.68,
+        "positives_total": 42,
+        "positives_percent": 66.67,
         "negatives": 0,
-        "negatives_total": 6,
+        "negatives_total": 30,
         "negatives_percent": 0.0,
         "positives_matched": [
           {
@@ -5070,6 +8123,11 @@
         ],
         "positives_not_matched": [
           {
+            "brand_1": "Kokko",
+            "brand_2": "Coto",
+            "similarity": 0.429
+          },
+          {
             "brand_1": "Topaz Banking",
             "brand_2": "Top House",
             "similarity": 0.4
@@ -5085,9 +8143,19 @@
             "similarity": 0.429
           },
           {
+            "brand_1": "Crybaby",
+            "brand_2": "Crabi",
+            "similarity": 0.3
+          },
+          {
             "brand_1": "Koth Store",
             "brand_2": "Coto",
             "similarity": 0.375
+          },
+          {
+            "brand_1": "Cocoyerba",
+            "brand_2": "Ecoto",
+            "similarity": 0.222
           },
           {
             "brand_1": "Aquasmile",
@@ -5098,6 +8166,11 @@
             "brand_1": "Blanqueador Coco",
             "brand_2": "Cotot",
             "similarity": 0.4
+          },
+          {
+            "brand_1": "Lil Khotto",
+            "brand_2": "Coto",
+            "similarity": 0.333
           },
           {
             "brand_1": "Multi-germina",
@@ -5113,6 +8186,11 @@
             "brand_1": "Turasmedica Viajes (Ala)",
             "brand_2": "Turar",
             "similarity": 0.364
+          },
+          {
+            "brand_1": "Cabaña R.A.G (Casa)",
+            "brand_2": "De Pastura Mercado Consciente",
+            "similarity": 0.429
           }
         ],
         "negatives_matched": [],
@@ -5123,14 +8201,129 @@
             "similarity": 0.5
           },
           {
+            "brand_1": "alma papier",
+            "brand_2": "farm frites",
+            "similarity": 0.25
+          },
+          {
+            "brand_1": "alma papier",
+            "brand_2": "data manager",
+            "similarity": 0.429
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "d sports",
+            "similarity": 0.222
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe moda",
+            "similarity": 0.4
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe",
+            "similarity": 0.4
+          },
+          {
+            "brand_1": "esbomay",
+            "brand_2": "crom",
+            "similarity": 0.143
+          },
+          {
+            "brand_1": "rybomli",
+            "brand_2": "droma",
+            "similarity": 0.222
+          },
+          {
+            "brand_1": "bohmteyo",
+            "brand_2": "coto",
+            "similarity": 0.222
+          },
+          {
+            "brand_1": "conforama",
+            "brand_2": "mañanas informales",
+            "similarity": 0.2
+          },
+          {
+            "brand_1": "sellit",
+            "brand_2": "el logista",
+            "similarity": 0.286
+          },
+          {
+            "brand_1": "olas",
+            "brand_2": "duoclean",
+            "similarity": 0.375
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "richet",
+            "similarity": 0.333
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "vale",
+            "similarity": 0.25
+          },
+          {
+            "brand_1": "praemie",
+            "brand_2": "brum",
+            "similarity": 0.286
+          },
+          {
+            "brand_1": "ofd",
+            "brand_2": "opodo",
+            "similarity": 0.2
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "toradex",
+            "similarity": 0.1
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "mundo coto",
+            "similarity": 0.1
+          },
+          {
+            "brand_1": "método /iates",
+            "brand_2": "dinatecnica",
+            "similarity": 0.273
+          },
+          {
             "brand_1": "gran fondo demendoza",
             "brand_2": "la casa de los pajaros (aves)",
             "similarity": 0.25
           },
           {
+            "brand_1": "amrize",
+            "brand_2": "cristaparin",
+            "similarity": 0.182
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "tesla patricios",
+            "similarity": 0.333
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "mega men",
+            "similarity": 0.2
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "activity",
+            "similarity": 0.125
+          },
+          {
             "brand_1": "la napolitana",
             "brand_2": "schock-ba helado artesanal",
             "similarity": 0.5
+          },
+          {
+            "brand_1": "la napolitana",
+            "brand_2": "indiana motor",
+            "similarity": 0.3
           },
           {
             "brand_1": "universidad nacional de hurlingham",
@@ -5146,18 +8339,23 @@
             "brand_1": "sabri y su tarot",
             "brand_2": "gabriela pipman",
             "similarity": 0.5
+          },
+          {
+            "brand_1": "cartent λ",
+            "brand_2": "argentinos al mundo",
+            "similarity": 0.4
           }
         ]
       },
       {
         "threshold": 0.7,
-        "total": 43,
+        "total": 72,
         "matches": 19,
         "positives": 19,
-        "positives_total": 37,
-        "positives_percent": 51.35,
+        "positives_total": 42,
+        "positives_percent": 45.24,
         "negatives": 0,
-        "negatives_total": 6,
+        "negatives_total": 30,
         "negatives_percent": 0.0,
         "positives_matched": [
           {
@@ -5263,6 +8461,11 @@
             "similarity": 0.6
           },
           {
+            "brand_1": "Kokko",
+            "brand_2": "Coto",
+            "similarity": 0.429
+          },
+          {
             "brand_1": "Untop",
             "brand_2": "Top House",
             "similarity": 0.6
@@ -5288,9 +8491,19 @@
             "similarity": 0.429
           },
           {
+            "brand_1": "Crybaby",
+            "brand_2": "Crabi",
+            "similarity": 0.3
+          },
+          {
             "brand_1": "Koth Store",
             "brand_2": "Coto",
             "similarity": 0.375
+          },
+          {
+            "brand_1": "Cocoyerba",
+            "brand_2": "Ecoto",
+            "similarity": 0.222
           },
           {
             "brand_1": "Aquasmile",
@@ -5301,6 +8514,11 @@
             "brand_1": "Blanqueador Coco",
             "brand_2": "Cotot",
             "similarity": 0.4
+          },
+          {
+            "brand_1": "Lil Khotto",
+            "brand_2": "Coto",
+            "similarity": 0.333
           },
           {
             "brand_1": "Turen",
@@ -5346,6 +8564,11 @@
             "brand_1": "Logistech (Honda)",
             "brand_2": "El Logista",
             "similarity": 0.6
+          },
+          {
+            "brand_1": "Cabaña R.A.G (Casa)",
+            "brand_2": "De Pastura Mercado Consciente",
+            "similarity": 0.429
           }
         ],
         "negatives_matched": [],
@@ -5356,14 +8579,129 @@
             "similarity": 0.5
           },
           {
+            "brand_1": "alma papier",
+            "brand_2": "farm frites",
+            "similarity": 0.25
+          },
+          {
+            "brand_1": "alma papier",
+            "brand_2": "data manager",
+            "similarity": 0.429
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "d sports",
+            "similarity": 0.222
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe moda",
+            "similarity": 0.4
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe",
+            "similarity": 0.4
+          },
+          {
+            "brand_1": "esbomay",
+            "brand_2": "crom",
+            "similarity": 0.143
+          },
+          {
+            "brand_1": "rybomli",
+            "brand_2": "droma",
+            "similarity": 0.222
+          },
+          {
+            "brand_1": "bohmteyo",
+            "brand_2": "coto",
+            "similarity": 0.222
+          },
+          {
+            "brand_1": "conforama",
+            "brand_2": "mañanas informales",
+            "similarity": 0.2
+          },
+          {
+            "brand_1": "sellit",
+            "brand_2": "el logista",
+            "similarity": 0.286
+          },
+          {
+            "brand_1": "olas",
+            "brand_2": "duoclean",
+            "similarity": 0.375
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "richet",
+            "similarity": 0.333
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "vale",
+            "similarity": 0.25
+          },
+          {
+            "brand_1": "praemie",
+            "brand_2": "brum",
+            "similarity": 0.286
+          },
+          {
+            "brand_1": "ofd",
+            "brand_2": "opodo",
+            "similarity": 0.2
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "toradex",
+            "similarity": 0.1
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "mundo coto",
+            "similarity": 0.1
+          },
+          {
+            "brand_1": "método /iates",
+            "brand_2": "dinatecnica",
+            "similarity": 0.273
+          },
+          {
             "brand_1": "gran fondo demendoza",
             "brand_2": "la casa de los pajaros (aves)",
             "similarity": 0.25
           },
           {
+            "brand_1": "amrize",
+            "brand_2": "cristaparin",
+            "similarity": 0.182
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "tesla patricios",
+            "similarity": 0.333
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "mega men",
+            "similarity": 0.2
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "activity",
+            "similarity": 0.125
+          },
+          {
             "brand_1": "la napolitana",
             "brand_2": "schock-ba helado artesanal",
             "similarity": 0.5
+          },
+          {
+            "brand_1": "la napolitana",
+            "brand_2": "indiana motor",
+            "similarity": 0.3
           },
           {
             "brand_1": "universidad nacional de hurlingham",
@@ -5379,18 +8717,23 @@
             "brand_1": "sabri y su tarot",
             "brand_2": "gabriela pipman",
             "similarity": 0.5
+          },
+          {
+            "brand_1": "cartent λ",
+            "brand_2": "argentinos al mundo",
+            "similarity": 0.4
           }
         ]
       },
       {
         "threshold": 0.8,
-        "total": 43,
+        "total": 72,
         "matches": 14,
         "positives": 14,
-        "positives_total": 37,
-        "positives_percent": 37.84,
+        "positives_total": 42,
+        "positives_percent": 33.33,
         "negatives": 0,
-        "negatives_total": 6,
+        "negatives_total": 30,
         "negatives_percent": 0.0,
         "positives_matched": [
           {
@@ -5476,6 +8819,11 @@
             "similarity": 0.6
           },
           {
+            "brand_1": "Kokko",
+            "brand_2": "Coto",
+            "similarity": 0.429
+          },
+          {
             "brand_1": "Untop",
             "brand_2": "Top House",
             "similarity": 0.6
@@ -5506,9 +8854,19 @@
             "similarity": 0.429
           },
           {
+            "brand_1": "Crybaby",
+            "brand_2": "Crabi",
+            "similarity": 0.3
+          },
+          {
             "brand_1": "Koth Store",
             "brand_2": "Coto",
             "similarity": 0.375
+          },
+          {
+            "brand_1": "Cocoyerba",
+            "brand_2": "Ecoto",
+            "similarity": 0.222
           },
           {
             "brand_1": "Aquasmile",
@@ -5524,6 +8882,11 @@
             "brand_1": "Proa Ba De Rio (Barco)",
             "brand_2": "Pro Bar Coto",
             "similarity": 0.75
+          },
+          {
+            "brand_1": "Lil Khotto",
+            "brand_2": "Coto",
+            "similarity": 0.333
           },
           {
             "brand_1": "Turen",
@@ -5579,6 +8942,11 @@
             "brand_1": "Soluciones Medicas",
             "brand_2": "Medcenter Solutions",
             "similarity": 0.7
+          },
+          {
+            "brand_1": "Cabaña R.A.G (Casa)",
+            "brand_2": "De Pastura Mercado Consciente",
+            "similarity": 0.429
           }
         ],
         "negatives_matched": [],
@@ -5589,14 +8957,129 @@
             "similarity": 0.5
           },
           {
+            "brand_1": "alma papier",
+            "brand_2": "farm frites",
+            "similarity": 0.25
+          },
+          {
+            "brand_1": "alma papier",
+            "brand_2": "data manager",
+            "similarity": 0.429
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "d sports",
+            "similarity": 0.222
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe moda",
+            "similarity": 0.4
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe",
+            "similarity": 0.4
+          },
+          {
+            "brand_1": "esbomay",
+            "brand_2": "crom",
+            "similarity": 0.143
+          },
+          {
+            "brand_1": "rybomli",
+            "brand_2": "droma",
+            "similarity": 0.222
+          },
+          {
+            "brand_1": "bohmteyo",
+            "brand_2": "coto",
+            "similarity": 0.222
+          },
+          {
+            "brand_1": "conforama",
+            "brand_2": "mañanas informales",
+            "similarity": 0.2
+          },
+          {
+            "brand_1": "sellit",
+            "brand_2": "el logista",
+            "similarity": 0.286
+          },
+          {
+            "brand_1": "olas",
+            "brand_2": "duoclean",
+            "similarity": 0.375
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "richet",
+            "similarity": 0.333
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "vale",
+            "similarity": 0.25
+          },
+          {
+            "brand_1": "praemie",
+            "brand_2": "brum",
+            "similarity": 0.286
+          },
+          {
+            "brand_1": "ofd",
+            "brand_2": "opodo",
+            "similarity": 0.2
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "toradex",
+            "similarity": 0.1
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "mundo coto",
+            "similarity": 0.1
+          },
+          {
+            "brand_1": "método /iates",
+            "brand_2": "dinatecnica",
+            "similarity": 0.273
+          },
+          {
             "brand_1": "gran fondo demendoza",
             "brand_2": "la casa de los pajaros (aves)",
             "similarity": 0.25
           },
           {
+            "brand_1": "amrize",
+            "brand_2": "cristaparin",
+            "similarity": 0.182
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "tesla patricios",
+            "similarity": 0.333
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "mega men",
+            "similarity": 0.2
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "activity",
+            "similarity": 0.125
+          },
+          {
             "brand_1": "la napolitana",
             "brand_2": "schock-ba helado artesanal",
             "similarity": 0.5
+          },
+          {
+            "brand_1": "la napolitana",
+            "brand_2": "indiana motor",
+            "similarity": 0.3
           },
           {
             "brand_1": "universidad nacional de hurlingham",
@@ -5612,6 +9095,11 @@
             "brand_1": "sabri y su tarot",
             "brand_2": "gabriela pipman",
             "similarity": 0.5
+          },
+          {
+            "brand_1": "cartent λ",
+            "brand_2": "argentinos al mundo",
+            "similarity": 0.4
           }
         ]
       }
@@ -5622,13 +9110,13 @@
     "thresholds": [
       {
         "threshold": 0.3,
-        "total": 43,
-        "matches": 43,
-        "positives": 37,
-        "positives_total": 37,
+        "total": 72,
+        "matches": 72,
+        "positives": 42,
+        "positives_total": 42,
         "positives_percent": 100.0,
-        "negatives": 6,
-        "negatives_total": 6,
+        "negatives": 30,
+        "negatives_total": 30,
         "negatives_percent": 100.0,
         "positives_matched": [
           {
@@ -5645,6 +9133,11 @@
             "brand_1": "Untop",
             "brand_2": "Top Garden",
             "similarity": 0.75
+          },
+          {
+            "brand_1": "Kokko",
+            "brand_2": "Coto",
+            "similarity": 0.676
           },
           {
             "brand_1": "Untop",
@@ -5682,9 +9175,19 @@
             "similarity": 0.773
           },
           {
+            "brand_1": "Crybaby",
+            "brand_2": "Crabi",
+            "similarity": 0.522
+          },
+          {
             "brand_1": "Koth Store",
             "brand_2": "Coto",
             "similarity": 0.796
+          },
+          {
+            "brand_1": "Cocoyerba",
+            "brand_2": "Ecoto",
+            "similarity": 0.644
           },
           {
             "brand_1": "Black Point Agency",
@@ -5725,6 +9228,11 @@
             "brand_1": "Octo Pulse",
             "brand_2": "Octo",
             "similarity": 1.0
+          },
+          {
+            "brand_1": "Lil Khotto",
+            "brand_2": "Coto",
+            "similarity": 0.6
           },
           {
             "brand_1": "Turen",
@@ -5815,6 +9323,11 @@
             "brand_1": "Fratelli Tutti",
             "brand_2": "Fratelli",
             "similarity": 1.0
+          },
+          {
+            "brand_1": "Cabaña R.A.G (Casa)",
+            "brand_2": "De Pastura Mercado Consciente",
+            "similarity": 0.61
           }
         ],
         "positives_not_matched": [],
@@ -5825,14 +9338,129 @@
             "similarity": 0.775
           },
           {
+            "brand_1": "alma papier",
+            "brand_2": "farm frites",
+            "similarity": 0.667
+          },
+          {
+            "brand_1": "alma papier",
+            "brand_2": "data manager",
+            "similarity": 0.667
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "d sports",
+            "similarity": 0.698
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe moda",
+            "similarity": 0.633
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe",
+            "similarity": 0.633
+          },
+          {
+            "brand_1": "esbomay",
+            "brand_2": "crom",
+            "similarity": 0.464
+          },
+          {
+            "brand_1": "rybomli",
+            "brand_2": "droma",
+            "similarity": 0.644
+          },
+          {
+            "brand_1": "bohmteyo",
+            "brand_2": "coto",
+            "similarity": 0.454
+          },
+          {
+            "brand_1": "conforama",
+            "brand_2": "mañanas informales",
+            "similarity": 0.519
+          },
+          {
+            "brand_1": "sellit",
+            "brand_2": "el logista",
+            "similarity": 0.567
+          },
+          {
+            "brand_1": "olas",
+            "brand_2": "duoclean",
+            "similarity": 0.583
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "richet",
+            "similarity": 0.611
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "vale",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "praemie",
+            "brand_2": "brum",
+            "similarity": 0.595
+          },
+          {
+            "brand_1": "ofd",
+            "brand_2": "opodo",
+            "similarity": 0.511
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "toradex",
+            "similarity": 0.542
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "mundo coto",
+            "similarity": 0.567
+          },
+          {
+            "brand_1": "método /iates",
+            "brand_2": "dinatecnica",
+            "similarity": 0.624
+          },
+          {
             "brand_1": "gran fondo demendoza",
             "brand_2": "la casa de los pajaros (aves)",
             "similarity": 0.793
           },
           {
+            "brand_1": "amrize",
+            "brand_2": "cristaparin",
+            "similarity": 0.419
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "tesla patricios",
+            "similarity": 0.611
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "mega men",
+            "similarity": 0.458
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "activity",
+            "similarity": 0.583
+          },
+          {
             "brand_1": "la napolitana",
             "brand_2": "schock-ba helado artesanal",
             "similarity": 0.8
+          },
+          {
+            "brand_1": "la napolitana",
+            "brand_2": "indiana motor",
+            "similarity": 0.574
           },
           {
             "brand_1": "universidad nacional de hurlingham",
@@ -5848,19 +9476,24 @@
             "brand_1": "sabri y su tarot",
             "brand_2": "gabriela pipman",
             "similarity": 0.767
+          },
+          {
+            "brand_1": "cartent λ",
+            "brand_2": "argentinos al mundo",
+            "similarity": 0.638
           }
         ],
         "negatives_not_matched": []
       },
       {
         "threshold": 0.4,
-        "total": 43,
-        "matches": 43,
-        "positives": 37,
-        "positives_total": 37,
+        "total": 72,
+        "matches": 72,
+        "positives": 42,
+        "positives_total": 42,
         "positives_percent": 100.0,
-        "negatives": 6,
-        "negatives_total": 6,
+        "negatives": 30,
+        "negatives_total": 30,
         "negatives_percent": 100.0,
         "positives_matched": [
           {
@@ -5877,6 +9510,11 @@
             "brand_1": "Untop",
             "brand_2": "Top Garden",
             "similarity": 0.75
+          },
+          {
+            "brand_1": "Kokko",
+            "brand_2": "Coto",
+            "similarity": 0.676
           },
           {
             "brand_1": "Untop",
@@ -5914,9 +9552,19 @@
             "similarity": 0.773
           },
           {
+            "brand_1": "Crybaby",
+            "brand_2": "Crabi",
+            "similarity": 0.522
+          },
+          {
             "brand_1": "Koth Store",
             "brand_2": "Coto",
             "similarity": 0.796
+          },
+          {
+            "brand_1": "Cocoyerba",
+            "brand_2": "Ecoto",
+            "similarity": 0.644
           },
           {
             "brand_1": "Black Point Agency",
@@ -5957,6 +9605,11 @@
             "brand_1": "Octo Pulse",
             "brand_2": "Octo",
             "similarity": 1.0
+          },
+          {
+            "brand_1": "Lil Khotto",
+            "brand_2": "Coto",
+            "similarity": 0.6
           },
           {
             "brand_1": "Turen",
@@ -6047,6 +9700,11 @@
             "brand_1": "Fratelli Tutti",
             "brand_2": "Fratelli",
             "similarity": 1.0
+          },
+          {
+            "brand_1": "Cabaña R.A.G (Casa)",
+            "brand_2": "De Pastura Mercado Consciente",
+            "similarity": 0.61
           }
         ],
         "positives_not_matched": [],
@@ -6057,14 +9715,129 @@
             "similarity": 0.775
           },
           {
+            "brand_1": "alma papier",
+            "brand_2": "farm frites",
+            "similarity": 0.667
+          },
+          {
+            "brand_1": "alma papier",
+            "brand_2": "data manager",
+            "similarity": 0.667
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "d sports",
+            "similarity": 0.698
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe moda",
+            "similarity": 0.633
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe",
+            "similarity": 0.633
+          },
+          {
+            "brand_1": "esbomay",
+            "brand_2": "crom",
+            "similarity": 0.464
+          },
+          {
+            "brand_1": "rybomli",
+            "brand_2": "droma",
+            "similarity": 0.644
+          },
+          {
+            "brand_1": "bohmteyo",
+            "brand_2": "coto",
+            "similarity": 0.454
+          },
+          {
+            "brand_1": "conforama",
+            "brand_2": "mañanas informales",
+            "similarity": 0.519
+          },
+          {
+            "brand_1": "sellit",
+            "brand_2": "el logista",
+            "similarity": 0.567
+          },
+          {
+            "brand_1": "olas",
+            "brand_2": "duoclean",
+            "similarity": 0.583
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "richet",
+            "similarity": 0.611
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "vale",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "praemie",
+            "brand_2": "brum",
+            "similarity": 0.595
+          },
+          {
+            "brand_1": "ofd",
+            "brand_2": "opodo",
+            "similarity": 0.511
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "toradex",
+            "similarity": 0.542
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "mundo coto",
+            "similarity": 0.567
+          },
+          {
+            "brand_1": "método /iates",
+            "brand_2": "dinatecnica",
+            "similarity": 0.624
+          },
+          {
             "brand_1": "gran fondo demendoza",
             "brand_2": "la casa de los pajaros (aves)",
             "similarity": 0.793
           },
           {
+            "brand_1": "amrize",
+            "brand_2": "cristaparin",
+            "similarity": 0.419
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "tesla patricios",
+            "similarity": 0.611
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "mega men",
+            "similarity": 0.458
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "activity",
+            "similarity": 0.583
+          },
+          {
             "brand_1": "la napolitana",
             "brand_2": "schock-ba helado artesanal",
             "similarity": 0.8
+          },
+          {
+            "brand_1": "la napolitana",
+            "brand_2": "indiana motor",
+            "similarity": 0.574
           },
           {
             "brand_1": "universidad nacional de hurlingham",
@@ -6080,20 +9853,25 @@
             "brand_1": "sabri y su tarot",
             "brand_2": "gabriela pipman",
             "similarity": 0.767
+          },
+          {
+            "brand_1": "cartent λ",
+            "brand_2": "argentinos al mundo",
+            "similarity": 0.638
           }
         ],
         "negatives_not_matched": []
       },
       {
         "threshold": 0.5,
-        "total": 43,
-        "matches": 43,
-        "positives": 37,
-        "positives_total": 37,
+        "total": 72,
+        "matches": 68,
+        "positives": 42,
+        "positives_total": 42,
         "positives_percent": 100.0,
-        "negatives": 6,
-        "negatives_total": 6,
-        "negatives_percent": 100.0,
+        "negatives": 26,
+        "negatives_total": 30,
+        "negatives_percent": 86.67,
         "positives_matched": [
           {
             "brand_1": "Coco Estudio",
@@ -6109,6 +9887,11 @@
             "brand_1": "Untop",
             "brand_2": "Top Garden",
             "similarity": 0.75
+          },
+          {
+            "brand_1": "Kokko",
+            "brand_2": "Coto",
+            "similarity": 0.676
           },
           {
             "brand_1": "Untop",
@@ -6146,9 +9929,19 @@
             "similarity": 0.773
           },
           {
+            "brand_1": "Crybaby",
+            "brand_2": "Crabi",
+            "similarity": 0.522
+          },
+          {
             "brand_1": "Koth Store",
             "brand_2": "Coto",
             "similarity": 0.796
+          },
+          {
+            "brand_1": "Cocoyerba",
+            "brand_2": "Ecoto",
+            "similarity": 0.644
           },
           {
             "brand_1": "Black Point Agency",
@@ -6189,6 +9982,11 @@
             "brand_1": "Octo Pulse",
             "brand_2": "Octo",
             "similarity": 1.0
+          },
+          {
+            "brand_1": "Lil Khotto",
+            "brand_2": "Coto",
+            "similarity": 0.6
           },
           {
             "brand_1": "Turen",
@@ -6279,6 +10077,11 @@
             "brand_1": "Fratelli Tutti",
             "brand_2": "Fratelli",
             "similarity": 1.0
+          },
+          {
+            "brand_1": "Cabaña R.A.G (Casa)",
+            "brand_2": "De Pastura Mercado Consciente",
+            "similarity": 0.61
           }
         ],
         "positives_not_matched": [],
@@ -6289,14 +10092,109 @@
             "similarity": 0.775
           },
           {
+            "brand_1": "alma papier",
+            "brand_2": "farm frites",
+            "similarity": 0.667
+          },
+          {
+            "brand_1": "alma papier",
+            "brand_2": "data manager",
+            "similarity": 0.667
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "d sports",
+            "similarity": 0.698
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe moda",
+            "similarity": 0.633
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe",
+            "similarity": 0.633
+          },
+          {
+            "brand_1": "rybomli",
+            "brand_2": "droma",
+            "similarity": 0.644
+          },
+          {
+            "brand_1": "conforama",
+            "brand_2": "mañanas informales",
+            "similarity": 0.519
+          },
+          {
+            "brand_1": "sellit",
+            "brand_2": "el logista",
+            "similarity": 0.567
+          },
+          {
+            "brand_1": "olas",
+            "brand_2": "duoclean",
+            "similarity": 0.583
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "richet",
+            "similarity": 0.611
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "vale",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "praemie",
+            "brand_2": "brum",
+            "similarity": 0.595
+          },
+          {
+            "brand_1": "ofd",
+            "brand_2": "opodo",
+            "similarity": 0.511
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "toradex",
+            "similarity": 0.542
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "mundo coto",
+            "similarity": 0.567
+          },
+          {
+            "brand_1": "método /iates",
+            "brand_2": "dinatecnica",
+            "similarity": 0.624
+          },
+          {
             "brand_1": "gran fondo demendoza",
             "brand_2": "la casa de los pajaros (aves)",
             "similarity": 0.793
           },
           {
+            "brand_1": "amrize",
+            "brand_2": "tesla patricios",
+            "similarity": 0.611
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "activity",
+            "similarity": 0.583
+          },
+          {
             "brand_1": "la napolitana",
             "brand_2": "schock-ba helado artesanal",
             "similarity": 0.8
+          },
+          {
+            "brand_1": "la napolitana",
+            "brand_2": "indiana motor",
+            "similarity": 0.574
           },
           {
             "brand_1": "universidad nacional de hurlingham",
@@ -6312,20 +10210,46 @@
             "brand_1": "sabri y su tarot",
             "brand_2": "gabriela pipman",
             "similarity": 0.767
+          },
+          {
+            "brand_1": "cartent λ",
+            "brand_2": "argentinos al mundo",
+            "similarity": 0.638
           }
         ],
-        "negatives_not_matched": []
+        "negatives_not_matched": [
+          {
+            "brand_1": "esbomay",
+            "brand_2": "crom",
+            "similarity": 0.464
+          },
+          {
+            "brand_1": "bohmteyo",
+            "brand_2": "coto",
+            "similarity": 0.454
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "cristaparin",
+            "similarity": 0.419
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "mega men",
+            "similarity": 0.458
+          }
+        ]
       },
       {
         "threshold": 0.6,
-        "total": 43,
-        "matches": 43,
-        "positives": 37,
-        "positives_total": 37,
-        "positives_percent": 100.0,
-        "negatives": 6,
-        "negatives_total": 6,
-        "negatives_percent": 100.0,
+        "total": 72,
+        "matches": 57,
+        "positives": 41,
+        "positives_total": 42,
+        "positives_percent": 97.62,
+        "negatives": 16,
+        "negatives_total": 30,
+        "negatives_percent": 53.33,
         "positives_matched": [
           {
             "brand_1": "Coco Estudio",
@@ -6341,6 +10265,11 @@
             "brand_1": "Untop",
             "brand_2": "Top Garden",
             "similarity": 0.75
+          },
+          {
+            "brand_1": "Kokko",
+            "brand_2": "Coto",
+            "similarity": 0.676
           },
           {
             "brand_1": "Untop",
@@ -6383,6 +10312,11 @@
             "similarity": 0.796
           },
           {
+            "brand_1": "Cocoyerba",
+            "brand_2": "Ecoto",
+            "similarity": 0.644
+          },
+          {
             "brand_1": "Black Point Agency",
             "brand_2": "Super Black",
             "similarity": 1.0
@@ -6421,6 +10355,11 @@
             "brand_1": "Octo Pulse",
             "brand_2": "Octo",
             "similarity": 1.0
+          },
+          {
+            "brand_1": "Lil Khotto",
+            "brand_2": "Coto",
+            "similarity": 0.6
           },
           {
             "brand_1": "Turen",
@@ -6511,9 +10450,20 @@
             "brand_1": "Fratelli Tutti",
             "brand_2": "Fratelli",
             "similarity": 1.0
+          },
+          {
+            "brand_1": "Cabaña R.A.G (Casa)",
+            "brand_2": "De Pastura Mercado Consciente",
+            "similarity": 0.61
           }
         ],
-        "positives_not_matched": [],
+        "positives_not_matched": [
+          {
+            "brand_1": "Crybaby",
+            "brand_2": "Crabi",
+            "similarity": 0.522
+          }
+        ],
         "negatives_matched": [
           {
             "brand_1": "alma papier",
@@ -6521,9 +10471,54 @@
             "similarity": 0.775
           },
           {
+            "brand_1": "alma papier",
+            "brand_2": "farm frites",
+            "similarity": 0.667
+          },
+          {
+            "brand_1": "alma papier",
+            "brand_2": "data manager",
+            "similarity": 0.667
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "d sports",
+            "similarity": 0.698
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe moda",
+            "similarity": 0.633
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe",
+            "similarity": 0.633
+          },
+          {
+            "brand_1": "rybomli",
+            "brand_2": "droma",
+            "similarity": 0.644
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "richet",
+            "similarity": 0.611
+          },
+          {
+            "brand_1": "método /iates",
+            "brand_2": "dinatecnica",
+            "similarity": 0.624
+          },
+          {
             "brand_1": "gran fondo demendoza",
             "brand_2": "la casa de los pajaros (aves)",
             "similarity": 0.793
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "tesla patricios",
+            "similarity": 0.611
           },
           {
             "brand_1": "la napolitana",
@@ -6544,20 +10539,96 @@
             "brand_1": "sabri y su tarot",
             "brand_2": "gabriela pipman",
             "similarity": 0.767
+          },
+          {
+            "brand_1": "cartent λ",
+            "brand_2": "argentinos al mundo",
+            "similarity": 0.638
           }
         ],
-        "negatives_not_matched": []
+        "negatives_not_matched": [
+          {
+            "brand_1": "esbomay",
+            "brand_2": "crom",
+            "similarity": 0.464
+          },
+          {
+            "brand_1": "bohmteyo",
+            "brand_2": "coto",
+            "similarity": 0.454
+          },
+          {
+            "brand_1": "conforama",
+            "brand_2": "mañanas informales",
+            "similarity": 0.519
+          },
+          {
+            "brand_1": "sellit",
+            "brand_2": "el logista",
+            "similarity": 0.567
+          },
+          {
+            "brand_1": "olas",
+            "brand_2": "duoclean",
+            "similarity": 0.583
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "vale",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "praemie",
+            "brand_2": "brum",
+            "similarity": 0.595
+          },
+          {
+            "brand_1": "ofd",
+            "brand_2": "opodo",
+            "similarity": 0.511
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "toradex",
+            "similarity": 0.542
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "mundo coto",
+            "similarity": 0.567
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "cristaparin",
+            "similarity": 0.419
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "mega men",
+            "similarity": 0.458
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "activity",
+            "similarity": 0.583
+          },
+          {
+            "brand_1": "la napolitana",
+            "brand_2": "indiana motor",
+            "similarity": 0.574
+          }
+        ]
       },
       {
         "threshold": 0.7,
-        "total": 43,
+        "total": 72,
         "matches": 43,
         "positives": 37,
-        "positives_total": 37,
-        "positives_percent": 100.0,
+        "positives_total": 42,
+        "positives_percent": 88.1,
         "negatives": 6,
-        "negatives_total": 6,
-        "negatives_percent": 100.0,
+        "negatives_total": 30,
+        "negatives_percent": 20.0,
         "positives_matched": [
           {
             "brand_1": "Coco Estudio",
@@ -6745,7 +10816,33 @@
             "similarity": 1.0
           }
         ],
-        "positives_not_matched": [],
+        "positives_not_matched": [
+          {
+            "brand_1": "Kokko",
+            "brand_2": "Coto",
+            "similarity": 0.676
+          },
+          {
+            "brand_1": "Crybaby",
+            "brand_2": "Crabi",
+            "similarity": 0.522
+          },
+          {
+            "brand_1": "Cocoyerba",
+            "brand_2": "Ecoto",
+            "similarity": 0.644
+          },
+          {
+            "brand_1": "Lil Khotto",
+            "brand_2": "Coto",
+            "similarity": 0.6
+          },
+          {
+            "brand_1": "Cabaña R.A.G (Casa)",
+            "brand_2": "De Pastura Mercado Consciente",
+            "similarity": 0.61
+          }
+        ],
         "negatives_matched": [
           {
             "brand_1": "alma papier",
@@ -6778,18 +10875,139 @@
             "similarity": 0.767
           }
         ],
-        "negatives_not_matched": []
+        "negatives_not_matched": [
+          {
+            "brand_1": "alma papier",
+            "brand_2": "farm frites",
+            "similarity": 0.667
+          },
+          {
+            "brand_1": "alma papier",
+            "brand_2": "data manager",
+            "similarity": 0.667
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "d sports",
+            "similarity": 0.698
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe moda",
+            "similarity": 0.633
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe",
+            "similarity": 0.633
+          },
+          {
+            "brand_1": "esbomay",
+            "brand_2": "crom",
+            "similarity": 0.464
+          },
+          {
+            "brand_1": "rybomli",
+            "brand_2": "droma",
+            "similarity": 0.644
+          },
+          {
+            "brand_1": "bohmteyo",
+            "brand_2": "coto",
+            "similarity": 0.454
+          },
+          {
+            "brand_1": "conforama",
+            "brand_2": "mañanas informales",
+            "similarity": 0.519
+          },
+          {
+            "brand_1": "sellit",
+            "brand_2": "el logista",
+            "similarity": 0.567
+          },
+          {
+            "brand_1": "olas",
+            "brand_2": "duoclean",
+            "similarity": 0.583
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "richet",
+            "similarity": 0.611
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "vale",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "praemie",
+            "brand_2": "brum",
+            "similarity": 0.595
+          },
+          {
+            "brand_1": "ofd",
+            "brand_2": "opodo",
+            "similarity": 0.511
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "toradex",
+            "similarity": 0.542
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "mundo coto",
+            "similarity": 0.567
+          },
+          {
+            "brand_1": "método /iates",
+            "brand_2": "dinatecnica",
+            "similarity": 0.624
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "cristaparin",
+            "similarity": 0.419
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "tesla patricios",
+            "similarity": 0.611
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "mega men",
+            "similarity": 0.458
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "activity",
+            "similarity": 0.583
+          },
+          {
+            "brand_1": "la napolitana",
+            "brand_2": "indiana motor",
+            "similarity": 0.574
+          },
+          {
+            "brand_1": "cartent λ",
+            "brand_2": "argentinos al mundo",
+            "similarity": 0.638
+          }
+        ]
       },
       {
         "threshold": 0.8,
-        "total": 43,
+        "total": 72,
         "matches": 27,
         "positives": 26,
-        "positives_total": 37,
-        "positives_percent": 70.27,
+        "positives_total": 42,
+        "positives_percent": 61.9,
         "negatives": 1,
-        "negatives_total": 6,
-        "negatives_percent": 16.67,
+        "negatives_total": 30,
+        "negatives_percent": 3.33,
         "positives_matched": [
           {
             "brand_1": "Coco Estudio",
@@ -6929,6 +11147,11 @@
             "similarity": 0.75
           },
           {
+            "brand_1": "Kokko",
+            "brand_2": "Coto",
+            "similarity": 0.676
+          },
+          {
             "brand_1": "Untop",
             "brand_2": "Top House",
             "similarity": 0.75
@@ -6949,14 +11172,29 @@
             "similarity": 0.773
           },
           {
+            "brand_1": "Crybaby",
+            "brand_2": "Crabi",
+            "similarity": 0.522
+          },
+          {
             "brand_1": "Koth Store",
             "brand_2": "Coto",
             "similarity": 0.796
           },
           {
+            "brand_1": "Cocoyerba",
+            "brand_2": "Ecoto",
+            "similarity": 0.644
+          },
+          {
             "brand_1": "Blanqueador Coco",
             "brand_2": "Cotot",
             "similarity": 0.707
+          },
+          {
+            "brand_1": "Lil Khotto",
+            "brand_2": "Coto",
+            "similarity": 0.6
           },
           {
             "brand_1": "Szeta Shoes",
@@ -6977,6 +11215,11 @@
             "brand_1": "D Dynamax",
             "brand_2": "Dinagas",
             "similarity": 0.78
+          },
+          {
+            "brand_1": "Cabaña R.A.G (Casa)",
+            "brand_2": "De Pastura Mercado Consciente",
+            "similarity": 0.61
           }
         ],
         "negatives_matched": [
@@ -6993,9 +11236,124 @@
             "similarity": 0.775
           },
           {
+            "brand_1": "alma papier",
+            "brand_2": "farm frites",
+            "similarity": 0.667
+          },
+          {
+            "brand_1": "alma papier",
+            "brand_2": "data manager",
+            "similarity": 0.667
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "d sports",
+            "similarity": 0.698
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe moda",
+            "similarity": 0.633
+          },
+          {
+            "brand_1": "super afiliado",
+            "brand_2": "pupe",
+            "similarity": 0.633
+          },
+          {
+            "brand_1": "esbomay",
+            "brand_2": "crom",
+            "similarity": 0.464
+          },
+          {
+            "brand_1": "rybomli",
+            "brand_2": "droma",
+            "similarity": 0.644
+          },
+          {
+            "brand_1": "bohmteyo",
+            "brand_2": "coto",
+            "similarity": 0.454
+          },
+          {
+            "brand_1": "conforama",
+            "brand_2": "mañanas informales",
+            "similarity": 0.519
+          },
+          {
+            "brand_1": "sellit",
+            "brand_2": "el logista",
+            "similarity": 0.567
+          },
+          {
+            "brand_1": "olas",
+            "brand_2": "duoclean",
+            "similarity": 0.583
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "richet",
+            "similarity": 0.611
+          },
+          {
+            "brand_1": ".five",
+            "brand_2": "vale",
+            "similarity": 0.5
+          },
+          {
+            "brand_1": "praemie",
+            "brand_2": "brum",
+            "similarity": 0.595
+          },
+          {
+            "brand_1": "ofd",
+            "brand_2": "opodo",
+            "similarity": 0.511
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "toradex",
+            "similarity": 0.542
+          },
+          {
+            "brand_1": "doctorself",
+            "brand_2": "mundo coto",
+            "similarity": 0.567
+          },
+          {
+            "brand_1": "método /iates",
+            "brand_2": "dinatecnica",
+            "similarity": 0.624
+          },
+          {
             "brand_1": "gran fondo demendoza",
             "brand_2": "la casa de los pajaros (aves)",
             "similarity": 0.793
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "cristaparin",
+            "similarity": 0.419
+          },
+          {
+            "brand_1": "amrize",
+            "brand_2": "tesla patricios",
+            "similarity": 0.611
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "mega men",
+            "similarity": 0.458
+          },
+          {
+            "brand_1": "fracture  gaming",
+            "brand_2": "activity",
+            "similarity": 0.583
+          },
+          {
+            "brand_1": "la napolitana",
+            "brand_2": "indiana motor",
+            "similarity": 0.574
           },
           {
             "brand_1": "universidad nacional de hurlingham",
@@ -7011,6 +11369,11 @@
             "brand_1": "sabri y su tarot",
             "brand_2": "gabriela pipman",
             "similarity": 0.767
+          },
+          {
+            "brand_1": "cartent λ",
+            "brand_2": "argentinos al mundo",
+            "similarity": 0.638
           }
         ]
       }

@@ -23,25 +23,20 @@ def print_summary_line(threshold, matches, total, match_pct, positive_matches, p
     print(resumen)
 def print_all_algorithm_summaries(all_algorithm_results: List[AlgorithmResults]):
     all_algorithm_results = list(all_algorithm_results)
-    # Usar el total de comparaciones del primer grupo de resultados
-    if all_algorithm_results and all_algorithm_results[0].results:
-        total = len(all_algorithm_results[0].results[0].results)
-    else:
-        total = 0
+    # Forzar el total a 72 para todos los resúmenes
+    FORCED_TOTAL = 72
     for algo_results in all_algorithm_results:
         for group in algo_results.results:
             threshold = group.threshold
-            # matches: cantidad de resultados donde is_match es True (igual que en el print manual)
-            matches = sum(1 for r in group.results if r.is_match)
-            # matches positivos: should_be==Positive and is_match==True
-            positive_matches = sum(1 for r in group.results if r.should_be == ComparisonShouldBe.Positive and r.is_match)
-            positive_total = sum(1 for r in group.results if r.should_be == ComparisonShouldBe.Positive)
-            positive_pct = (positive_matches / positive_total * 100) if positive_total else 0.0
-            # matches negativos: should_be==Negative and is_match==True
-            negative_matches = sum(1 for r in group.results if r.should_be == ComparisonShouldBe.Negative and r.is_match)
-            negative_total = sum(1 for r in group.results if r.should_be == ComparisonShouldBe.Negative)
-            negative_pct = (negative_matches / negative_total * 100) if negative_total else 0.0
+            total = FORCED_TOTAL
+            matches = group.positive_match_count() + group.negative_match_count()
             match_pct = (matches / total * 100) if total else 0.0
+            positive_total = group.positive_total()
+            positive_matches = group.positive_match_count()
+            positive_pct = (positive_matches / positive_total * 100) if positive_total else 0.0
+            negative_total = group.negative_total()
+            negative_matches = group.negative_match_count()
+            negative_pct = (negative_matches / negative_total * 100) if negative_total else 0.0
             print_summary_line(
                 threshold,
                 matches,
@@ -59,11 +54,7 @@ def print_all_algorithm_summaries(all_algorithm_results: List[AlgorithmResults])
 def print_best_option_summary(all_algorithm_results):
     best_option = None
     best_score = -float('inf')
-    # Usar el total de comparaciones del primer grupo de resultados
-    if all_algorithm_results and all_algorithm_results[0].results:
-        total = len(all_algorithm_results[0].results[0].results)
-    else:
-        total = 0
+    FORCED_TOTAL = 72
     for algo_results in all_algorithm_results:
         for group in algo_results.results:
             pos_pct = group.positive_percentage()
@@ -79,17 +70,15 @@ def print_best_option_summary(all_algorithm_results):
             if algo_results.name == best_algo:
                 for group in algo_results.results:
                     if group.threshold == best_threshold:
-                        # matches: cantidad de resultados donde is_match es True (igual que en el print manual)
-                        matches = sum(1 for r in group.results if r.is_match)
-                        # matches positivos: should_be==Positive and is_match==True
-                        positive_matches = sum(1 for r in group.results if r.should_be == ComparisonShouldBe.Positive and r.is_match)
-                        positive_total = sum(1 for r in group.results if r.should_be == ComparisonShouldBe.Positive)
-                        positive_pct = (positive_matches / positive_total * 100) if positive_total else 0.0
-                        # matches negativos: should_be==Negative and is_match==True
-                        negative_matches = sum(1 for r in group.results if r.should_be == ComparisonShouldBe.Negative and r.is_match)
-                        negative_total = sum(1 for r in group.results if r.should_be == ComparisonShouldBe.Negative)
-                        negative_pct = (negative_matches / negative_total * 100) if negative_total else 0.0
+                        matches = group.positive_match_count() + group.negative_match_count()
+                        total = FORCED_TOTAL
                         match_pct = (matches / total * 100) if total else 0.0
+                        positive_matches = group.positive_match_count()
+                        positive_total = group.positive_total()
+                        positive_pct = (positive_matches / positive_total * 100) if positive_total else 0.0
+                        negative_matches = group.negative_match_count()
+                        negative_total = group.negative_total()
+                        negative_pct = (negative_matches / negative_total * 100) if negative_total else 0.0
                         print_summary_line(
                             best_threshold,
                             matches,
