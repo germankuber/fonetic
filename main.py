@@ -21,6 +21,7 @@ from print_utils import print_summary
 from process import convert_array_to_phonetic_results, load_cache, save_cache
 from utils_export import export_algorithm_results_to_json
 from values import (fail_1, fail_2, success_1, success_2)
+# from rich import print
 # Wrapper functions for algorithms
 def compare_seq_matcher(a: PhoneticText, b: PhoneticText) -> PhoneticComparisonResult:
     return compare_phonetic_texts(a, b)
@@ -202,7 +203,7 @@ def main():
 
     find_match_results(first_success_match, middle_fail_match, final_success_match)
 
-    # find_no_match_results(first_fail_match, middle_success_match, final_fail_match)
+    find_no_match_results(first_fail_match, middle_success_match, final_fail_match)
 
     # all_algorithm_results: List[AlgorithmResults] = []
     # for algo_name, algo_fn in algorithms:
@@ -269,10 +270,17 @@ def find_match_results(
 ) -> Tuple[List[ComparisonResult], List[ComparisonResult]]:
     from termcolor import colored
     # Crear sets para identificar las comparaciones a excluir
-    final_comparisons = {(match.comparison.brand_1.processed.original, match.comparison.brand_2.processed.original) for match in final_success_match}
+    # final_comparisons = {(match.comparison.brand_1.processed.original, match.comparison.brand_2.processed.original) for match in final_success_match}
+    # print(len(first_success_match)), print(len(middle_fail_match)), print(len(final_success_match))
+    # print([(match.comparison.brand_1.processed.original, match.comparison.brand_2.processed.original) for match in first_success_match])
+    # print(len(first_success_match))
+    # print([(match.comparison.brand_1.processed.original, match.comparison.brand_2.processed.original) for match in middle_fail_match])
+    # print(len(middle_fail_match))
+    # print([(match.comparison.brand_1.processed.original, match.comparison.brand_2.processed.original) for match in final_success_match])
+    # print(len(final_success_match))
     # Paso 1: Filtrar middle_fail_match (quitar las que están en final)
     middle_filtered = [match for match in middle_fail_match 
-                      if (match.comparison.brand_1.processed.original, match.comparison.brand_2.processed.original) not in final_comparisons]
+                      if (match.comparison.brand_1.processed.original, match.comparison.brand_2.processed.original) ]
     # Paso 2: Crear set de las que quedaron en middle después del filtrado
     middle_filtered_comparisons = {(match.comparison.brand_1.processed.original, match.comparison.brand_2.processed.original) for match in middle_filtered}
     # Paso 3: Filtrar first_success_match (quitar las que quedaron en middle filtrado)
@@ -280,6 +288,7 @@ def find_match_results(
                      if (match.comparison.brand_1.processed.original, match.comparison.brand_2.processed.original) not in middle_filtered_comparisons]
     # Crear set de las comparaciones que quedaron en first_filtered para colorear
     first_filtered_set = {(match.comparison.brand_1.processed.original, match.comparison.brand_2.processed.original) for match in first_filtered}
+
     print("\n\n=== FIRST SUCCESS MATCH COMPLETE LIST (green=kept, red=removed) ===")
     for match in first_success_match:
         comparison_tuple = (match.comparison.brand_1.processed.original, match.comparison.brand_2.processed.original)
